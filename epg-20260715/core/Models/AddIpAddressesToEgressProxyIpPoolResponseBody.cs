@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class AddIpAddressesToEgressProxyIpPoolResponseBody : TeaModel {
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>C79118A9-CA6D-5359-B53E-111BE8A03DCF</para>
         /// </summary>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
+            /// <para>The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
             /// 
             /// <b>Example:</b>
             /// <para>testEpg</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             public string EgressProxyConfigurationId { get; set; }
 
             /// <summary>
-            /// <para>The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+            /// <para>The name of the egress proxy configuration. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>testEpg</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             /// </description></item>
             /// <item><description><para><b>Available</b>: The egress proxy configuration is available.</para>
             /// </description></item>
-            /// <item><description><para><b>Configuring</b>: The specifications of the egress proxy configuration are being changed.</para>
+            /// <item><description><para><b>Configuring</b>: The egress proxy configuration is being modified.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned for the current request.</para>
+        /// <para>The maximum number of entries returned for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -126,10 +126,10 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>The token used to query the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If NextToken is empty, no next query is required.</description></item>
-        /// <item><description>If NextToken is returned, the value indicates the token for the next query.</description></item>
+        /// <item><description>If NextToken is empty, no subsequent query is required.</description></item>
+        /// <item><description>If NextToken has a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

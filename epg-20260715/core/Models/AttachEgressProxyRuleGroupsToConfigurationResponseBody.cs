@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class AttachEgressProxyRuleGroupsToConfigurationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11E669F9-B301-575C-AB02-C54E41ADFA4B</para>

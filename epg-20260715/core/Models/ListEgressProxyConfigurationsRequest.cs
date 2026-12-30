@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public List<string> EgressProxyConfigurationNames { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.</para>
+        /// <para>The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>The token used to query the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Leave this parameter empty for the first query or when no next query is required.</description></item>
-        /// <item><description>If a next query is required, set this parameter to the value of NextToken returned from the previous API call.</description></item>
+        /// <item><description>Leave this parameter empty for the first query or when no subsequent query is required.</description></item>
+        /// <item><description>If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.</para>
+        /// <para>The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         /// </description></item>
         /// <item><description><para><b>Available</b>: The egress proxy configuration is available.</para>
         /// </description></item>
-        /// <item><description><para><b>Configuring</b>: The specifications of the egress proxy configuration are being changed.</para>
+        /// <item><description><para><b>Configuring</b>: The egress proxy configuration is being modified.</para>
         /// </description></item>
         /// </list>
         /// 

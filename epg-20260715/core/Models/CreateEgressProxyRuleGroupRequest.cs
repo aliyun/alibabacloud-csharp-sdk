@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
     public class CreateEgressProxyRuleGroupRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</para>
+        /// <para>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the egress rule group. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
+        /// <para>The description of the egress rule group. It must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
         /// 
         /// <b>Example:</b>
         /// <para>testEpg</para>
@@ -34,11 +34,11 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <para>Specifies whether to perform only a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: sends a dry run request and does not create the rule group. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: The system checks the request without creating the rule group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</para>
+        /// <item><description><para><b>false</b> (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string EgressProxyIpPoolId { get; set; }
 
         /// <summary>
-        /// <para>The name of the egress rule group. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the egress rule group. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,14 +71,14 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string EgressProxyRuleGroupName { get; set; }
 
         /// <summary>
-        /// <para>The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).</para>
+        /// <para>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</para>
         /// </summary>
         [NameInMap("EgressProxyRules")]
         [Validation(Required=false)]
         public CreateEgressProxyRuleGroupRequestEgressProxyRules EgressProxyRules { get; set; }
         public class CreateEgressProxyRuleGroupRequestEgressProxyRules : TeaModel {
             /// <summary>
-            /// <para>The list of rules in the PostResponse phase (after the response is returned).</para>
+            /// <para>The list of rules for the PostResponse phase (after the response is returned).</para>
             /// </summary>
             [NameInMap("PostResponse")]
             [Validation(Required=false)]
@@ -87,9 +87,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 /// <summary>
                 /// <para>The action to perform on the matched traffic after the rule is hit. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Allow</b>: allows the traffic that matches the rule.</para>
+                /// <item><description><para><b>Allow</b>: Allows the traffic that matches the rule.</para>
                 /// </description></item>
-                /// <item><description><para><b>Deny</b>: denies the traffic that matches the rule.</para>
+                /// <item><description><para><b>Deny</b>: Blocks the traffic that matches the rule.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</para>
+                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Conditions")]
@@ -110,23 +110,23 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public List<CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions> Conditions { get; set; }
                 public class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions : TeaModel {
                     /// <summary>
-                    /// <para>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</para>
+                    /// <para>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>request:SourceIp</b>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:SourceIp</b>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:DestinationDomain</b>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:DestinationDomain</b>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Uri</b>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Uri</b>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Method</b>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Method</b>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:UserAgent</b>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:UserAgent</b>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:ContentType</b>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:ContentType</b>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Header</b>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
+                    /// <item><description><para><b>request:Http:Header</b>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Protocol</b>: the request protocol. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Protocol</b>: The request protocol. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
                     /// </list>
                     /// <para>This parameter is required.</para>
@@ -141,41 +141,41 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                     /// <summary>
                     /// <para>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>StringEquals</b>: exact string match.</para>
+                    /// <item><description><para><b>StringEquals</b>: The string exactly matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEquals</b>: string inequality.</para>
+                    /// <item><description><para><b>StringNotEquals</b>: The string does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: case-insensitive exact string match.</para>
+                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: The string exactly matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: case-insensitive string inequality.</para>
+                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: The string does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatch</b>: string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatch</b>: The string prefix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: case-insensitive string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: The string prefix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatch</b>: string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatch</b>: The string prefix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: case-insensitive string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: The string prefix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatch</b>: string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatch</b>: The string suffix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: case-insensitive string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: The string suffix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatch</b>: string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatch</b>: The string suffix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: case-insensitive string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: The string suffix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexMatch</b>: string regular expression match.</para>
+                    /// <item><description><para><b>StringRegexMatch</b>: The string matches the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexNotMatch</b>: string regular expression mismatch.</para>
+                    /// <item><description><para><b>StringRegexNotMatch</b>: The string does not match the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatch</b>: string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatch</b>: The string matches the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: case-insensitive string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: The string matches the wildcard regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatch</b>: string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatch</b>: The string does not match the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: case-insensitive string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: The string does not match the wildcard regardless of case.</para>
                     /// </description></item>
                     /// <item><description><para><b>IpAddress</b>: The source IP address belongs to the specified IP address or CIDR block.</para>
                     /// </description></item>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 }
 
                 /// <summary>
-                /// <para>The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
+                /// <para>The description of the egress rule. The value must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testEpg</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleName { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             }
 
             /// <summary>
-            /// <para>The list of rules for the Pre-DNS stage (before DNS resolution).</para>
+            /// <para>The list of rules for the PreDns phase (before DNS resolution).</para>
             /// </summary>
             [NameInMap("PreDns")]
             [Validation(Required=false)]
@@ -245,9 +245,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 /// <summary>
                 /// <para>The action to perform on the matched traffic after the rule is hit. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Allow</b>: allows the traffic that matches the rule.</para>
+                /// <item><description><para><b>Allow</b>: Allows the traffic that matches the rule.</para>
                 /// </description></item>
-                /// <item><description><para><b>Deny</b>: denies the traffic that matches the rule.</para>
+                /// <item><description><para><b>Deny</b>: Blocks the traffic that matches the rule.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</para>
+                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Conditions")]
@@ -268,23 +268,23 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public List<CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions> Conditions { get; set; }
                 public class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions : TeaModel {
                     /// <summary>
-                    /// <para>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</para>
+                    /// <para>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>request:SourceIp</b>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:SourceIp</b>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:DestinationDomain</b>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:DestinationDomain</b>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Uri</b>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Uri</b>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Method</b>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Method</b>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:UserAgent</b>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:UserAgent</b>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:ContentType</b>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:ContentType</b>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Header</b>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
+                    /// <item><description><para><b>request:Http:Header</b>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Protocol</b>: the request protocol. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Protocol</b>: The request protocol. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
                     /// </list>
                     /// <para>This parameter is required.</para>
@@ -299,41 +299,41 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                     /// <summary>
                     /// <para>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>StringEquals</b>: exact string match.</para>
+                    /// <item><description><para><b>StringEquals</b>: The string exactly matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEquals</b>: string inequality.</para>
+                    /// <item><description><para><b>StringNotEquals</b>: The string does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: case-insensitive exact string match.</para>
+                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: The string exactly matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: case-insensitive string inequality.</para>
+                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: The string does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatch</b>: string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatch</b>: The string prefix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: case-insensitive string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: The string prefix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatch</b>: string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatch</b>: The string prefix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: case-insensitive string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: The string prefix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatch</b>: string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatch</b>: The string suffix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: case-insensitive string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: The string suffix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatch</b>: string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatch</b>: The string suffix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: case-insensitive string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: The string suffix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexMatch</b>: string regular expression match.</para>
+                    /// <item><description><para><b>StringRegexMatch</b>: The string matches the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexNotMatch</b>: string regular expression mismatch.</para>
+                    /// <item><description><para><b>StringRegexNotMatch</b>: The string does not match the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatch</b>: string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatch</b>: The string matches the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: case-insensitive string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: The string matches the wildcard regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatch</b>: string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatch</b>: The string does not match the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: case-insensitive string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: The string does not match the wildcard regardless of case.</para>
                     /// </description></item>
                     /// <item><description><para><b>IpAddress</b>: The source IP address belongs to the specified IP address or CIDR block.</para>
                     /// </description></item>
@@ -370,7 +370,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleName { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -394,7 +394,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             }
 
             /// <summary>
-            /// <para>The list of rules in the PreRequest stage, which is executed before the request is forwarded.</para>
+            /// <para>The list of rules for the PreRequest stage (before request forwarding).</para>
             /// </summary>
             [NameInMap("PreRequest")]
             [Validation(Required=false)]
@@ -403,9 +403,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 /// <summary>
                 /// <para>The action to perform on the matched traffic after the rule is hit. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Allow</b>: allows the traffic that matches the rule.</para>
+                /// <item><description><para><b>Allow</b>: Allows the traffic that matches the rule.</para>
                 /// </description></item>
-                /// <item><description><para><b>Deny</b>: denies the traffic that matches the rule.</para>
+                /// <item><description><para><b>Deny</b>: Blocks the traffic that matches the rule.</para>
                 /// </description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
@@ -418,7 +418,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</para>
+                /// <para>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</para>
                 /// <para>This parameter is required.</para>
                 /// </summary>
                 [NameInMap("Conditions")]
@@ -426,23 +426,23 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public List<CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions> Conditions { get; set; }
                 public class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions : TeaModel {
                     /// <summary>
-                    /// <para>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</para>
+                    /// <para>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>request:SourceIp</b>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:SourceIp</b>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:DestinationDomain</b>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
+                    /// <item><description><para><b>request:DestinationDomain</b>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Uri</b>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Uri</b>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Method</b>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:Method</b>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:UserAgent</b>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:UserAgent</b>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:ContentType</b>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Http:ContentType</b>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Http:Header</b>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
+                    /// <item><description><para><b>request:Http:Header</b>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</para>
                     /// </description></item>
-                    /// <item><description><para><b>request:Protocol</b>: the request protocol. Used with string operators. Supported in the PreRequest phase.</para>
+                    /// <item><description><para><b>request:Protocol</b>: The request protocol. Used with string operators. Supported in the PreRequest phase.</para>
                     /// </description></item>
                     /// </list>
                     /// <para>This parameter is required.</para>
@@ -457,41 +457,41 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                     /// <summary>
                     /// <para>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>StringEquals</b>: exact string match.</para>
+                    /// <item><description><para><b>StringEquals</b>: The string exactly matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEquals</b>: string inequality.</para>
+                    /// <item><description><para><b>StringNotEquals</b>: The string does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: case-insensitive exact string match.</para>
+                    /// <item><description><para><b>StringEqualsIgnoreCase</b>: The string exactly matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: case-insensitive string inequality.</para>
+                    /// <item><description><para><b>StringNotEqualsIgnoreCase</b>: The string does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatch</b>: string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatch</b>: The string prefix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: case-insensitive string prefix match.</para>
+                    /// <item><description><para><b>StringPrefixMatchIgnoreCase</b>: The string prefix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatch</b>: string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatch</b>: The string prefix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: case-insensitive string prefix mismatch.</para>
+                    /// <item><description><para><b>StringPrefixNotMatchIgnoreCase</b>: The string prefix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatch</b>: string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatch</b>: The string suffix matches.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: case-insensitive string suffix match.</para>
+                    /// <item><description><para><b>StringSuffixMatchIgnoreCase</b>: The string suffix matches regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatch</b>: string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatch</b>: The string suffix does not match.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: case-insensitive string suffix mismatch.</para>
+                    /// <item><description><para><b>StringSuffixNotMatchIgnoreCase</b>: The string suffix does not match regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexMatch</b>: string regular expression match.</para>
+                    /// <item><description><para><b>StringRegexMatch</b>: The string matches the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringRegexNotMatch</b>: string regular expression mismatch.</para>
+                    /// <item><description><para><b>StringRegexNotMatch</b>: The string does not match the regular expression.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatch</b>: string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatch</b>: The string matches the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: case-insensitive string wildcard match.</para>
+                    /// <item><description><para><b>StringWildcardMatchIgnoreCase</b>: The string matches the wildcard regardless of case.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatch</b>: string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatch</b>: The string does not match the wildcard.</para>
                     /// </description></item>
-                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: case-insensitive string wildcard mismatch.</para>
+                    /// <item><description><para><b>StringWildcardNotMatchIgnoreCase</b>: The string does not match the wildcard regardless of case.</para>
                     /// </description></item>
                     /// <item><description><para><b>IpAddress</b>: The source IP address belongs to the specified IP address or CIDR block.</para>
                     /// </description></item>
@@ -528,7 +528,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+                /// <para>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -539,7 +539,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleName { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -548,6 +548,44 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 [NameInMap("Priority")]
                 [Validation(Required=false)]
                 public int? Priority { get; set; }
+
+            }
+
+        }
+
+        /// <summary>
+        /// <para>The forwarding policy.</para>
+        /// </summary>
+        [NameInMap("ForwardPolicy")]
+        [Validation(Required=false)]
+        public CreateEgressProxyRuleGroupRequestForwardPolicy ForwardPolicy { get; set; }
+        public class CreateEgressProxyRuleGroupRequestForwardPolicy : TeaModel {
+            /// <summary>
+            /// <para>Required when ForwardPolicy is specified. Direct indicates direct forwarding, and UpstreamProxy indicates forwarding through an upstream proxy.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Direct</para>
+            /// </summary>
+            [NameInMap("Mode")]
+            [Validation(Required=false)]
+            public string Mode { get; set; }
+
+            /// <summary>
+            /// <para>The list of associated upstream proxies. This parameter is required when Mode is set to UpstreamProxy and must not be specified when Mode is set to Direct.</para>
+            /// </summary>
+            [NameInMap("UpstreamProxies")]
+            [Validation(Required=false)]
+            public List<CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies> UpstreamProxies { get; set; }
+            public class CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies : TeaModel {
+                /// <summary>
+                /// <para>The ID of the upstream proxy. When UpstreamProxies is specified, this ID must be provided for each list item.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>epus-bp1ab2cd3ef4gh****</para>
+                /// </summary>
+                [NameInMap("EgressProxyUpstreamId")]
+                [Validation(Required=false)]
+                public string EgressProxyUpstreamId { get; set; }
 
             }
 

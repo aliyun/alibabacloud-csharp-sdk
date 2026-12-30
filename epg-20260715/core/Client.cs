@@ -18,9 +18,37 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
+            this._productId = "EPG";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("epg", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -39,8 +67,27 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>向出口代理地址池添加IP地址</para>
+        /// <para>Adds IP addresses to an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:</para>
+        /// <list type="bullet">
+        /// <item><description>You can add IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:<list type="bullet">
+        /// <item><description>If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.</description></item>
+        /// <item><description>If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.</description></item>
+        /// <item><description>The <b>AddIpAddressesToEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration change is in progress.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the IP addresses are added.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpAddressesToEgressProxyIpPoolRequest
@@ -99,8 +146,27 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>向出口代理地址池添加IP地址</para>
+        /// <para>Adds IP addresses to an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:</para>
+        /// <list type="bullet">
+        /// <item><description>You can add IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:<list type="bullet">
+        /// <item><description>If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.</description></item>
+        /// <item><description>If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.</description></item>
+        /// <item><description>The <b>AddIpAddressesToEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration change is in progress.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the IP addresses are added.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpAddressesToEgressProxyIpPoolRequest
@@ -159,8 +225,27 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>向出口代理地址池添加IP地址</para>
+        /// <para>Adds IP addresses to an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:</para>
+        /// <list type="bullet">
+        /// <item><description>You can add IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:<list type="bullet">
+        /// <item><description>If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.</description></item>
+        /// <item><description>If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.</description></item>
+        /// <item><description>The <b>AddIpAddressesToEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration change is in progress.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the IP addresses are added.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpAddressesToEgressProxyIpPoolRequest
@@ -177,8 +262,27 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>向出口代理地址池添加IP地址</para>
+        /// <para>Adds IP addresses to an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:</para>
+        /// <list type="bullet">
+        /// <item><description>You can add IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:<list type="bullet">
+        /// <item><description>If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.</description></item>
+        /// <item><description>If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.</description></item>
+        /// <item><description>The <b>AddIpAddressesToEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration change is in progress.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the IP addresses are added.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddIpAddressesToEgressProxyIpPoolRequest
@@ -195,17 +299,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches egress proxy rule groups to an egress proxy configuration.</para>
+        /// <para>Attaches egress rule groups to an egress configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:</para>
+        /// <para>When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
-        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
-        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
+        /// <item><description>This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.</description></item>
+        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:<list type="bullet">
+        /// <item><description>If the egress configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -268,17 +372,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches egress proxy rule groups to an egress proxy configuration.</para>
+        /// <para>Attaches egress rule groups to an egress configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:</para>
+        /// <para>When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
-        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
-        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
+        /// <item><description>This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.</description></item>
+        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:<list type="bullet">
+        /// <item><description>If the egress configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -341,17 +445,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches egress proxy rule groups to an egress proxy configuration.</para>
+        /// <para>Attaches egress rule groups to an egress configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:</para>
+        /// <para>When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
-        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
-        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
+        /// <item><description>This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.</description></item>
+        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:<list type="bullet">
+        /// <item><description>If the egress configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -372,17 +476,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches egress proxy rule groups to an egress proxy configuration.</para>
+        /// <para>Attaches egress rule groups to an egress configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:</para>
+        /// <para>When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
-        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
-        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
+        /// <item><description>This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.</description></item>
+        /// <item><description>The <b>AttachEgressProxyRuleGroupsToConfiguration</b> operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:<list type="bullet">
+        /// <item><description>If the egress configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress configuration is in the <b>Available</b> state, the attachment is successful.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -408,9 +512,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create an egress proxy configuration, take note of the following items:</para>
+        /// <para>Take note of the following when you call this operation to create an egress proxy configuration:</para>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Provisioning</b> state, the configuration is being created.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is created.</description></item>
         /// </list>
@@ -492,9 +596,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create an egress proxy configuration, take note of the following items:</para>
+        /// <para>Take note of the following when you call this operation to create an egress proxy configuration:</para>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Provisioning</b> state, the configuration is being created.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is created.</description></item>
         /// </list>
@@ -576,9 +680,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create an egress proxy configuration, take note of the following items:</para>
+        /// <para>Take note of the following when you call this operation to create an egress proxy configuration:</para>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Provisioning</b> state, the configuration is being created.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is created.</description></item>
         /// </list>
@@ -606,9 +710,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create an egress proxy configuration, take note of the following items:</para>
+        /// <para>Take note of the following when you call this operation to create an egress proxy configuration:</para>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>CreateEgressProxyConfiguration</b> operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Provisioning</b> state, the configuration is being created.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is created.</description></item>
         /// </list>
@@ -879,8 +983,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建出口代理地址池</para>
+        /// <para>Creates an egress proxy IP pool under a specified egress proxy gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.</description></item>
+        /// <item><description>If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.</description></item>
+        /// <item><description>The <b>CreateEgressProxyIpPool</b> operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the creation status of the egress proxy IP pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP pool is in the <b>Provisioning</b> state, the IP pool is being created.</description></item>
+        /// <item><description>If the egress proxy IP pool is in the <b>Available</b> state, the IP pool is created.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEgressProxyIpPoolRequest
@@ -967,8 +1085,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建出口代理地址池</para>
+        /// <para>Creates an egress proxy IP pool under a specified egress proxy gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.</description></item>
+        /// <item><description>If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.</description></item>
+        /// <item><description>The <b>CreateEgressProxyIpPool</b> operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the creation status of the egress proxy IP pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP pool is in the <b>Provisioning</b> state, the IP pool is being created.</description></item>
+        /// <item><description>If the egress proxy IP pool is in the <b>Available</b> state, the IP pool is created.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEgressProxyIpPoolRequest
@@ -1055,8 +1187,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建出口代理地址池</para>
+        /// <para>Creates an egress proxy IP pool under a specified egress proxy gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.</description></item>
+        /// <item><description>If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.</description></item>
+        /// <item><description>The <b>CreateEgressProxyIpPool</b> operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the creation status of the egress proxy IP pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP pool is in the <b>Provisioning</b> state, the IP pool is being created.</description></item>
+        /// <item><description>If the egress proxy IP pool is in the <b>Available</b> state, the IP pool is created.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEgressProxyIpPoolRequest
@@ -1073,8 +1219,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建出口代理地址池</para>
+        /// <para>Creates an egress proxy IP pool under a specified egress proxy gateway.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.</description></item>
+        /// <item><description>If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.</description></item>
+        /// <item><description>The <b>CreateEgressProxyIpPool</b> operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the creation status of the egress proxy IP pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP pool is in the <b>Provisioning</b> state, the IP pool is being created.</description></item>
+        /// <item><description>If the egress proxy IP pool is in the <b>Available</b> state, the IP pool is created.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateEgressProxyIpPoolRequest
@@ -1098,9 +1258,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create an egress rule group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.</description></item>
-        /// <item><description>Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.</description></item>
+        /// <item><description>Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rule group is being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is created.</description></item>
         /// </list>
@@ -1147,6 +1307,10 @@ namespace AlibabaCloud.SDK.EPG20260715
             {
                 bodyFlat["EgressProxyRules"] = request.EgressProxyRules;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardPolicy))
+            {
+                bodyFlat["ForwardPolicy"] = request.ForwardPolicy;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
                 body["ResourceGroupId"] = request.ResourceGroupId;
@@ -1188,9 +1352,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create an egress rule group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.</description></item>
-        /// <item><description>Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.</description></item>
+        /// <item><description>Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rule group is being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is created.</description></item>
         /// </list>
@@ -1237,6 +1401,10 @@ namespace AlibabaCloud.SDK.EPG20260715
             {
                 bodyFlat["EgressProxyRules"] = request.EgressProxyRules;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardPolicy))
+            {
+                bodyFlat["ForwardPolicy"] = request.ForwardPolicy;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
             {
                 body["ResourceGroupId"] = request.ResourceGroupId;
@@ -1278,9 +1446,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create an egress rule group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.</description></item>
-        /// <item><description>Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.</description></item>
+        /// <item><description>Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rule group is being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is created.</description></item>
         /// </list>
@@ -1310,9 +1478,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create an egress rule group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.</description></item>
-        /// <item><description>Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.</description></item>
+        /// <item><description>Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rule group is being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is created.</description></item>
         /// </list>
@@ -1342,10 +1510,10 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).</description></item>
-        /// <item><description>Within the same effective phase of an egress rule group, the priority of rules must be unique.</description></item>
-        /// <item><description>Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).</description></item>
+        /// <item><description>Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.</description></item>
+        /// <item><description>Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rules are being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are created.</description></item>
         /// </list>
@@ -1417,10 +1585,10 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).</description></item>
-        /// <item><description>Within the same effective phase of an egress rule group, the priority of rules must be unique.</description></item>
-        /// <item><description>Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).</description></item>
+        /// <item><description>Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.</description></item>
+        /// <item><description>Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rules are being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are created.</description></item>
         /// </list>
@@ -1492,10 +1660,10 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).</description></item>
-        /// <item><description>Within the same effective phase of an egress rule group, the priority of rules must be unique.</description></item>
-        /// <item><description>Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).</description></item>
+        /// <item><description>Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.</description></item>
+        /// <item><description>Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rules are being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are created.</description></item>
         /// </list>
@@ -1525,10 +1693,10 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <para>When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).</description></item>
-        /// <item><description>Within the same effective phase of an egress rule group, the priority of rules must be unique.</description></item>
-        /// <item><description>Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.</description></item>
-        /// <item><description>This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).</description></item>
+        /// <item><description>Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.</description></item>
+        /// <item><description>Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
         /// <item><description>If the egress rule group is in the <b>Provisioning</b> state, the rules are being created.</description></item>
         /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are created.</description></item>
         /// </list>
@@ -1551,7 +1719,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy configuration.</para>
+        /// <para>Deletes an egress configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1601,7 +1769,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy configuration.</para>
+        /// <para>Deletes an egress configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1651,7 +1819,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy configuration.</para>
+        /// <para>Deletes an egress configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1669,7 +1837,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy configuration.</para>
+        /// <para>Deletes an egress configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1694,7 +1862,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter that specifies the egress proxy gateway instance ID to delete.</description></item>
+        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter used to specify the instance ID of the egress proxy gateway to delete.</description></item>
         /// <item><description><c>ClientToken</c> is an optional parameter used to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
@@ -1753,7 +1921,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter that specifies the egress proxy gateway instance ID to delete.</description></item>
+        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter used to specify the instance ID of the egress proxy gateway to delete.</description></item>
         /// <item><description><c>ClientToken</c> is an optional parameter used to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
@@ -1812,7 +1980,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter that specifies the egress proxy gateway instance ID to delete.</description></item>
+        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter used to specify the instance ID of the egress proxy gateway to delete.</description></item>
         /// <item><description><c>ClientToken</c> is an optional parameter used to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
@@ -1839,7 +2007,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter that specifies the egress proxy gateway instance ID to delete.</description></item>
+        /// <item><description><c>EgressProxyGatewayId</c> is a required parameter used to specify the instance ID of the egress proxy gateway to delete.</description></item>
         /// <item><description><c>ClientToken</c> is an optional parameter used to ensure the idempotence of the request.</description></item>
         /// </list>
         /// </description>
@@ -1866,9 +2034,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter that specifies the ID of the egress proxy IP address pool to delete.</description></item>
+        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.</description></item>
         /// <item><description><b>ClientToken</b> is an optional parameter used to ensure the idempotence of the request.</description></item>
-        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request and does not perform the delete operation.</description></item>
+        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request without actually performing the delete operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1926,9 +2094,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter that specifies the ID of the egress proxy IP address pool to delete.</description></item>
+        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.</description></item>
         /// <item><description><b>ClientToken</b> is an optional parameter used to ensure the idempotence of the request.</description></item>
-        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request and does not perform the delete operation.</description></item>
+        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request without actually performing the delete operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1986,9 +2154,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter that specifies the ID of the egress proxy IP address pool to delete.</description></item>
+        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.</description></item>
         /// <item><description><b>ClientToken</b> is an optional parameter used to ensure the idempotence of the request.</description></item>
-        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request and does not perform the delete operation.</description></item>
+        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request without actually performing the delete operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2014,9 +2182,9 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter that specifies the ID of the egress proxy IP address pool to delete.</description></item>
+        /// <item><description><b>EgressProxyIpPoolId</b> is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.</description></item>
         /// <item><description><b>ClientToken</b> is an optional parameter used to ensure the idempotence of the request.</description></item>
-        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request and does not perform the delete operation.</description></item>
+        /// <item><description><b>DryRun</b> is an optional parameter. Default value: <c>false</c>. If you set this parameter to <c>true</c>, the system only prechecks the request without actually performing the delete operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2035,7 +2203,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy rule group.</para>
+        /// <para>Deletes an egress rule group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2085,7 +2253,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy rule group.</para>
+        /// <para>Deletes an egress rule group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2135,7 +2303,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy rule group.</para>
+        /// <para>Deletes an egress rule group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2153,7 +2321,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an egress proxy rule group.</para>
+        /// <para>Deletes an egress rule group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2171,7 +2339,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple egress proxy rules.</para>
+        /// <para>Deletes egress proxy rules in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2231,7 +2399,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple egress proxy rules.</para>
+        /// <para>Deletes egress proxy rules in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2291,7 +2459,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple egress proxy rules.</para>
+        /// <para>Deletes egress proxy rules in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2309,7 +2477,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes multiple egress proxy rules.</para>
+        /// <para>Deletes egress proxy rules in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2575,7 +2743,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <para>When you call this operation to disassociate egress proxy rule groups from an egress proxy configuration, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description>This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the disassociation is successful.</description></item>
         /// </list>
@@ -2648,7 +2816,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <para>When you call this operation to disassociate egress proxy rule groups from an egress proxy configuration, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description>This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the disassociation is successful.</description></item>
         /// </list>
@@ -2721,7 +2889,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <para>When you call this operation to disassociate egress proxy rule groups from an egress proxy configuration, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description>This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the disassociation is successful.</description></item>
         /// </list>
@@ -2752,7 +2920,7 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// <para>When you call this operation to disassociate egress proxy rule groups from an egress proxy configuration, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description>This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.</description></item>
-        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>The <b>DetachEgressProxyRuleGroupsFromConfiguration</b> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<list type="bullet">
         /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
         /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the disassociation is successful.</description></item>
         /// </list>
@@ -2780,7 +2948,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
+        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+        /// You can determine the current status of the egress proxy configuration based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2827,7 +2996,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
+        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+        /// You can determine the current status of the egress proxy configuration based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2874,7 +3044,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
+        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+        /// You can determine the current status of the egress proxy configuration based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2897,7 +3068,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
+        /// <para><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+        /// You can determine the current status of the egress proxy configuration based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the configuration is being created, and <b>Available</b> indicates that the configuration is created and available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2920,8 +3092,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
-        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the instance is being created, <b>Active</b> indicates that the instance is running, <b>Configuring</b> indicates that the instance is being reconfigured, and <b>Inactive</b> indicates that the instance is stopped.</para>
+        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
+        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b> value. For example, <b>Provisioning</b> indicates that the gateway is being created, <b>Active</b> indicates that the gateway is running, <b>Configuring</b> indicates that the gateway configuration is being changed, and <b>Inactive</b> indicates that the gateway is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2968,8 +3140,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
-        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the instance is being created, <b>Active</b> indicates that the instance is running, <b>Configuring</b> indicates that the instance is being reconfigured, and <b>Inactive</b> indicates that the instance is stopped.</para>
+        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
+        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b> value. For example, <b>Provisioning</b> indicates that the gateway is being created, <b>Active</b> indicates that the gateway is running, <b>Configuring</b> indicates that the gateway configuration is being changed, and <b>Inactive</b> indicates that the gateway is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3016,8 +3188,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
-        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the instance is being created, <b>Active</b> indicates that the instance is running, <b>Configuring</b> indicates that the instance is being reconfigured, and <b>Inactive</b> indicates that the instance is stopped.</para>
+        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
+        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b> value. For example, <b>Provisioning</b> indicates that the gateway is being created, <b>Active</b> indicates that the gateway is running, <b>Configuring</b> indicates that the gateway configuration is being changed, and <b>Inactive</b> indicates that the gateway is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3040,8 +3212,8 @@ namespace AlibabaCloud.SDK.EPG20260715
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
-        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b>. For example, <b>Provisioning</b> indicates that the instance is being created, <b>Active</b> indicates that the instance is running, <b>Configuring</b> indicates that the instance is being reconfigured, and <b>Inactive</b> indicates that the instance is stopped.</para>
+        /// <para><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
+        /// You can determine the current status of the egress proxy gateway based on the returned <b>Status</b> value. For example, <b>Provisioning</b> indicates that the gateway is being created, <b>Active</b> indicates that the gateway is running, <b>Configuring</b> indicates that the gateway configuration is being changed, and <b>Inactive</b> indicates that the gateway is stopped.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3059,13 +3231,13 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池详细信息</para>
+        /// <para>Queries the details of an egress proxy IP pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <para>通过提供<c>EgressProxyIpPoolId</c>，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的<c>EgressProxyIpPoolId</c>是有效的且属于您的账户。</para>
+        /// <para><em>GetEgressProxyIpPoolAttribute</em>* is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
+        /// You can determine the current status of the egress proxy IP pool based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the pool is being created, <b>Available</b> indicates that the pool is available, and <b>Configuring</b> indicates that the pool is being reconfigured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3107,13 +3279,13 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池详细信息</para>
+        /// <para>Queries the details of an egress proxy IP pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <para>通过提供<c>EgressProxyIpPoolId</c>，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的<c>EgressProxyIpPoolId</c>是有效的且属于您的账户。</para>
+        /// <para><em>GetEgressProxyIpPoolAttribute</em>* is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
+        /// You can determine the current status of the egress proxy IP pool based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the pool is being created, <b>Available</b> indicates that the pool is available, and <b>Configuring</b> indicates that the pool is being reconfigured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3155,13 +3327,13 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池详细信息</para>
+        /// <para>Queries the details of an egress proxy IP pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <para>通过提供<c>EgressProxyIpPoolId</c>，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的<c>EgressProxyIpPoolId</c>是有效的且属于您的账户。</para>
+        /// <para><em>GetEgressProxyIpPoolAttribute</em>* is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
+        /// You can determine the current status of the egress proxy IP pool based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the pool is being created, <b>Available</b> indicates that the pool is available, and <b>Configuring</b> indicates that the pool is being reconfigured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3179,13 +3351,13 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池详细信息</para>
+        /// <para>Queries the details of an egress proxy IP pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
-        /// <para>通过提供<c>EgressProxyIpPoolId</c>，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的<c>EgressProxyIpPoolId</c>是有效的且属于您的账户。</para>
+        /// <para><em>GetEgressProxyIpPoolAttribute</em>* is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
+        /// You can determine the current status of the egress proxy IP pool based on the returned <b>Status</b> parameter. For example, <b>Provisioning</b> indicates that the pool is being created, <b>Available</b> indicates that the pool is available, and <b>Configuring</b> indicates that the pool is being reconfigured.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3203,8 +3375,14 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组详细信息</para>
+        /// <para>Queries the details of an egress proxy rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>GetEgressProxyRuleGroupAttribute</em>* is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+        /// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetEgressProxyRuleGroupAttributeRequest
@@ -3245,8 +3423,14 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组详细信息</para>
+        /// <para>Queries the details of an egress proxy rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>GetEgressProxyRuleGroupAttribute</em>* is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+        /// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetEgressProxyRuleGroupAttributeRequest
@@ -3287,8 +3471,14 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组详细信息</para>
+        /// <para>Queries the details of an egress proxy rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>GetEgressProxyRuleGroupAttribute</em>* is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+        /// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetEgressProxyRuleGroupAttributeRequest
@@ -3305,8 +3495,14 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组详细信息</para>
+        /// <para>Queries the details of an egress proxy rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>GetEgressProxyRuleGroupAttribute</em>* is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+        /// The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GetEgressProxyRuleGroupAttributeRequest
@@ -3323,15 +3519,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of egress proxy configurations.</para>
+        /// <para>Queries egress proxy configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
-        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next call to continue the query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3408,15 +3604,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of egress proxy configurations.</para>
+        /// <para>Queries egress proxy configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
-        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next call to continue the query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3493,15 +3689,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of egress proxy configurations.</para>
+        /// <para>Queries egress proxy configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
-        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next call to continue the query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3520,15 +3716,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of egress proxy configurations.</para>
+        /// <para>Queries egress proxy configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <para><em>ListEgressProxyConfigurations</em>* is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
-        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next call to continue the query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3547,22 +3743,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理网关列表</para>
+        /// <para>Queries egress proxy gateway instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
+        /// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
+        /// <b>ListEgressProxyGateways</b> is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。</description></item>
-        /// <item><description><c>NextToken</c> 参数用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的结果，默认值为0。</description></item>
-        /// <item><description><c>VpcIds</c> 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。</description></item>
-        /// <item><description><c>EgressProxyGatewayIds</c> 和 <c>EgressProxyGatewayNames</c> 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。</description></item>
-        /// <item><description><c>Status</c> 参数可用于根据实例状态（如Active, Inactive等）进行过滤。</description></item>
-        /// <item><description><c>ResourceGroupId</c> 参数允许按资源组ID过滤查询结果。</description></item>
-        /// <item><description><c>Tags</c> 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-        /// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data is returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter the next time you invoke the operation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3647,22 +3838,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理网关列表</para>
+        /// <para>Queries egress proxy gateway instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
+        /// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
+        /// <b>ListEgressProxyGateways</b> is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。</description></item>
-        /// <item><description><c>NextToken</c> 参数用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的结果，默认值为0。</description></item>
-        /// <item><description><c>VpcIds</c> 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。</description></item>
-        /// <item><description><c>EgressProxyGatewayIds</c> 和 <c>EgressProxyGatewayNames</c> 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。</description></item>
-        /// <item><description><c>Status</c> 参数可用于根据实例状态（如Active, Inactive等）进行过滤。</description></item>
-        /// <item><description><c>ResourceGroupId</c> 参数允许按资源组ID过滤查询结果。</description></item>
-        /// <item><description><c>Tags</c> 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-        /// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data is returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter the next time you invoke the operation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3747,22 +3933,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理网关列表</para>
+        /// <para>Queries egress proxy gateway instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
+        /// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
+        /// <b>ListEgressProxyGateways</b> is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。</description></item>
-        /// <item><description><c>NextToken</c> 参数用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的结果，默认值为0。</description></item>
-        /// <item><description><c>VpcIds</c> 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。</description></item>
-        /// <item><description><c>EgressProxyGatewayIds</c> 和 <c>EgressProxyGatewayNames</c> 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。</description></item>
-        /// <item><description><c>Status</c> 参数可用于根据实例状态（如Active, Inactive等）进行过滤。</description></item>
-        /// <item><description><c>ResourceGroupId</c> 参数允许按资源组ID过滤查询结果。</description></item>
-        /// <item><description><c>Tags</c> 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-        /// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data is returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter the next time you invoke the operation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3781,22 +3962,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理网关列表</para>
+        /// <para>Queries egress proxy gateway instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
+        /// You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
+        /// <b>ListEgressProxyGateways</b> is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。</description></item>
-        /// <item><description><c>NextToken</c> 参数用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的结果，默认值为0。</description></item>
-        /// <item><description><c>VpcIds</c> 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。</description></item>
-        /// <item><description><c>EgressProxyGatewayIds</c> 和 <c>EgressProxyGatewayNames</c> 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。</description></item>
-        /// <item><description><c>Status</c> 参数可用于根据实例状态（如Active, Inactive等）进行过滤。</description></item>
-        /// <item><description><c>ResourceGroupId</c> 参数允许按资源组ID过滤查询结果。</description></item>
-        /// <item><description><c>Tags</c> 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-        /// 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data is returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter the next time you invoke the operation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3815,21 +3991,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池列表</para>
+        /// <para>Queries egress proxy IP pools.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>Invokes this API operation to perform a paged query of egress proxy IP pools.
+        /// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
+        /// <b>ListEgressProxyIpPools</b> is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于控制每页返回的结果数量，默认为20，最大值为1000。</description></item>
-        /// <item><description><c>NextToken</c> 用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的记录，默认值为0。</description></item>
-        /// <item><description>可以通过 <c>EgressProxyGatewayIds</c>, <c>EgressProxyIpPoolIds</c>, <c>EgressProxyIpPoolNames</c> 等参数进行过滤查询。</description></item>
-        /// <item><description><c>Status</c> 参数支持按状态过滤结果。</description></item>
-        /// <item><description><c>Tags</c> 参数可用于更细粒度的资源筛选。</description></item>
-        /// <item><description>返回结果中包含 <c>NextToken</c> 以便于继续请求后续页面的数据。</description></item>
-        /// <item><description><c>CreateTime</c> 字段表示的是UTC时间格式。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next invocation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3906,21 +4078,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池列表</para>
+        /// <para>Queries egress proxy IP pools.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>Invokes this API operation to perform a paged query of egress proxy IP pools.
+        /// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
+        /// <b>ListEgressProxyIpPools</b> is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于控制每页返回的结果数量，默认为20，最大值为1000。</description></item>
-        /// <item><description><c>NextToken</c> 用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的记录，默认值为0。</description></item>
-        /// <item><description>可以通过 <c>EgressProxyGatewayIds</c>, <c>EgressProxyIpPoolIds</c>, <c>EgressProxyIpPoolNames</c> 等参数进行过滤查询。</description></item>
-        /// <item><description><c>Status</c> 参数支持按状态过滤结果。</description></item>
-        /// <item><description><c>Tags</c> 参数可用于更细粒度的资源筛选。</description></item>
-        /// <item><description>返回结果中包含 <c>NextToken</c> 以便于继续请求后续页面的数据。</description></item>
-        /// <item><description><c>CreateTime</c> 字段表示的是UTC时间格式。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next invocation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3997,21 +4165,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池列表</para>
+        /// <para>Queries egress proxy IP pools.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>Invokes this API operation to perform a paged query of egress proxy IP pools.
+        /// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
+        /// <b>ListEgressProxyIpPools</b> is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于控制每页返回的结果数量，默认为20，最大值为1000。</description></item>
-        /// <item><description><c>NextToken</c> 用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的记录，默认值为0。</description></item>
-        /// <item><description>可以通过 <c>EgressProxyGatewayIds</c>, <c>EgressProxyIpPoolIds</c>, <c>EgressProxyIpPoolNames</c> 等参数进行过滤查询。</description></item>
-        /// <item><description><c>Status</c> 参数支持按状态过滤结果。</description></item>
-        /// <item><description><c>Tags</c> 参数可用于更细粒度的资源筛选。</description></item>
-        /// <item><description>返回结果中包含 <c>NextToken</c> 以便于继续请求后续页面的数据。</description></item>
-        /// <item><description><c>CreateTime</c> 字段表示的是UTC时间格式。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next invocation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4030,21 +4194,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理地址池列表</para>
+        /// <para>Queries egress proxy IP pools.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>Invokes this API operation to perform a paged query of egress proxy IP pools.
+        /// You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
+        /// <b>ListEgressProxyIpPools</b> is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
         /// <list type="bullet">
-        /// <item><description><c>MaxResults</c> 参数用于控制每页返回的结果数量，默认为20，最大值为1000。</description></item>
-        /// <item><description><c>NextToken</c> 用于分页查询时获取下一页的数据。</description></item>
-        /// <item><description><c>Skip</c> 参数用于跳过指定数量的记录，默认值为0。</description></item>
-        /// <item><description>可以通过 <c>EgressProxyGatewayIds</c>, <c>EgressProxyIpPoolIds</c>, <c>EgressProxyIpPoolNames</c> 等参数进行过滤查询。</description></item>
-        /// <item><description><c>Status</c> 参数支持按状态过滤结果。</description></item>
-        /// <item><description><c>Tags</c> 参数可用于更细粒度的资源筛选。</description></item>
-        /// <item><description>返回结果中包含 <c>NextToken</c> 以便于继续请求后续页面的数据。</description></item>
-        /// <item><description><c>CreateTime</c> 字段表示的是UTC时间格式。</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> parameter in the next invocation to continue the paged query.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4063,8 +4223,19 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组列表</para>
+        /// <para>Queries egress proxy rule groups.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API operation to query egress proxy rule groups in a specified region by page.
+        /// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+        /// <b>ListEgressProxyRuleGroups</b> is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <list type="bullet">
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEgressProxyRuleGroupsRequest
@@ -4139,8 +4310,19 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组列表</para>
+        /// <para>Queries egress proxy rule groups.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API operation to query egress proxy rule groups in a specified region by page.
+        /// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+        /// <b>ListEgressProxyRuleGroups</b> is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <list type="bullet">
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEgressProxyRuleGroupsRequest
@@ -4215,8 +4397,19 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组列表</para>
+        /// <para>Queries egress proxy rule groups.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API operation to query egress proxy rule groups in a specified region by page.
+        /// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+        /// <b>ListEgressProxyRuleGroups</b> is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <list type="bullet">
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEgressProxyRuleGroupsRequest
@@ -4233,8 +4426,19 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询出口代理规则组列表</para>
+        /// <para>Queries egress proxy rule groups.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API operation to query egress proxy rule groups in a specified region by page.
+        /// You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+        /// <b>ListEgressProxyRuleGroups</b> is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using <b>MaxResults</b> and <b>NextToken</b>:</para>
+        /// <list type="bullet">
+        /// <item><description>If <b>NextToken</b> is empty, all data has been returned.</description></item>
+        /// <item><description>If <b>NextToken</b> has a value, you can use it as the <b>NextToken</b> for the next call to continue the query.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListEgressProxyRuleGroupsRequest
@@ -4251,7 +4455,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to the specified resources.</para>
+        /// <para>Queries the tags associated with the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4315,7 +4519,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to the specified resources.</para>
+        /// <para>Queries the tags associated with the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4379,7 +4583,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to the specified resources.</para>
+        /// <para>Queries the tags associated with the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4397,7 +4601,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to the specified resources.</para>
+        /// <para>Queries the tags associated with the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4415,12 +4619,12 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource group to which a resource belongs.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.</para>
+        /// <para>Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4478,12 +4682,12 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource group to which a resource belongs.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.</para>
+        /// <para>Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4541,12 +4745,12 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource group to which a resource belongs.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.</para>
+        /// <para>Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4564,12 +4768,12 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource group to which a resource belongs.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.</para>
+        /// <para>Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4587,8 +4791,28 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从出口代理地址池移除IP地址</para>
+        /// <para>Removes IP addresses from an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>You can remove IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:<list type="bullet">
+        /// <item><description>If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.</description></item>
+        /// <item><description>If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.</description></item>
+        /// <item><description>At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.</description></item>
+        /// <item><description>The <b>RemoveIpAddressesFromEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration is being changed.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the addresses are removed.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpAddressesFromEgressProxyIpPoolRequest
@@ -4647,8 +4871,28 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从出口代理地址池移除IP地址</para>
+        /// <para>Removes IP addresses from an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>You can remove IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:<list type="bullet">
+        /// <item><description>If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.</description></item>
+        /// <item><description>If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.</description></item>
+        /// <item><description>At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.</description></item>
+        /// <item><description>The <b>RemoveIpAddressesFromEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration is being changed.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the addresses are removed.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpAddressesFromEgressProxyIpPoolRequest
@@ -4707,8 +4951,28 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从出口代理地址池移除IP地址</para>
+        /// <para>Removes IP addresses from an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>You can remove IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:<list type="bullet">
+        /// <item><description>If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.</description></item>
+        /// <item><description>If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.</description></item>
+        /// <item><description>At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.</description></item>
+        /// <item><description>The <b>RemoveIpAddressesFromEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration is being changed.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the addresses are removed.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpAddressesFromEgressProxyIpPoolRequest
@@ -4725,8 +4989,28 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>从出口代理地址池移除IP地址</para>
+        /// <para>Removes IP addresses from an egress proxy IP address pool.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>You can remove IP addresses only when the egress proxy IP address pool is in the <b>Available</b> state.</description></item>
+        /// <item><description>The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:<list type="bullet">
+        /// <item><description>If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.</description></item>
+        /// <item><description>If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.</description></item>
+        /// <item><description>At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.</description></item>
+        /// <item><description>The <b>RemoveIpAddressesFromEgressProxyIpPool</b> operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:<list type="bullet">
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the configuration is being changed.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the addresses are removed.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// RemoveIpAddressesFromEgressProxyIpPoolRequest
@@ -4743,7 +5027,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to a specified list of resources.</para>
+        /// <para>Creates and attaches tags to the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4807,7 +5091,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to a specified list of resources.</para>
+        /// <para>Creates and attaches tags to the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4871,7 +5155,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to a specified list of resources.</para>
+        /// <para>Creates and attaches tags to the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4889,7 +5173,7 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates and attaches tags to a specified list of resources.</para>
+        /// <para>Creates and attaches tags to the specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5079,8 +5363,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理配置属性</para>
+        /// <para>Updates the attributes of an egress proxy configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update an egress proxy configuration, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyConfigurationAttribute</b> operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyConfigurationAttributeRequest
@@ -5151,8 +5447,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理配置属性</para>
+        /// <para>Updates the attributes of an egress proxy configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update an egress proxy configuration, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyConfigurationAttribute</b> operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyConfigurationAttributeRequest
@@ -5223,8 +5531,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理配置属性</para>
+        /// <para>Updates the attributes of an egress proxy configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update an egress proxy configuration, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyConfigurationAttribute</b> operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyConfigurationAttributeRequest
@@ -5241,8 +5561,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理配置属性</para>
+        /// <para>Updates the attributes of an egress proxy configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update an egress proxy configuration, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyConfigurationAttribute</b> operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<list type="bullet">
+        /// <item><description>If the egress proxy configuration is in the <b>Configuring</b> state, the configuration is being updated.</description></item>
+        /// <item><description>If the egress proxy configuration is in the <b>Available</b> state, the configuration is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyConfigurationAttributeRequest
@@ -5259,8 +5591,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改出口代理网关属性</para>
+        /// <para>Modifies the attributes of an egress proxy gateway instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The <b>UpdateEgressProxyGatewayAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call <b>GetEgressProxyGatewayAttribute</b> to query the status of the egress proxy gateway instance:</para>
+        /// <list type="bullet">
+        /// <item><description>If the egress proxy gateway instance is in the <b>Configuring</b> state, the attributes are being modified.</description></item>
+        /// <item><description>If the egress proxy gateway instance is in the <b>Active</b> state, the attributes are modified.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyGatewayAttributeRequest
@@ -5339,8 +5680,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改出口代理网关属性</para>
+        /// <para>Modifies the attributes of an egress proxy gateway instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The <b>UpdateEgressProxyGatewayAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call <b>GetEgressProxyGatewayAttribute</b> to query the status of the egress proxy gateway instance:</para>
+        /// <list type="bullet">
+        /// <item><description>If the egress proxy gateway instance is in the <b>Configuring</b> state, the attributes are being modified.</description></item>
+        /// <item><description>If the egress proxy gateway instance is in the <b>Active</b> state, the attributes are modified.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyGatewayAttributeRequest
@@ -5419,8 +5769,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改出口代理网关属性</para>
+        /// <para>Modifies the attributes of an egress proxy gateway instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The <b>UpdateEgressProxyGatewayAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call <b>GetEgressProxyGatewayAttribute</b> to query the status of the egress proxy gateway instance:</para>
+        /// <list type="bullet">
+        /// <item><description>If the egress proxy gateway instance is in the <b>Configuring</b> state, the attributes are being modified.</description></item>
+        /// <item><description>If the egress proxy gateway instance is in the <b>Active</b> state, the attributes are modified.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyGatewayAttributeRequest
@@ -5437,8 +5796,17 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改出口代理网关属性</para>
+        /// <para>Modifies the attributes of an egress proxy gateway instance.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The <b>UpdateEgressProxyGatewayAttribute</b> operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call <b>GetEgressProxyGatewayAttribute</b> to query the status of the egress proxy gateway instance:</para>
+        /// <list type="bullet">
+        /// <item><description>If the egress proxy gateway instance is in the <b>Configuring</b> state, the attributes are being modified.</description></item>
+        /// <item><description>If the egress proxy gateway instance is in the <b>Active</b> state, the attributes are modified.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyGatewayAttributeRequest
@@ -5455,17 +5823,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理地址池属性</para>
+        /// <para>Updates the attributes of an egress proxy IP address pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>The <b>UpdateEgressProxyIpPoolAttribute</b> operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:</para>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyIpPoolId</c> 是必填参数，用来指定要更新的出口地址池ID。</description></item>
-        /// <item><description><c>DryRun</c> 参数可以设置为 <c>true</c> 来预检此次请求而不实际执行更改，默认值为 <c>false</c>。</description></item>
-        /// <item><description><c>Scheduler</c> 和 <c>HashFactor</c> 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。</description></item>
-        /// <item><description>其他参数如 <c>EgressProxyIpPoolName</c>, <c>Description</c> 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the attributes are being updated.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the attributes are updated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5536,17 +5902,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理地址池属性</para>
+        /// <para>Updates the attributes of an egress proxy IP address pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>The <b>UpdateEgressProxyIpPoolAttribute</b> operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:</para>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyIpPoolId</c> 是必填参数，用来指定要更新的出口地址池ID。</description></item>
-        /// <item><description><c>DryRun</c> 参数可以设置为 <c>true</c> 来预检此次请求而不实际执行更改，默认值为 <c>false</c>。</description></item>
-        /// <item><description><c>Scheduler</c> 和 <c>HashFactor</c> 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。</description></item>
-        /// <item><description>其他参数如 <c>EgressProxyIpPoolName</c>, <c>Description</c> 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the attributes are being updated.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the attributes are updated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5617,17 +5981,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理地址池属性</para>
+        /// <para>Updates the attributes of an egress proxy IP address pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>The <b>UpdateEgressProxyIpPoolAttribute</b> operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:</para>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyIpPoolId</c> 是必填参数，用来指定要更新的出口地址池ID。</description></item>
-        /// <item><description><c>DryRun</c> 参数可以设置为 <c>true</c> 来预检此次请求而不实际执行更改，默认值为 <c>false</c>。</description></item>
-        /// <item><description><c>Scheduler</c> 和 <c>HashFactor</c> 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。</description></item>
-        /// <item><description>其他参数如 <c>EgressProxyIpPoolName</c>, <c>Description</c> 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the attributes are being updated.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the attributes are updated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5646,17 +6008,15 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理地址池属性</para>
+        /// <para>Updates the attributes of an egress proxy IP address pool.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>请求说明</h2>
+        /// <para>The <b>UpdateEgressProxyIpPoolAttribute</b> operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call <b>GetEgressProxyIpPoolAttribute</b> to query the status of the egress proxy IP address pool:</para>
         /// <list type="bullet">
-        /// <item><description><c>EgressProxyIpPoolId</c> 是必填参数，用来指定要更新的出口地址池ID。</description></item>
-        /// <item><description><c>DryRun</c> 参数可以设置为 <c>true</c> 来预检此次请求而不实际执行更改，默认值为 <c>false</c>。</description></item>
-        /// <item><description><c>Scheduler</c> 和 <c>HashFactor</c> 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。</description></item>
-        /// <item><description>其他参数如 <c>EgressProxyIpPoolName</c>, <c>Description</c> 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Configuring</b> state, the attributes are being updated.</description></item>
+        /// <item><description>If the egress proxy IP address pool is in the <b>Available</b> state, the attributes are updated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5675,8 +6035,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理规则组属性</para>
+        /// <para>Updates the attributes of an egress rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update the attributes of an egress rule group, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyRuleGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rule group is being updated.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRuleGroupAttributeRequest
@@ -5716,6 +6088,16 @@ namespace AlibabaCloud.SDK.EPG20260715
             {
                 body["EgressProxyRuleGroupName"] = request.EgressProxyRuleGroupName;
             }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardPolicy))
+            {
+                bodyFlat["ForwardPolicy"] = request.ForwardPolicy;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
@@ -5737,8 +6119,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理规则组属性</para>
+        /// <para>Updates the attributes of an egress rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update the attributes of an egress rule group, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyRuleGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rule group is being updated.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRuleGroupAttributeRequest
@@ -5778,6 +6172,16 @@ namespace AlibabaCloud.SDK.EPG20260715
             {
                 body["EgressProxyRuleGroupName"] = request.EgressProxyRuleGroupName;
             }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForwardPolicy))
+            {
+                bodyFlat["ForwardPolicy"] = request.ForwardPolicy;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
@@ -5799,8 +6203,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理规则组属性</para>
+        /// <para>Updates the attributes of an egress rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update the attributes of an egress rule group, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyRuleGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rule group is being updated.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRuleGroupAttributeRequest
@@ -5817,8 +6233,20 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新出口代理规则组属性</para>
+        /// <para>Updates the attributes of an egress rule group.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to update the attributes of an egress rule group, take note of the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>The <b>UpdateEgressProxyRuleGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rule group is being updated.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rule group is updated.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRuleGroupAttributeRequest
@@ -5835,8 +6263,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量更新出口代理规则属性</para>
+        /// <para>Updates the attributes of egress proxy rules in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.</description></item>
+        /// <item><description>When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rules are being modified.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are successfully modified.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRulesAttributeRequest
@@ -5895,8 +6337,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量更新出口代理规则属性</para>
+        /// <para>Updates the attributes of egress proxy rules in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.</description></item>
+        /// <item><description>When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rules are being modified.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are successfully modified.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRulesAttributeRequest
@@ -5955,8 +6411,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量更新出口代理规则属性</para>
+        /// <para>Updates the attributes of egress proxy rules in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.</description></item>
+        /// <item><description>When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rules are being modified.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are successfully modified.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRulesAttributeRequest
@@ -5973,8 +6443,22 @@ namespace AlibabaCloud.SDK.EPG20260715
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量更新出口代理规则属性</para>
+        /// <para>Updates the attributes of egress proxy rules in batches.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:</para>
+        /// <list type="bullet">
+        /// <item><description>When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.</description></item>
+        /// <item><description>When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</description></item>
+        /// <item><description>This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<list type="bullet">
+        /// <item><description>If the egress rule group is in the <b>Configuring</b> state, the rules are being modified.</description></item>
+        /// <item><description>If the egress rule group is in the <b>Available</b> state, the rules are successfully modified.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateEgressProxyRulesAttributeRequest

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return per page when paging through a paged query. Valid values: 1 to 1000. Default value: 20.</para>
+        /// <para>The maximum number of entries to return per page in a paging query. Valid values: 1 to 1000. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

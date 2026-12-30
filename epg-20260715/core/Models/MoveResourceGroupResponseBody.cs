@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class MoveResourceGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A05AB5-5BED-56ED-8EE9-304FBC2F8537</para>

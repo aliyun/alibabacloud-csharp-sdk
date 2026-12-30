@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
     public class DeleteEgressProxyConfigurationRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate the value of this parameter on the client side. The value must be unique across different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</para>
+        /// <para><b>Note</b>: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: sends a check request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: The system sends a dry run request and does not delete the configuration. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the DryRunOperation error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</para>
+        /// <item><description><para><b>false</b> (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The ID of the egress proxy configuration.</para>
+        /// <para>The ID of the egress configuration.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

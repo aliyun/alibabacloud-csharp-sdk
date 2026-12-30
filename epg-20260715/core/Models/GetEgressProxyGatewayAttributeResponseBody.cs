@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string DefaultEgressProxyIpPoolId { get; set; }
 
         /// <summary>
-        /// <para>The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</para>
+        /// <para>The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>testEpg</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string EgressProxyGatewayId { get; set; }
 
         /// <summary>
-        /// <para>The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testEpg</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek2zye42m****</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         /// <list type="bullet">
         /// <item><description><b>Provisioning</b>: The instance is being created.</description></item>
         /// <item><description><b>Active</b>: The instance is running.</description></item>
-        /// <item><description><b>Configuring</b>: The instance is being reconfigured.</description></item>
+        /// <item><description><b>Configuring</b>: Upgrade/Downgrade in progress.</description></item>
         /// <item><description><b>Inactive</b>: The instance is stopped.</description></item>
         /// </list>
         /// 
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public List<GetEgressProxyGatewayAttributeResponseBodyTags> Tags { get; set; }
         public class GetEgressProxyGatewayAttributeResponseBodyTags : TeaModel {
             /// <summary>
-            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.</para>
+            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKey</para>
@@ -228,11 +228,30 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public List<GetEgressProxyGatewayAttributeResponseBodyZoneMappings> ZoneMappings { get; set; }
         public class GetEgressProxyGatewayAttributeResponseBodyZoneMappings : TeaModel {
             /// <summary>
-            /// <para>The zone status. Valid values:</para>
+            /// <para>The health check status of the gateway private IP address in the zone.</para>
+            /// </summary>
+            [NameInMap("HcStatus")]
+            [Validation(Required=false)]
+            public GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus HcStatus { get; set; }
+            public class GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus : TeaModel {
+                /// <summary>
+                /// <para>The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Healthy</para>
+                /// </summary>
+                [NameInMap("PrivateIpv4HcStatus")]
+                [Validation(Required=false)]
+                public string PrivateIpv4HcStatus { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The status of the zone. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Provisioning</b>: The zone is being created.</description></item>
             /// <item><description><b>Available</b>: The zone is available.</description></item>
-            /// <item><description><b>Configuring</b>: The zone is being reconfigured.</description></item>
+            /// <item><description><b>Configuring</b>: The zone configuration is being changed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

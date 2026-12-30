@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class UpdateEgressProxyGatewayAttributeResponseBody : TeaModel {
         /// <summary>
+        /// <para>The ID of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>01A05AC2-567F-5BB5-8F2D-436C4BE402E3</para>
         /// </summary>

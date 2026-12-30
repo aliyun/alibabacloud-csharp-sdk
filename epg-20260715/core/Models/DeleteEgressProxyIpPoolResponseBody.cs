@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class DeleteEgressProxyIpPoolResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A05ABB-C838-53FE-A5BB-D8475117BE6D</para>

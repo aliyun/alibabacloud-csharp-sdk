@@ -25,9 +25,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate the client token on the client side. Make sure that the client token is unique across different requests. The client token can only contain ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</para>
+        /// <para>Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Performs a dry run. The system checks the request without removing the resource tags. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: Performs a dry run without removing resource tags. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): Performs a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is directly executed.</para>
+        /// <item><description><para><b>false</b> (default): Sends a normal request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         /// <summary>
         /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>EgressProxyGateway</b>: egress proxy gateway instance</description></item>
-        /// <item><description><b>EgressProxyIpPool</b>: egress proxy IP address pool</description></item>
-        /// <item><description><b>EgressProxyConfiguration</b>: egress proxy configuration</description></item>
-        /// <item><description><b>EgressProxyRuleGroup</b>: egress proxy rule group</description></item>
+        /// <item><description><b>EgressProxyGateway</b>: Egress proxy gateway instance.</description></item>
+        /// <item><description><b>EgressProxyIpPool</b>: Egress proxy IP address pool.</description></item>
+        /// <item><description><b>EgressProxyConfiguration</b>: Egress configuration.</description></item>
+        /// <item><description><b>EgressProxyRuleGroup</b>: Egress rule group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

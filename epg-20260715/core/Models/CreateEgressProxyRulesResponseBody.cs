@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class CreateEgressProxyRulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).</para>
+        /// <para>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</para>
         /// </summary>
         [NameInMap("EgressProxyRules")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleId { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             }
 
             /// <summary>
-            /// <para>The list of rules for the pre-DNS stage (before DNS resolution).</para>
+            /// <para>The list of rules for the PreDns phase (before DNS resolution).</para>
             /// </summary>
             [NameInMap("PreDns")]
             [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleId { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             }
 
             /// <summary>
-            /// <para>The list of rules in the PreRequest stage (before request forwarding).</para>
+            /// <para>The list of rules for the PreRequest stage (before request forwarding).</para>
             /// </summary>
             [NameInMap("PreRequest")]
             [Validation(Required=false)]
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
                 public string EgressProxyRuleId { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
+                /// <para>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>

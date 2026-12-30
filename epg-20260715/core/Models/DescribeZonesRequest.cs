@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         /// <para>The supported languages. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh-CN</b>: Chinese</description></item>
-        /// <item><description><b>en-US</b>: English (default)</description></item>
+        /// <item><description><b>en-US</b> (default): English</description></item>
         /// <item><description><b>ja</b>: Japanese</description></item>
         /// </list>
         /// 

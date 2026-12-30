@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class GetEgressProxyConfigurationAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The creation time of the egress proxy configuration. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+        /// <para>The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-02T02:20:24Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions DefaultRulePhaseActions { get; set; }
         public class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions : TeaModel {
             /// <summary>
-            /// <para>The default action executed in the PostResponse phase (after a response is returned) when traffic does not match any rules. This phase only supports the value <b>Allow</b> (default), which indicates that the traffic is allowed.</para>
+            /// <para>The default action executed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the <b>Allow</b> value, which allows the traffic. This is the default value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Allow</para>
@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             /// <summary>
             /// <para>The default action executed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Allow</b> (default): allows the traffic.</para>
+            /// <item><description><para><b>Allow</b>: Allows the traffic. This is the default value.</para>
             /// </description></item>
-            /// <item><description><para><b>Deny</b>: denies the traffic.</para>
+            /// <item><description><para><b>Deny</b>: Denies the traffic.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -53,11 +53,11 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
             public string PreDns { get; set; }
 
             /// <summary>
-            /// <para>The default action executed in the PreRequest phase (before a request is forwarded) when traffic does not match any rules. Valid values:</para>
+            /// <para>The default action executed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Allow</b> (default): allows the traffic.</para>
+            /// <item><description><para><b>Allow</b>: Allows the traffic. This is the default value.</para>
             /// </description></item>
-            /// <item><description><para><b>Deny</b>: denies the traffic.</para>
+            /// <item><description><para><b>Deny</b>: Denies the traffic.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public List<GetEgressProxyConfigurationAttributeResponseBodyTags> Tags { get; set; }
         public class GetEgressProxyConfigurationAttributeResponseBodyTags : TeaModel {
             /// <summary>
-            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKey</para>

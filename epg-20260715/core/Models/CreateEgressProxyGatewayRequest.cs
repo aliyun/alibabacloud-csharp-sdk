@@ -35,11 +35,11 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only precheck the request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: prechecks the request without creating the egress proxy gateway instance. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: performs a dry run and does not create the egress proxy gateway instance. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends the request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.</para>
+        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The ID of the egress proxy configuration that is associated with the egress proxy gateway instance.</para>
+        /// <para>The ID of the egress proxy configuration associated with the egress proxy gateway instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 
         /// <summary>
         /// <para>The listener configurations of the egress proxy gateway instance.</para>
-        /// <para>Listeners in the same gateway instance cannot use the same port.</para>
+        /// <para>Listeners in the same gateway instance cannot use duplicate ports.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ListenerProperties")]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
         }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-gw80bb6a94f835db****</para>

@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.EPG20260715.Models
 {
     public class GetEgressProxyIpPoolAttributeRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the egress proxy IP pool.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
