@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeLoginBaseConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>, which indicates that the first page is returned.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Settings for paged query. The number of logon configuration entries to display on each page during paging. Default value: <b>5</b>, which indicates that five logon configuration entries are displayed on each page.</para>
+        /// <para>The Settings for the number of logon configurations to return on each page during paging in a paged query. Default value: <b>5</b>, which indicates that 5 logon configurations are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -30,18 +30,31 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The selection mode for the assets on which the policy takes effect. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The selection mode of the assets to which the policy applies. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>Target</b>: the UUID of the server to add or delete, or the ID of the server group.</description></item>
+        /// <item><description><b>Target</b>: the UUID of the server to add or remove, or the ID of the server group to which the server belongs.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the targetType parameter is set to uuid, this parameter specifies the UUID of the server. If the targetType parameter is set to groupId, this parameter specifies the ID of the server group. If the targetType parameter is set to global, this parameter is set to a hyphen (-).</para>
+        /// <para>If the targetType parameter is set to uuid, set this parameter to the UUID of the server. If the targetType parameter is set to groupId, set this parameter to the ID of the server group. If the targetType parameter is set to global, set this parameter to a hyphen (-).</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>targetType</b>: the selection mode for the assets on which the policy takes effect. Valid values:<list type="bullet">
-        /// <item><description><b>uuid</b>: queries by individual server.</description></item>
-        /// <item><description><b>groupId</b>: queries by server group.</description></item>
-        /// <item><description><b>global</b>: queries all servers.</description></item>
+        /// <item><description><b>targetType</b>: the selection mode of the assets to which the policy applies. Valid values:<list type="bullet">
+        /// <item><description><b>uuid</b>: Queries by server.</description></item>
+        /// <item><description><b>groupId</b>: Queries by server group.</description></item>
+        /// <item><description><b>global</b>: Queries all servers.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -54,12 +67,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>The type of logon configuration to query. Valid values:</para>
+        /// <para>The type of the logon configuration to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>login_common_location</b>: common logon location.</description></item>
-        /// <item><description><b>login_common_ip</b>: common logon IP address.</description></item>
-        /// <item><description><b>login_common_time</b>: common logon time.</description></item>
-        /// <item><description><b>login_common_account</b>: common logon account.</description></item>
+        /// <item><description><b>login_common_location</b>: Common logon location.</description></item>
+        /// <item><description><b>login_common_ip</b>: Common logon IP address.</description></item>
+        /// <item><description><b>login_common_time</b>: Common logon time.</description></item>
+        /// <item><description><b>login_common_account</b>: Common logon account.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

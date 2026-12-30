@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The policy type. Valid values:</para>
+        /// <para>The type of the policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>custom</b>: custom policy.</description></item>
         /// <item><description><b>common</b>: standard policy.</description></item>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CustomType { get; set; }
 
         /// <summary>
-        /// <para>The cycle of the baseline check. Valid values:</para>
+        /// <para>The cycle for the baseline check. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Every 1 day.</description></item>
         /// <item><description><b>3</b>: Every 3 days.</description></item>
@@ -44,15 +44,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The start time of the baseline check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: The baseline check starts between 00:00 and 06:00.</description></item>
-        /// <item><description><b>6</b>: The baseline check starts between 06:00 and 12:00.</description></item>
-        /// <item><description><b>12</b>: The baseline check starts between 12:00 and 18:00.</description></item>
-        /// <item><description><b>18</b>: The baseline check starts between 18:00 and 24:00.</description></item>
+        /// <item><description><b>0</b>: The baseline check starts at 00:00 and ends at 06:00.</description></item>
+        /// <item><description><b>6</b>: The baseline check starts at 06:00 and ends at 12:00.</description></item>
+        /// <item><description><b>12</b>: The baseline check starts at 12:00 and ends at 18:00.</description></item>
+        /// <item><description><b>18</b>: The baseline check starts at 18:00 and ends at 24:00.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is deprecated.</para>
         /// </remarks>
-        /// <para>The value indicates the start hour of the daily check period, in hours.</para>
+        /// <para>This value indicates the start hour of the daily check period, in hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>18</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CycleStartTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the policy execution. Format: hh:mm:ss.</para>
+        /// <para>The end time of the policy execution. The format is hh:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the baseline check policy.</para>
+        /// <para>The ID of the baseline policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>245</para>
@@ -94,22 +94,35 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The custom configuration of baseline check items. The value is in JSON format and contains the following parameters:</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public string ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The custom configurations for baseline check items. The value is in JSON format and includes the following parameters:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>typeName</b>: The baseline name.</para>
+        /// <item><description><para><b>typeName</b>: The name of the baseline.</para>
         /// </description></item>
         /// <item><description><para><b>checkDetails</b>: The check details. The value is in JSON format.</para>
         /// <list type="bullet">
         /// <item><description><para><b>checkId</b>: The ID of the check item.</para>
         /// </description></item>
-        /// <item><description><para><b>rules</b>: The policy configuration. The value is in JSON format.</para>
+        /// <item><description><para><b>rules</b>: The policy configurations. The value is in JSON format.</para>
         /// <list type="bullet">
         /// <item><description><para><b>ruleId</b>: The ID of the policy configuration.</para>
         /// </description></item>
-        /// <item><description><para><b>paramList</b>: The collection of policy parameter settings. The value is in JSON format.</para>
+        /// <item><description><para><b>paramList</b>: The policy parameter configurations. The value is in JSON format.</para>
         /// <list type="bullet">
-        /// <item><description><b>paramName</b>: The parameter name.</description></item>
-        /// <item><description><b>value</b>: The parameter settings value.</description></item>
+        /// <item><description><b>paramName</b>: The name of the parameter.</description></item>
+        /// <item><description><b>value</b>: The value of the parameter settings.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -126,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskCustomParams { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the check item. You can call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to obtain the subtype.</para>
+        /// <para>The subtype of the check item. You can call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to obtain the value.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -137,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskSubTypeName { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.X.X</para>
@@ -147,7 +160,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The start time of the policy execution. Format: hh:mm:ss.</para>
+        /// <para>The start time of the policy execution. The format is hh:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -160,8 +173,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The scan method of the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>groupId</b>: group-based scan.</description></item>
-        /// <item><description><b>uuid</b>: asset-based scan.</description></item>
+        /// <item><description><b>groupId</b>: group scan.</description></item>
+        /// <item><description><b>uuid</b>: asset scan.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

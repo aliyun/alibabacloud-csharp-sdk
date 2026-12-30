@@ -10,7 +10,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteTagWithUuidRequest : TeaModel {
         /// <summary>
-        /// <para>The tag name.</para>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The name of the tag.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TagName { get; set; }
 
         /// <summary>
-        /// <para>The list of server UUIDs.</para>
+        /// <para>The UUIDs of the servers.</para>
         /// <remarks>
-        /// <para>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.</para>
+        /// <para>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is left empty, Security Center deletes the tag from all servers.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

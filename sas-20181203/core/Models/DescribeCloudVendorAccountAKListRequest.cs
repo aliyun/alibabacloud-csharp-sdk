@@ -54,6 +54,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The status of the AK. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Enabled.</description></item>
@@ -68,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The username of the sub-account of the cloud provider to which the AK belongs.</para>
+        /// <para>The username of the sub-account of the cloud vendor to which the AK belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AlibabaCloud_***</para>
@@ -78,10 +91,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SubAccountName { get; set; }
 
         /// <summary>
-        /// <para>The cloud asset provider. Valid values:</para>
+        /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: HUAWEI CLOUD.</description></item>
+        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
         /// <item><description><b>Azure</b>: Azure.</description></item>
         /// <item><description><b>AWS</b>: AWS.</description></item>
         /// <item><description><b>VOLCENGINE</b>: Volcengine.</description></item>
@@ -94,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>BaiduCloud</b>: Baidu AI Cloud.</description></item>
         /// <item><description><b>WIZ</b>: Wiz.</description></item>
         /// <item><description><b>OracleCloud</b>: Oracle Cloud.</description></item>
-        /// <item><description><b>StateCloud</b>: CTYun.</description></item>
+        /// <item><description><b>StateCloud</b>: e-Surfing Cloud.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

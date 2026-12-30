@@ -19,12 +19,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The asset type. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server</description></item>
-            /// <item><description><b>1</b>: Server Load Balancer (SLB)</description></item>
+            /// <item><description><b>0</b>: ECS instance</description></item>
+            /// <item><description><b>1</b>: SLB instance</description></item>
             /// <item><description><b>2</b>: NAT gateway</description></item>
-            /// <item><description><b>3</b>: RDS database</description></item>
-            /// <item><description><b>4</b>: MongoDB database</description></item>
-            /// <item><description><b>5</b>: Redis database</description></item>
+            /// <item><description><b>3</b>: ApsaraDB RDS instance</description></item>
+            /// <item><description><b>4</b>: ApsaraDB for MongoDB instance</description></item>
+            /// <item><description><b>5</b>: ApsaraDB for Redis instance</description></item>
             /// <item><description><b>6</b>: Container image</description></item>
             /// <item><description><b>7</b>: Container</description></item>
             /// </list>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AuthModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The authorization version of the asset. Valid values:</para>
+            /// <para>The authorization edition of the asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Free Edition (unauthorized)</description></item>
             /// <item><description><b>6</b>: Anti-virus Edition</description></item>
@@ -78,11 +78,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? Bind { get; set; }
 
             /// <summary>
-            /// <para>The status of the Security Center agent. Valid values:  </para>
+            /// <para>The status of the agent. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>pause</b>: Protection paused.</description></item>
-            /// <item><description><b>online</b>: Protected.</description></item>
-            /// <item><description><b>offline</b>: Unprotected.</description></item>
+            /// <item><description><b>pause</b>: protection paused</description></item>
+            /// <item><description><b>online</b>: protected</description></item>
+            /// <item><description><b>offline</b>: unprotected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,11 +95,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The sub-status of the agent on the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>online</b>: Online. This indicates that the Security Center agent on the asset is <b>enabled</b>.</description></item>
-            /// <item><description><b>offline</b>: Offline. This indicates that the Security Center agent on the asset is <b>disabled</b>.</description></item>
-            /// <item><description><b>pause</b>: Paused. This indicates that the Security Center agent on the asset is <b>paused for protection</b>.</description></item>
-            /// <item><description><b>uninstalled</b>: Uninstalled. This indicates that the Security Center agent is <b>not installed</b> on the asset.</description></item>
-            /// <item><description><b>stopped</b>: Stopped. This indicates that the server where the asset resides is <b>shut down</b>.</description></item>
+            /// <item><description><b>online</b>: Online, which indicates that the agent is <b>enabled</b>.</description></item>
+            /// <item><description><b>offline</b>: Offline, which indicates that the agent is <b>disabled</b>.</description></item>
+            /// <item><description><b>pause</b>: Paused, which indicates that the agent protection is <b>paused</b>.</description></item>
+            /// <item><description><b>uninstalled</b>: Uninstalled, which indicates that the agent is <b>not installed</b>.</description></item>
+            /// <item><description><b>stopped</b>: Stopped, which indicates that the server is <b>shut down</b>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClientSubStatus { get; set; }
 
             /// <summary>
-            /// <para>The version of the Security Center agent.</para>
+            /// <para>The version of the agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0.0</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The IP addresses of the server.</para>
+            /// <para>The list of IP addresses of the server.</para>
             /// </summary>
             [NameInMap("IpList")]
             [Validation(Required=false)]
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Os { get; set; }
 
             /// <summary>
-            /// <para>The bit version of the operating system on the server.</para>
+            /// <para>The bit length of the server operating system version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Linux 64bit</para>
@@ -429,7 +429,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The name of the account to which the AccessKey pair belongs.</para>
             /// <remarks>
-            /// <para>This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.</para>
+            /// <para>This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -440,7 +440,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string VendorAuthAlias { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the VPC-connected instance where the server resides.</para>
+            /// <para>The ID of the VPC where the server resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1fs3bwonlfq503w****</para>

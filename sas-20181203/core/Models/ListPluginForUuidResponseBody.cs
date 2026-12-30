@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Indicates whether the plug-in is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: enabled</description></item>
-                /// <item><description><b>false</b>: disabled</description></item>
+                /// <item><description><b>true</b>: Enabled.</description></item>
+                /// <item><description><b>false</b>: Disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The authorization and binding information of the plug-in. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>authorized</b>: authorized</description></item>
-                /// <item><description><b>unauthorized</b>: unauthorized</description></item>
-                /// <item><description><b>unbind</b>: unbound</description></item>
-                /// <item><description><b>nonsupport</b>: not supported</description></item>
+                /// <item><description><b>authorized</b>: Authorized.</description></item>
+                /// <item><description><b>unauthorized</b>: Unauthorized.</description></item>
+                /// <item><description><b>unbind</b>: Unbound.</description></item>
+                /// <item><description><b>nonsupport</b>: Not supported.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -56,8 +56,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Indicates whether the configuration is global. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: yes</description></item>
-                /// <item><description><b>false</b>: no</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The name of the plugin type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>alihips</b>: executes virus and trojan protection features</description></item>
-                /// <item><description><b>alisecguard</b>: executes attack prevention features</description></item>
-                /// <item><description><b>alinet</b>: protects servers against network-side attacks</description></item>
+                /// <item><description><b>alihips</b>: Executes virus and trojan protection features.</description></item>
+                /// <item><description><b>alisecguard</b>: Executes attack prevention features.</description></item>
+                /// <item><description><b>alinet</b>: Defends against network-side attacks on the server.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -87,8 +87,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The runtime mode last reported by the plug-in. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: eBPF mode</description></item>
-            /// <item><description><b>0</b>: kernel driver mode</description></item>
+            /// <item><description><b>1</b>: eBPF mode.</description></item>
+            /// <item><description><b>0</b>: Kernel driver mode.</description></item>
             /// </list>
             /// <para>If this field is not returned, the runtime mode has not been reported.</para>
             /// 
@@ -112,9 +112,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The name of the plugin type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>alihips</b>: executes virus and trojan protection features</description></item>
-            /// <item><description><b>alisecguard</b>: executes attack prevention features</description></item>
-            /// <item><description><b>alinet</b>: protects servers against network-side attacks</description></item>
+            /// <item><description><b>alihips</b>: Executes virus and trojan protection features.</description></item>
+            /// <item><description><b>alisecguard</b>: Executes attack prevention features.</description></item>
+            /// <item><description><b>alinet</b>: Defends against network-side attacks on the server.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,8 +127,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the plug-in is installed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: installed</description></item>
-            /// <item><description><b>false</b>: not installed</description></item>
+            /// <item><description><b>true</b>: Installed.</description></item>
+            /// <item><description><b>false</b>: Not installed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -141,8 +141,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the plug-in is online. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: online</description></item>
-            /// <item><description><b>false</b>: offline</description></item>
+            /// <item><description><b>true</b>: Online.</description></item>
+            /// <item><description><b>false</b>: Offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? PluginOnlineStatus { get; set; }
 
             /// <summary>
-            /// <para>The version of the plug-in.</para>
+            /// <para>The plug-in version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00_10</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information of the error code.</para>
+        /// <para>The detailed information about the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

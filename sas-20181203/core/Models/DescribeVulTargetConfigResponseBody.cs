@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the configurations.</para>
+        /// <para>The list of server vulnerability configurations.</para>
         /// </summary>
         [NameInMap("TargetConfigs")]
         [Validation(Required=false)]
         public List<DescribeVulTargetConfigResponseBodyTargetConfigs> TargetConfigs { get; set; }
         public class DescribeVulTargetConfigResponseBodyTargetConfigs : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the vulnerability scan feature is enabled for the server.</para>
+            /// <para>The vulnerability switch for the server. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>off</b>: disabled</description></item>
             /// <item><description><b>on</b>: enabled</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the vulnerability scan feature is enabled for all servers. Valid values:</para>
+            /// <para>The global switch. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>off</b>: disabled</description></item>
             /// <item><description><b>on</b>: enabled</description></item>
@@ -55,12 +55,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OverAllConfig { get; set; }
 
             /// <summary>
-            /// <para>The type of the vulnerability. Valid values:</para>
+            /// <para>The type of vulnerability to query. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
             /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
             /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-            /// <item><description><b>emg</b>: urgent vulnerability</description></item>
+            /// <item><description><b>emg</b>: emergency vulnerability</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

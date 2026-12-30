@@ -27,8 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Account { get; set; }
 
             /// <summary>
-            /// <para>The end time of the common logon time range.</para>
-            /// <para>The time is in the HH:mm format, which represents a daily time range in the 24-hour clock.</para>
+            /// <para>The end time of the common logon time period. The time is in the HH:mm format, which indicates a daily time period in the 24-hour clock.</para>
             /// 
             /// <b>Example:</b>
             /// <para>07:00</para>
@@ -58,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Location { get; set; }
 
             /// <summary>
-            /// <para>The remark information displayed for the corresponding configuration.</para>
+            /// <para>The remark of the configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -68,8 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The start time of the common logon time range.</para>
-            /// <para>The time is in the HH:mm format, which represents a daily time range in the 24-hour clock.</para>
+            /// <para>The start time of the common logon time period. The time is in the HH:mm format, which indicates a daily time period in the 24-hour clock.</para>
             /// 
             /// <b>Example:</b>
             /// <para>08:00</para>
@@ -79,14 +77,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The list of details about the servers on which the rule takes effect.</para>
+            /// <para>The list of details about the servers to which the rule applies.</para>
             /// </summary>
             [NameInMap("TargetList")]
             [Validation(Required=false)]
             public List<DescribeLoginBaseConfigsResponseBodyBaseConfigsTargetList> TargetList { get; set; }
             public class DescribeLoginBaseConfigsResponseBodyBaseConfigsTargetList : TeaModel {
                 /// <summary>
-                /// <para>The UUID of the server on which the rule takes effect, or the ID of the server group to which the server belongs.</para>
+                /// <para>The UUID of the server or the ID of the server group to which the rule applies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0011ea53-738c-4bff-93be-ce6a1cc9****</para>
@@ -96,11 +94,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Target { get; set; }
 
                 /// <summary>
-                /// <para>The selection mode for the assets on which the rule takes effect. Valid values:</para>
+                /// <para>The selection mode of the assets to which the rule applies. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>uuid</b>: added by individual asset.</description></item>
-                /// <item><description><b>groupId</b>: added by server group.</description></item>
-                /// <item><description><b>global</b>: all assets are selected.</description></item>
+                /// <item><description><b>uuid</b>: Adds a single asset.</description></item>
+                /// <item><description><b>groupId</b>: Adds assets by server group.</description></item>
+                /// <item><description><b>global</b>: Adds all assets.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of servers on which the rule takes effect.</para>
+            /// <para>The number of servers to which the rule applies.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13</para>
@@ -135,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query. This is used for paging through the results.</para>
+        /// <para>The page number of the current paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -145,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of logon configuration entries displayed on each page in a paged query. This is used for paging through the results. Default value: <b>20</b>, which indicates that 20 logon configuration entries are displayed on each page.</para>
+        /// <para>The number of logon configurations to return on each page during paging in a paged query. Default value: <b>20</b>, which indicates that 20 logon configurations are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -155,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2C2D4B3C-0524-17B1-93D2-DA50119F4E1E</para>
@@ -165,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of logon configuration entries returned.</para>
+        /// <para>The total number of returned logon configurations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddCloudVendorAccountAKResponseBody : TeaModel {
         /// <summary>
-        /// <para>The added AK information.</para>
+        /// <para>The added AccessKey information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AddCloudVendorAccountAKResponseBodyData Data { get; set; }
         public class AddCloudVendorAccountAKResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AK type. Valid values:</para>
+            /// <para>The AccessKey type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>primary</b>: Primary account.</description></item>
-            /// <item><description><b>sub</b>: Sub-account.</description></item>
+            /// <item><description><b>primary</b>: primary account</description></item>
+            /// <item><description><b>sub</b>: sub-account</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AkType { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the AK.</para>
+            /// <para>The unique ID of the AccessKey.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2158</para>
@@ -41,14 +41,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AuthId { get; set; }
 
             /// <summary>
-            /// <para>The list of modules associated with the AK.</para>
+            /// <para>The list of modules associated with the AccessKey.</para>
             /// </summary>
             [NameInMap("AuthModules")]
             [Validation(Required=false)]
             public List<AddCloudVendorAccountAKResponseBodyDataAuthModules> AuthModules { get; set; }
             public class AddCloudVendorAccountAKResponseBodyDataAuthModules : TeaModel {
                 /// <summary>
-                /// <para>The module exception information.</para>
+                /// <para>The module exception message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ak_domain_error</para>
@@ -58,12 +58,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The module code. Valid values:</para>
+                /// <para>The code of the module. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>HOST</b>: Host.</description></item>
-                /// <item><description><b>CSPM</b>: Cloud product configuration check.</description></item>
-                /// <item><description><b>SIEM</b>: Cloud SIEM.</description></item>
-                /// <item><description><b>TRIAL</b>: Log audit.</description></item>
+                /// <item><description><b>HOST</b>: host</description></item>
+                /// <item><description><b>CSPM</b>: cloud product configuration check</description></item>
+                /// <item><description><b>SIEM</b>: CloudSiem</description></item>
+                /// <item><description><b>TRIAL</b>: log audit</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -96,10 +96,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The module status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: In use.</description></item>
-                /// <item><description><b>1</b>: Usage exception.</description></item>
-                /// <item><description><b>2</b>: Validity verification in progress.</description></item>
-                /// <item><description><b>3</b>: Validity verification timed out.</description></item>
+                /// <item><description><b>0</b>: in use</description></item>
+                /// <item><description><b>1</b>: abnormal</description></item>
+                /// <item><description><b>2</b>: validating</description></item>
+                /// <item><description><b>3</b>: validation timed out</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? ModuleServiceStatus { get; set; }
 
                 /// <summary>
-                /// <para>The description of the associated permissions for the module.</para>
+                /// <para>The description of the associate permissions for the module.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Read permission of the cloud server or virtual machine</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CtdrCloudUserId { get; set; }
 
             /// <summary>
-            /// <para>The AK exception information.</para>
+            /// <para>The AccessKey exception message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The IAM user is forbidden in the currently selected region</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The AK parameter ID.</para>
+            /// <para>The AccessKey ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AE6SLd****</para>
@@ -155,12 +155,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SecretId { get; set; }
 
             /// <summary>
-            /// <para>The usage status of the AK. Valid values:</para>
+            /// <para>The usage status of the AccessKey. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: In use.</description></item>
-            /// <item><description><b>1</b>: Usage exception.</description></item>
-            /// <item><description><b>2</b>: Validity verification in progress.</description></item>
-            /// <item><description><b>3</b>: Validity verification timed out.</description></item>
+            /// <item><description><b>0</b>: in use</description></item>
+            /// <item><description><b>1</b>: abnormal</description></item>
+            /// <item><description><b>2</b>: validating</description></item>
+            /// <item><description><b>3</b>: validation timed out</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -171,10 +171,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ServiceStatus { get; set; }
 
             /// <summary>
-            /// <para>The AK status. Valid values:</para>
+            /// <para>The AccessKey status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Enabled.</description></item>
-            /// <item><description><b>1</b>: Disabled.</description></item>
+            /// <item><description><b>0</b>: enabled</description></item>
+            /// <item><description><b>1</b>: disabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -187,21 +187,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The cloud asset vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-            /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
-            /// <item><description><b>Azure</b>: Azure.</description></item>
-            /// <item><description><b>AWS</b>: AWS.</description></item>
-            /// <item><description><b>VOLCENGINE</b>: Volcengine.</description></item>
-            /// <item><description><b>google</b>: Google Cloud.</description></item>
-            /// <item><description><b>CHAITIN</b>: Chaitin Tech.</description></item>
-            /// <item><description><b>FORTINET</b>: Fortinet.</description></item>
-            /// <item><description><b>THREATBOOK</b>: ThreatBook.</description></item>
-            /// <item><description><b>KingsoftCloud</b>: Kingsoft Cloud.</description></item>
-            /// <item><description><b>UCloud</b>: UCloud.</description></item>
-            /// <item><description><b>BaiduCloud</b>: Baidu AI Cloud.</description></item>
-            /// <item><description><b>WIZ</b>: Wiz.</description></item>
-            /// <item><description><b>OracleCloud</b>: Oracle Cloud.</description></item>
-            /// <item><description><b>StateCloud</b>: e-Surfing Cloud.</description></item>
+            /// <item><description><b>Tencent</b>: Tencent Cloud</description></item>
+            /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud</description></item>
+            /// <item><description><b>Azure</b>: Azure</description></item>
+            /// <item><description><b>AWS</b>: AWS</description></item>
+            /// <item><description><b>VOLCENGINE</b>: Volcengine</description></item>
+            /// <item><description><b>google</b>: Google Cloud</description></item>
+            /// <item><description><b>CHAITIN</b>: Chaitin Tech</description></item>
+            /// <item><description><b>FORTINET</b>: Fortinet</description></item>
+            /// <item><description><b>THREATBOOK</b>: ThreatBook</description></item>
+            /// <item><description><b>KingsoftCloud</b>: Kingsoft Cloud</description></item>
+            /// <item><description><b>UCloud</b>: UCloud</description></item>
+            /// <item><description><b>BaiduCloud</b>: Baidu AI Cloud</description></item>
+            /// <item><description><b>WIZ</b>: Wiz</description></item>
+            /// <item><description><b>OracleCloud</b>: Oracle Cloud</description></item>
+            /// <item><description><b>StateCloud</b>: e-Surfing Cloud</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -212,9 +212,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Vendor { get; set; }
 
             /// <summary>
-            /// <para>The name of the AK account.</para>
+            /// <para>The name of the AccessKey account.</para>
             /// <remarks>
-            /// <para>This parameter is used to identify the account information to which the third-party host assets belong.</para>
+            /// <para>This parameter is used to identify the account to which the third-party host assets belong.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

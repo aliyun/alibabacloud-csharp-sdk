@@ -23,6 +23,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Config { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public string ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The source IP address.</para>
         /// 

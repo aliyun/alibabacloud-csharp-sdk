@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateAgentClientInstallResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the agent installation request.</para>
+        /// <para>The result of the request to install the agent.</para>
         /// </summary>
         [NameInMap("AegisCelintInstallResposeList")]
         [Validation(Required=false)]

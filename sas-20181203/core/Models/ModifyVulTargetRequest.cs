@@ -28,6 +28,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Config { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public string ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The operation target. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">

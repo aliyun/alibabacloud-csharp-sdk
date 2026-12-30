@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateAgentClientInstallRequest : TeaModel {
         /// <summary>
-        /// <para>The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</para>
+        /// <para>The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to successfully call this operation. If you specify <b>InstanceIds</b>, you must also specify <b>Region</b> and <b>Os</b>.</para>
+        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to call this operation. If you specify <b>InstanceIds</b>, you must also specify <b>Region</b> and <b>Os</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -55,15 +55,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The region where the server resides. Valid values include but are not limited to:</para>
         /// <list type="bullet">
-        /// <item><description><para>cn-hangzhou: China (Hangzhou)</para>
+        /// <item><description><para>cn-hangzhou: Hangzhou</para>
         /// </description></item>
-        /// <item><description><para>cn-beijing: China (Beijing)</para>
+        /// <item><description><para>cn-beijing: Beijing</para>
         /// </description></item>
-        /// <item><description><para>cn-shanghai: China (Shanghai)</para>
+        /// <item><description><para>cn-shanghai: Shanghai</para>
         /// </description></item>
-        /// <item><description><para>cn-zhangjiakou: China (Zhangjiakou)</para>
+        /// <item><description><para>cn-zhangjiakou: Zhangjiakou</para>
         /// </description></item>
-        /// <item><description><para>cn-shenzhen: China (Shenzhen)</para>
+        /// <item><description><para>cn-shenzhen: Shenzhen</para>
         /// </description></item>
         /// </list>
         /// 
@@ -75,9 +75,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
         /// <remarks>
-        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to successfully call this operation.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</para>
+        /// <remarks>
+        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to call this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

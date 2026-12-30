@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation to obtain the ID.</para>
+        /// <para>The ID of the image registry. You can obtain the image registry ID by calling the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>390103286</para>
@@ -58,6 +58,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RegistryHostIp")]
         [Validation(Required=false)]
         public string RegistryHostIp { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member account in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The number of images scanned per hour.</para>

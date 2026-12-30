@@ -31,6 +31,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string InstallCode { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The list of UUIDs for the proxy machines.</para>
         /// <para>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</para>

@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the task is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: enabled</description></item>
-            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled.</description></item>
+            /// <item><description><b>0</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,8 +93,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The unit of the scan period. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>day</b>: day</description></item>
-            /// <item><description><b>hour</b>: hour</description></item>
+            /// <item><description><b>day</b>: day.</description></item>
+            /// <item><description><b>hour</b>: hour.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task, in hours.</para>
+            /// <para>The end time of the task (in hours).</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TargetEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the task, in hours.</para>
+            /// <para>The start time of the task (in hours).</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeCycleTaskListResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeCycleTaskListResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page for a paging query.</para>
+            /// <para>The number of entries returned on the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page for a paging query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned on each page for a paging query.</para>
+            /// <para>The maximum number of entries returned per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
