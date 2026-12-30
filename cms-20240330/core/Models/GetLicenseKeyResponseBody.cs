@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The description of the purpose of the access credential. If not specified, null is returned.</para>
+            /// <para>The description of the access credential. If not specified, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Application access credential</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the access credential is the default credential.</para>
+            /// <para>Indicates whether the access credential is the default one.</para>
             /// </summary>
             [NameInMap("isDefault")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string LicenseKey { get; set; }
 
             /// <summary>
-            /// <para>The last modified time.</para>
+            /// <para>The last update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T08:00:00.000Z</para>

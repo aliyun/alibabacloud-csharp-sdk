@@ -75,14 +75,6 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <b>Example:</b>
-        /// <para>INSTANCE</para>
-        /// </summary>
-        [NameInMap("scope")]
-        [Validation(Required=false)]
-        public string Scope { get; set; }
-
-        /// <summary>
-        /// <b>Example:</b>
         /// <para>MANUAL</para>
         /// </summary>
         [NameInMap("source")]

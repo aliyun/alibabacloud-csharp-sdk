@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ApplyAlertRuleTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to execute the task in the background. A value of <c>true</c> indicates that the task is submitted for background execution and the initial processing result is returned immediately. A value of <c>false</c> indicates synchronous execution and returns the current processing result. Default value: <c>false</c>.</para>
+        /// <para>Specifies whether to execute the task in the background. Valid values: <c>true</c>: Submits the task for background execution and immediately returns the initial processing result. <c>false</c>: Executes the task synchronously and returns the current processing result. Default value: <c>false</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Async { get; set; }
 
         /// <summary>
-        /// <para>The call source for delivering the alert rule. For example, <c>health</c> indicates the health business.</para>
+        /// <para>The call source for delivering the alert rule. For example, <c>health</c> indicates the health service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>health</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The location and filtering conditions for the Runbook template, provided as a JSON string. <c>runbookSetName</c> is the required rule set name, and <c>runbookDomain</c> is the domain of the rule set. You can use <c>runbookTemplateName</c> and <c>runbookRuleName</c> to filter templates or rules. To specify multiple rules, use <c>runbookRuleNameList</c>. A single rule name takes precedence over the list.</para>
+        /// <para>The location and filter conditions of the Runbook template, specified as a JSON string. <c>runbookSetName</c> is the required name of the rule set, and <c>runbookDomain</c> is the domain of the rule set. You can use <c>runbookTemplateName</c> and <c>runbookRuleName</c> to filter templates or rules. To specify multiple rules, use <c>runbookRuleNameList</c>. A single rule name takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;runbookDomain&quot;:&quot;acs&quot;,&quot;runbookSetName&quot;:&quot;acs.cms.demo.health&quot;}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>The language used for the display name, summary, and description of the alert rule. Valid values: <c>zh</c> for Chinese and <c>en</c> for English. Default value: <c>zh</c>.</para>
+        /// <para>Specifies the language for the display name, summary, and description of the alert rule. Valid values: <c>zh</c> for Chinese and <c>en</c> for English. Default value: <c>zh</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -61,6 +61,9 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 
         /// <summary>
         /// <para>The UUID of the alert rule template. Omit this parameter when applying a template through Runbook.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>template-6f3a2d10-9c48-4b7e-8a63-5d2c0e71f924</para>
         /// </summary>
         [NameInMap("uuid")]
         [Validation(Required=false)]

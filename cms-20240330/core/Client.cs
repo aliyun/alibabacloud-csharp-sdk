@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "Cms";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
@@ -72,6 +73,30 @@ namespace AlibabaCloud.SDK.Cms20240330
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("cms", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -576,7 +601,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</para>
+        /// <para>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -648,7 +673,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</para>
+        /// <para>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -720,7 +745,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</para>
+        /// <para>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -739,7 +764,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.</para>
+        /// <para>Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3296,6 +3321,146 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await CreateAlertRuleWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a custom alert rule template and returns the template information upon success.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertRuleTemplateResponse
+        /// </returns>
+        public CreateAlertRuleTemplateResponse CreateAlertRuleTemplateWithOptions(CreateAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Body))
+            {
+                query["body"] = request.Body;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.TemplateBody),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/create",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAlertRuleTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a custom alert rule template and returns the template information upon success.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<CreateAlertRuleTemplateResponse> CreateAlertRuleTemplateWithOptionsAsync(CreateAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Body))
+            {
+                query["body"] = request.Body;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.TemplateBody),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/create",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAlertRuleTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a custom alert rule template and returns the template information upon success.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertRuleTemplateResponse
+        /// </returns>
+        public CreateAlertRuleTemplateResponse CreateAlertRuleTemplate(CreateAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateAlertRuleTemplateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a custom alert rule template and returns the template information upon success.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<CreateAlertRuleTemplateResponse> CreateAlertRuleTemplateAsync(CreateAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateAlertRuleTemplateWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6232,13 +6397,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a collection credential in a specified workspace.</para>
+        /// <para>Creates a collection credential in the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <c>system_initial</c> first. If the initial credential has been deleted, you can still create credentials with other names.
-        /// Only the request ID is returned after a successful creation. Call <c>GetLicenseKey</c> to obtain the credential value. If the request times out, call <c>ListLicenseKeys</c> to verify the creation result first to avoid duplicate creation.</para>
+        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+        /// Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6288,13 +6453,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a collection credential in a specified workspace.</para>
+        /// <para>Creates a collection credential in the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <c>system_initial</c> first. If the initial credential has been deleted, you can still create credentials with other names.
-        /// Only the request ID is returned after a successful creation. Call <c>GetLicenseKey</c> to obtain the credential value. If the request times out, call <c>ListLicenseKeys</c> to verify the creation result first to avoid duplicate creation.</para>
+        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+        /// Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6344,13 +6509,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a collection credential in a specified workspace.</para>
+        /// <para>Creates a collection credential in the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <c>system_initial</c> first. If the initial credential has been deleted, you can still create credentials with other names.
-        /// Only the request ID is returned after a successful creation. Call <c>GetLicenseKey</c> to obtain the credential value. If the request times out, call <c>ListLicenseKeys</c> to verify the creation result first to avoid duplicate creation.</para>
+        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+        /// Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6369,13 +6534,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a collection credential in a specified workspace.</para>
+        /// <para>Creates a collection credential in the specified workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <c>system_initial</c> first. If the initial credential has been deleted, you can still create credentials with other names.
-        /// Only the request ID is returned after a successful creation. Call <c>GetLicenseKey</c> to obtain the credential value. If the request times out, call <c>ListLicenseKeys</c> to verify the creation result first to avoid duplicate creation.</para>
+        /// <para>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+        /// Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11188,6 +11353,160 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a specified custom alert rule template by its primary key ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertRuleTemplateResponse
+        /// </returns>
+        public DeleteAlertRuleTemplateResponse DeleteAlertRuleTemplateWithOptions(DeleteAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForceDelete))
+            {
+                query["forceDelete"] = request.ForceDelete;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/delete",
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAlertRuleTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified custom alert rule template by its primary key ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<DeleteAlertRuleTemplateResponse> DeleteAlertRuleTemplateWithOptionsAsync(DeleteAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForceDelete))
+            {
+                query["forceDelete"] = request.ForceDelete;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
+            {
+                query["id"] = request.Id;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/delete",
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAlertRuleTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified custom alert rule template by its primary key ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertRuleTemplateResponse
+        /// </returns>
+        public DeleteAlertRuleTemplateResponse DeleteAlertRuleTemplate(DeleteAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteAlertRuleTemplateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified custom alert rule template by its primary key ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<DeleteAlertRuleTemplateResponse> DeleteAlertRuleTemplateAsync(DeleteAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteAlertRuleTemplateWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes CloudMonitor 2.0 alert rules.</para>
         /// </summary>
         /// 
@@ -13760,13 +14079,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</para>
+        /// <para>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <c>ListLicenseKeys</c> to check <c>isDefault</c>.</para>
+        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <c>ListLicenseKeys</c> to check the <c>isDefault</c> field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13806,13 +14125,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</para>
+        /// <para>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <c>ListLicenseKeys</c> to check <c>isDefault</c>.</para>
+        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <c>ListLicenseKeys</c> to check the <c>isDefault</c> field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13852,13 +14171,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</para>
+        /// <para>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <c>ListLicenseKeys</c> to check <c>isDefault</c>.</para>
+        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <c>ListLicenseKeys</c> to check the <c>isDefault</c> field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13877,13 +14196,13 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.</para>
+        /// <para>Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <c>ListLicenseKeys</c> to check <c>isDefault</c>.</para>
+        /// <para><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+        /// A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <c>ListLicenseKeys</c> to check the <c>isDefault</c> field.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18754,7 +19073,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取内网拨测可以使用的VPC列表</para>
+        /// <para>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18824,7 +19143,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取内网拨测可以使用的VPC列表</para>
+        /// <para>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18894,7 +19213,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取内网拨测可以使用的VPC列表</para>
+        /// <para>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18913,7 +19232,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取内网拨测可以使用的VPC列表</para>
+        /// <para>Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22732,12 +23051,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>插件metrics详情(Addon)</para>
+        /// <para>Queries the details of add-on metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>获取Addon的指标信息。</para>
+        /// <para>Retrieves the metric information of an add-on.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22791,12 +23110,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>插件metrics详情(Addon)</para>
+        /// <para>Queries the details of add-on metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>获取Addon的指标信息。</para>
+        /// <para>Retrieves the metric information of an add-on.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22850,12 +23169,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>插件metrics详情(Addon)</para>
+        /// <para>Queries the details of add-on metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>获取Addon的指标信息。</para>
+        /// <para>Retrieves the metric information of an add-on.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22874,12 +23193,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>插件metrics详情(Addon)</para>
+        /// <para>Queries the details of add-on metrics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>获取Addon的指标信息。</para>
+        /// <para>Retrieves the metric information of an add-on.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26968,12 +27287,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access credential in a specified workspace, including the plaintext credential.</para>
+        /// <para>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <c>NotFound.LicenseKey</c>.
+        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <c>NotFound.LicenseKey</c>.
         /// <b>The <c>licenseKey</c> in the response is the plaintext credential.</b> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <c>ListLicenseKeys</c>.</para>
         /// </description>
         /// 
@@ -27014,12 +27333,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access credential in a specified workspace, including the plaintext credential.</para>
+        /// <para>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <c>NotFound.LicenseKey</c>.
+        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <c>NotFound.LicenseKey</c>.
         /// <b>The <c>licenseKey</c> in the response is the plaintext credential.</b> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <c>ListLicenseKeys</c>.</para>
         /// </description>
         /// 
@@ -27060,12 +27379,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access credential in a specified workspace, including the plaintext credential.</para>
+        /// <para>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <c>NotFound.LicenseKey</c>.
+        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <c>NotFound.LicenseKey</c>.
         /// <b>The <c>licenseKey</c> in the response is the plaintext credential.</b> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <c>ListLicenseKeys</c>.</para>
         /// </description>
         /// 
@@ -27085,12 +27404,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an access credential in a specified workspace, including the plaintext credential.</para>
+        /// <para>Queries the details of a collection credential in a specified workspace, including the plaintext credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <c>NotFound.LicenseKey</c>.
+        /// <para>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <c>NotFound.LicenseKey</c>.
         /// <b>The <c>licenseKey</c> in the response is the plaintext credential.</b> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <c>ListLicenseKeys</c>.</para>
         /// </description>
         /// 
@@ -34139,6 +34458,300 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// <para>Queries alert rule templates.</para>
         /// </summary>
         /// 
+        /// <param name="tmpReq">
+        /// ListAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAlertRuleTemplateResponse
+        /// </returns>
+        public ListAlertRuleTemplateResponse ListAlertRuleTemplateWithOptions(ListAlertRuleTemplateRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListAlertRuleTemplateShrinkRequest request = new ListAlertRuleTemplateShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tags))
+            {
+                request.TagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, "tags", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertType))
+            {
+                query["alertType"] = request.AlertType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Datasource))
+            {
+                query["datasource"] = request.Datasource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterBody))
+            {
+                query["filterBody"] = request.FilterBody;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsSystem))
+            {
+                query["isSystem"] = request.IsSystem;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Label))
+            {
+                query["label"] = request.Label;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
+            {
+                query["labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Namespace))
+            {
+                query["namespace"] = request.Namespace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["pageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["pageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCategory))
+            {
+                query["productCategory"] = request.ProductCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenes))
+            {
+                query["scenes"] = request.Scenes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubType))
+            {
+                query["subType"] = request.SubType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagsShrink))
+            {
+                query["tags"] = request.TagsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["templateName"] = request.TemplateName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertruleTemplate/list",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAlertRuleTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries alert rule templates.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// ListAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<ListAlertRuleTemplateResponse> ListAlertRuleTemplateWithOptionsAsync(ListAlertRuleTemplateRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListAlertRuleTemplateShrinkRequest request = new ListAlertRuleTemplateShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tags))
+            {
+                request.TagsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, "tags", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertType))
+            {
+                query["alertType"] = request.AlertType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Datasource))
+            {
+                query["datasource"] = request.Datasource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterBody))
+            {
+                query["filterBody"] = request.FilterBody;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsSystem))
+            {
+                query["isSystem"] = request.IsSystem;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Label))
+            {
+                query["label"] = request.Label;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
+            {
+                query["labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Namespace))
+            {
+                query["namespace"] = request.Namespace;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["pageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["pageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCategory))
+            {
+                query["productCategory"] = request.ProductCategory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["resourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenes))
+            {
+                query["scenes"] = request.Scenes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaVersion))
+            {
+                query["schemaVersion"] = request.SchemaVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubType))
+            {
+                query["subType"] = request.SubType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TagsShrink))
+            {
+                query["tags"] = request.TagsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateName))
+            {
+                query["templateName"] = request.TemplateName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertruleTemplate/list",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAlertRuleTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries alert rule templates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAlertRuleTemplateResponse
+        /// </returns>
+        public ListAlertRuleTemplateResponse ListAlertRuleTemplate(ListAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListAlertRuleTemplateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries alert rule templates.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<ListAlertRuleTemplateResponse> ListAlertRuleTemplateAsync(ListAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListAlertRuleTemplateWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries alert rule templates.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// ListAlertRuleTemplatesRequest
         /// </param>
@@ -41044,13 +41657,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the collection credentials in a specified workspace without returning the credential plaintext.</para>
+        /// <para>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential.
-        /// Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
+        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential. Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -41100,13 +41712,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the collection credentials in a specified workspace without returning the credential plaintext.</para>
+        /// <para>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential.
-        /// Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
+        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential. Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -41156,13 +41767,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the collection credentials in a specified workspace without returning the credential plaintext.</para>
+        /// <para>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential.
-        /// Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
+        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential. Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -41181,13 +41791,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the collection credentials in a specified workspace without returning the credential plaintext.</para>
+        /// <para>Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential.
-        /// Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
+        /// <para>Returns valid credentials in ascending order of creation time. A credential with <c>isDefault</c> set to <c>true</c> is the current default credential. Omit <c>nextToken</c> for the first query. If the response contains a non-empty <c>nextToken</c>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <c>nextToken</c> indicates that the last page has been returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52626,6 +53235,154 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await UpdateAlertRuleWithOptionsAsync(alertRuleId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAlertRuleTemplateResponse
+        /// </returns>
+        public UpdateAlertRuleTemplateResponse UpdateAlertRuleTemplateWithOptions(UpdateAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Body))
+            {
+                query["body"] = request.Body;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.TemplateBody),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/update",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAlertRuleTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAlertRuleTemplateRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<UpdateAlertRuleTemplateResponse> UpdateAlertRuleTemplateWithOptionsAsync(UpdateAlertRuleTemplateRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Body))
+            {
+                query["body"] = request.Body;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                query["uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.TemplateBody),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAlertRuleTemplate",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertRuleTemplate/update",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAlertRuleTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAlertRuleTemplateResponse
+        /// </returns>
+        public UpdateAlertRuleTemplateResponse UpdateAlertRuleTemplate(UpdateAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateAlertRuleTemplateWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates a custom alert rule template. You can modify the template name or description by specifying the fields.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAlertRuleTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAlertRuleTemplateResponse
+        /// </returns>
+        public async Task<UpdateAlertRuleTemplateResponse> UpdateAlertRuleTemplateAsync(UpdateAlertRuleTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateAlertRuleTemplateWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

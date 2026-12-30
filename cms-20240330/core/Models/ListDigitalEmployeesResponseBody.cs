@@ -16,12 +16,18 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [Validation(Required=false)]
         public List<ListDigitalEmployeesResponseBodyDigitalEmployees> DigitalEmployees { get; set; }
         public class ListDigitalEmployeesResponseBodyDigitalEmployees : TeaModel {
+            /// <summary>
+            /// <para>The attributes.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;department&quot;:&quot;support&quot;}</para>
+            /// </summary>
             [NameInMap("attributes")]
             [Validation(Required=false)]
             public Dictionary<string, string> Attributes { get; set; }
 
             /// <summary>
-            /// <para>数字员工渠道类型。</para>
+            /// <para>The channel type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -177,7 +183,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RoleArn { get; set; }
 
             /// <summary>
-            /// <para>数字员工状态：0 表示正常，1 表示禁用。</para>
+            /// <para>The status of the digital employee.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -220,7 +226,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]

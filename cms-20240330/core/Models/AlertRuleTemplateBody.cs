@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class AlertRuleTemplateBody : TeaModel {
         /// <summary>
-        /// <para>模板描述</para>
+        /// <para>The template description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CPU 使用率持续高于 80% 的告警模板</para>
+        /// <para>Alert template for CPU usage consistently exceeding 80%</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>业务级 key-value 标签，JSON 对象字符串，如 {&quot;env&quot;:&quot;prod&quot;}，缺省为空对象；空串等价于不传</para>
+        /// <para>Business-level key-value labels, represented as a JSON object string, such as {&quot;env&quot;:&quot;prod&quot;}. The default value is an empty object. An empty string is equivalent to not passing this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;env&quot;:&quot;prod&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Labels { get; set; }
 
         /// <summary>
-        /// <para>仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。</para>
+        /// <para>Supported only for custom v2 templates. You can specify a resource group when creating a template, which must be confirmed through pre-authentication. If omitted, it is determined by pre-checks. When updating an existing template, you can only omit this parameter or pass the original resource group. To migrate a resource group, use ChangeResourceGroup. You cannot set or modify the resource group through labels.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-example</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig</para>
+        /// <para>The rule configuration, represented as a v2 wire JSON object string. The top level must contain datasourceConfig.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;datasourceConfig&quot;:{&quot;type&quot;:&quot;PROMETHEUS&quot;,&quot;regionId&quot;:&quot;cn-hangzhou&quot;},&quot;queryConfig&quot;:{&quot;type&quot;:&quot;PROMQL_QUERY&quot;,&quot;expr&quot;:&quot;up == 0&quot;}}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RuleConfigs { get; set; }
 
         /// <summary>
-        /// <para>场景标签，JSON 数组字符串，如 [&quot;Runbook&quot;]，缺省为空数组；空串等价于不传</para>
+        /// <para>Scenario tags, represented as a JSON array string, such as [&quot;Runbook&quot;]. The default value is an empty array. An empty string is equivalent to not passing this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;Runbook&quot;]</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Scenes { get; set; }
 
         /// <summary>
-        /// <para>模板 schema 版本，缺省为 v2；v1 已被后端拒绝</para>
+        /// <para>The schema version of the template. The default value is v2. v1 is rejected by the backend.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v2</para>
@@ -70,7 +70,12 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string SchemaVersion { get; set; }
 
         /// <summary>
-        /// <para>模板启用状态：1 启用，0 禁用；缺省为 1</para>
+        /// <para>The enabling status of the template. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>1: Enabled.</description></item>
+        /// <item><description>0: Disabled.
+        /// Default value: 1.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,7 +85,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。</para>
+        /// <para>Supported only for custom v2 templates. If omitted, user tags are not additionally replaced. An empty array clears user tags. A non-empty array replaces the entire set of user tags. If a key has different values in tags and labels, a parameter error is returned. A maximum of 20 tags are allowed. The key and value can be up to 64 characters in length. The key cannot be empty, duplicate, start with an underscore (_), or be acs:rm:rgId. Internal tags and resource group fields are not returned as user tags.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;prod&quot;}]</para>
@@ -90,7 +95,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<Tag> Tags { get; set; }
 
         /// <summary>
-        /// <para>模板名称</para>
+        /// <para>The template name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod-cpu-high-template</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListDigitalEmployeesRequest : TeaModel {
         /// <summary>
-        /// <para>按数字员工渠道类型过滤。不填时使用默认渠道。</para>
+        /// <para>The channel type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EmployeeType { get; set; }
 
         /// <summary>
-        /// <para>The page size.
+        /// <para>The maximum number of results to return per page.
         /// Default value:
         ///     20
         /// Maximum value:
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxxx</para>
+        /// <para>Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl</para>
         /// </summary>
         [NameInMap("nextToken")]
         [Validation(Required=false)]
