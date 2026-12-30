@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The authentication information. The format is Bearer ${access_token}. </para>
+        /// <para>The authentication information. Format: Bearer ${access_token}. </para>
         /// <remarks>
         /// <para>Enter the access token issued by IDaaS.</para>
         /// </remarks>

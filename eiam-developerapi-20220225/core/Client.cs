@@ -18,12 +18,37 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "Eiam-developerapi";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -4828,6 +4853,226 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <para>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</para>
+        /// <h2>Query scope</h2>
+        /// <list type="bullet">
+        /// <item><description>To query only directly authorized cloud roles, omit <c>includePermissionTemplateRoles</c> or set it to <c>false</c>.</description></item>
+        /// <item><description>To also query cloud roles authorized through permission templates, pass <c>includePermissionTemplateRoles=true</c> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</description></item>
+        /// </list>
+        /// <h2>Pagination and credential exchange</h2>
+        /// <para>Do not pass <c>nextToken</c> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <c>nextToken</c> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+        /// The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <c>entities</c> and pass its <c>cloudAccountRoleExternalId</c> to <c>ObtainCloudAccountRoleAccessCredential</c>. Access permissions are re-verified during credential exchange.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssumableCloudAccountRolesRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListAssumableCloudAccountRolesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssumableCloudAccountRolesResponse
+        /// </returns>
+        public ListAssumableCloudAccountRolesResponse ListAssumableCloudAccountRolesWithOptions(string instanceId, ListAssumableCloudAccountRolesRequest request, ListAssumableCloudAccountRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePermissionTemplateRoles))
+            {
+                query["includePermissionTemplateRoles"] = request.IncludePermissionTemplateRoles;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.Authorization))
+            {
+                realHeaders["Authorization"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.Authorization);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAssumableCloudAccountRoles",
+                Version = "2022-02-25",
+                Protocol = "HTTPS",
+                Pathname = "/v2/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles",
+                Method = "GET",
+                AuthType = "Anonymous",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAssumableCloudAccountRolesResponse>(DoROARequest(params_.Action, params_.Version, params_.Protocol, params_.Method, params_.AuthType, params_.Pathname, params_.BodyType, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <para>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</para>
+        /// <h2>Query scope</h2>
+        /// <list type="bullet">
+        /// <item><description>To query only directly authorized cloud roles, omit <c>includePermissionTemplateRoles</c> or set it to <c>false</c>.</description></item>
+        /// <item><description>To also query cloud roles authorized through permission templates, pass <c>includePermissionTemplateRoles=true</c> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</description></item>
+        /// </list>
+        /// <h2>Pagination and credential exchange</h2>
+        /// <para>Do not pass <c>nextToken</c> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <c>nextToken</c> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+        /// The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <c>entities</c> and pass its <c>cloudAccountRoleExternalId</c> to <c>ObtainCloudAccountRoleAccessCredential</c>. Access permissions are re-verified during credential exchange.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssumableCloudAccountRolesRequest
+        /// </param>
+        /// <param name="headers">
+        /// ListAssumableCloudAccountRolesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssumableCloudAccountRolesResponse
+        /// </returns>
+        public async Task<ListAssumableCloudAccountRolesResponse> ListAssumableCloudAccountRolesWithOptionsAsync(string instanceId, ListAssumableCloudAccountRolesRequest request, ListAssumableCloudAccountRolesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePermissionTemplateRoles))
+            {
+                query["includePermissionTemplateRoles"] = request.IncludePermissionTemplateRoles;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.Authorization))
+            {
+                realHeaders["Authorization"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.Authorization);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAssumableCloudAccountRoles",
+                Version = "2022-02-25",
+                Protocol = "HTTPS",
+                Pathname = "/v2/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(instanceId) + "/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles",
+                Method = "GET",
+                AuthType = "Anonymous",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAssumableCloudAccountRolesResponse>(await DoROARequestAsync(params_.Action, params_.Version, params_.Protocol, params_.Method, params_.AuthType, params_.Pathname, params_.BodyType, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <para>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</para>
+        /// <h2>Query scope</h2>
+        /// <list type="bullet">
+        /// <item><description>To query only directly authorized cloud roles, omit <c>includePermissionTemplateRoles</c> or set it to <c>false</c>.</description></item>
+        /// <item><description>To also query cloud roles authorized through permission templates, pass <c>includePermissionTemplateRoles=true</c> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</description></item>
+        /// </list>
+        /// <h2>Pagination and credential exchange</h2>
+        /// <para>Do not pass <c>nextToken</c> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <c>nextToken</c> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+        /// The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <c>entities</c> and pass its <c>cloudAccountRoleExternalId</c> to <c>ObtainCloudAccountRoleAccessCredential</c>. Access permissions are re-verified during credential exchange.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssumableCloudAccountRolesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssumableCloudAccountRolesResponse
+        /// </returns>
+        public ListAssumableCloudAccountRolesResponse ListAssumableCloudAccountRoles(string instanceId, ListAssumableCloudAccountRolesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListAssumableCloudAccountRolesHeaders headers = new ListAssumableCloudAccountRolesHeaders();
+            return ListAssumableCloudAccountRolesWithOptions(instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Prerequisites</h2>
+        /// <para>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</para>
+        /// <h2>Query scope</h2>
+        /// <list type="bullet">
+        /// <item><description>To query only directly authorized cloud roles, omit <c>includePermissionTemplateRoles</c> or set it to <c>false</c>.</description></item>
+        /// <item><description>To also query cloud roles authorized through permission templates, pass <c>includePermissionTemplateRoles=true</c> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</description></item>
+        /// </list>
+        /// <h2>Pagination and credential exchange</h2>
+        /// <para>Do not pass <c>nextToken</c> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <c>nextToken</c> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+        /// The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <c>entities</c> and pass its <c>cloudAccountRoleExternalId</c> to <c>ObtainCloudAccountRoleAccessCredential</c>. Access permissions are re-verified during credential exchange.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAssumableCloudAccountRolesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAssumableCloudAccountRolesResponse
+        /// </returns>
+        public async Task<ListAssumableCloudAccountRolesResponse> ListAssumableCloudAccountRolesAsync(string instanceId, ListAssumableCloudAccountRolesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ListAssumableCloudAccountRolesHeaders headers = new ListAssumableCloudAccountRolesHeaders();
+            return await ListAssumableCloudAccountRolesWithOptionsAsync(instanceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Lists authentication tokens.</para>
         /// </summary>
         /// 
@@ -6028,13 +6273,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud role.</para>
+        /// <para>Retrieves the temporary access credentials for a cloud account role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
-        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6096,13 +6341,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud role.</para>
+        /// <para>Retrieves the temporary access credentials for a cloud account role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
-        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6164,13 +6409,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud role.</para>
+        /// <para>Retrieves the temporary access credentials for a cloud account role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
-        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>
@@ -6192,13 +6437,13 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves temporary access credentials for a cloud role.</para>
+        /// <para>Retrieves the temporary access credentials for a cloud account role.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs authentication and authorization based on an access token issued by IDaaS.
-        /// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</para>
+        /// <para>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+        /// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</para>
         /// <remarks>
         /// <para>The corresponding scope is <c>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</c>.</para>
         /// </remarks>

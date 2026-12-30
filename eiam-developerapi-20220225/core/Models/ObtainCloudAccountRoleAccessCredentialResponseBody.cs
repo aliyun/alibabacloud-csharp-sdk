@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
-        /// <para>The temporary access credential that can be used to assume the cloud role.</para>
+        /// <para>The temporary access credentials that can be used to assume the cloud account role.</para>
         /// </summary>
         [NameInMap("cloudAccountRoleAccessCredential")]
         [Validation(Required=false)]
         public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential CloudAccountRoleAccessCredential { get; set; }
         public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.</para>
+            /// <para>The expiration time of the temporary access credentials for the cloud account role. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1767196800</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             /// <summary>
             /// <para>The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).</para>
+            /// <para>This parameter is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).</para>
             /// </remarks>
             /// </summary>
             [NameInMap("alibabaCloudStsToken")]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string AccessKeySecret { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the token in UTC.</para>
+                /// <para>The time when the token expires. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAwsStsToken AwsStsToken { get; set; }
             public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAwsStsToken : TeaModel {
                 /// <summary>
-                /// <para>The access key ID.</para>
+                /// <para>The AccessKey ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ASIAYBGN7XJKRFOM****</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string AccessKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the STS token in UTC.</para>
+                /// <para>The time when the STS token expires. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string SecretAccessKey { get; set; }
 
                 /// <summary>
-                /// <para>The session token of the temporary credential.</para>
+                /// <para>The session token.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FwoDYXdzEJzfSjIr5bSEsj4g7BihPWGWHz****</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
             public ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken TencentCloudStsToken { get; set; }
             public class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken : TeaModel {
                 /// <summary>
-                /// <para>The expiration time of the STS token in UTC.</para>
+                /// <para>The time when the STS token expires. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-10-20T04:27:09Z</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string Expiration { get; set; }
 
                 /// <summary>
-                /// <para>The access key ID.</para>
+                /// <para>The AccessKey ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AKIDq2UjXVflTbnaxpFl0RFdN9yj****</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
                 public string TmpSecretKey { get; set; }
 
                 /// <summary>
-                /// <para>The session token of the temporary credential.</para>
+                /// <para>The session token.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aHv1Z6aO7sxRbV4G2vjAij50jdew5Kaa****</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         }
 
         /// <summary>
-        /// <para>The business identifier of the cloud role.</para>
+        /// <para>The business identifier of the cloud account role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ram::xxx:role/role-test</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountRoleExternalId { get; set; }
 
         /// <summary>
-        /// <para>The cloud role ID.</para>
+        /// <para>The cloud account role ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>carole_01kmek49aqxxxx</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Eiam_developerapi20220225.Models
         public string CloudAccountRoleId { get; set; }
 
         /// <summary>
-        /// <para>The cloud role name.</para>
+        /// <para>The name of the cloud account role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>role-test</para>
