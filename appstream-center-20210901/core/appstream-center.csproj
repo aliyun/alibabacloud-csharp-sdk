@@ -7,7 +7,7 @@
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyName>AlibabaCloud.SDK.Appstream-center20210901</AssemblyName>
-    <Version>5.18.2</Version>
+    <Version>5.18.3</Version>
     <LangVersion>5</LangVersion>
     <Authors>Alibaba Cloud</Authors>
     <Description>Alibaba Cloud appstream-center (20210901) SDK Library for .NET</Description>
@@ -47,4 +47,14 @@
     <PackageReference Include="AlibabaCloud.EndpointUtil" Version="0.1.2"/>
     <PackageReference Include="Tea" Version="1.1.4"/>
   </ItemGroup>
+  <Target Name="DarabonbaProductVersion" BeforeTargets="CoreCompile" Condition="'$(GenerateAssemblyInfo)' == 'false' And '$(PackageVersion)' != ''">
+    <ItemGroup>
+      <DarabonbaSdkInfo Include="System.Reflection.AssemblyInformationalVersionAttribute">
+        <_Parameter1>$(PackageVersion)</_Parameter1>
+      </DarabonbaSdkInfo>
+    </ItemGroup>
+    <WriteCodeFragment Language="C#" AssemblyAttributes="@(DarabonbaSdkInfo)" OutputFile="$(IntermediateOutputPath)DarabonbaProductInfo.g.cs">
+      <Output TaskParameter="OutputFile" ItemName="Compile"/>
+    </WriteCodeFragment>
+  </Target>
 </Project>

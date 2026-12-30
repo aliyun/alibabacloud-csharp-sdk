@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Cpu { get; set; }
 
             /// <summary>
-            /// <para>The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.</para>
+            /// <para>The GPU memory capacity of a single full card, in MB. This parameter is empty when not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>49152</para>
@@ -35,6 +35,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             [NameInMap("EcsGpuMemory")]
             [Validation(Required=false)]
             public int? EcsGpuMemory { get; set; }
+
+            /// <summary>
+            /// <para>The fixed system cloud disk size of the instance type, in GiB. This parameter is not returned if the size is not limited.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>200</para>
+            /// </summary>
+            [NameInMap("FixedSystemDiskSize")]
+            [Validation(Required=false)]
+            public int? FixedSystemDiskSize { get; set; }
 
             /// <summary>
             /// <para>The number of GPUs.</para>
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public long? GpuMemory { get; set; }
 
             /// <summary>
-            /// <para>The GPU model for specifications with optional models.</para>
+            /// <para>The GPU model for the optional model specification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RTX 5880</para>
@@ -67,24 +77,24 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string GpuSpec { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:</para>
+            /// <para>The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the user experience of the application may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:</para>
             /// <list type="bullet">
-            /// <item><description>appstreaming.general.2c4g: 1.</description></item>
-            /// <item><description>appstreaming.general.4c8g: 1 to 2.</description></item>
-            /// <item><description>appstreaming.general.8c16g: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.8c16g.4g: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.8c31g.16g: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.14c93g.12g: 1 to 7.</description></item>
-            /// <item><description>appstreaming.vgpu.4c10g.2gt4: 1 to 2.</description></item>
-            /// <item><description>appstreaming.vgpu.4c16g.2ga10: 1 to 2.</description></item>
-            /// <item><description>appstreaming.vgpu.8c16g.4g: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.8c31g.16g: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.8c16g.4gt4: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.8c32g.4ga10: 1 to 4.</description></item>
-            /// <item><description>appstreaming.vgpu.12c46g.11g28: 1 to 6.</description></item>
-            /// <item><description>appstreaming.vgpu.14c93g.12g: 1 to 7.</description></item>
-            /// <item><description>appstreaming.vgpu.16c32g.8g: 1 to 8.</description></item>
-            /// <item><description>appstreaming.vgpu.16c62g.8ga10: 1 to 8.</description></item>
+            /// <item><description>appstreaming.general.2c4g: 1</description></item>
+            /// <item><description>appstreaming.general.4c8g: 1 to 2</description></item>
+            /// <item><description>appstreaming.general.8c16g: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.8c16g.4g: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.8c31g.16g: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.14c93g.12g: 1 to 7</description></item>
+            /// <item><description>appstreaming.vgpu.4c10g.2gt4: 1 to 2</description></item>
+            /// <item><description>appstreaming.vgpu.4c16g.2ga10: 1 to 2</description></item>
+            /// <item><description>appstreaming.vgpu.8c16g.4g: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.8c31g.16g: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.8c16g.4gt4: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.8c32g.4ga10: 1 to 4</description></item>
+            /// <item><description>appstreaming.vgpu.12c46g.11g28: 1 to 6</description></item>
+            /// <item><description>appstreaming.vgpu.14c93g.12g: 1 to 7</description></item>
+            /// <item><description>appstreaming.vgpu.16c32g.8g: 1 to 8</description></item>
+            /// <item><description>appstreaming.vgpu.16c62g.8ga10: 1 to 8</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -128,7 +138,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             /// <para>The name of the resource specification.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>WUYING-General-purpose_4vCPU8GB</para>
+            /// <para>Wuying-General-purpose_4vCPU8GB</para>
             /// </summary>
             [NameInMap("NodeTypeName")]
             [Validation(Required=false)]
@@ -145,14 +155,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.</para>
+            /// <para>The deployment parameters of the selected model under the current specification. This parameter is returned when a model is selected.</para>
             /// </summary>
             [NameInMap("WuyingServerModelMetaInfo")]
             [Validation(Required=false)]
             public ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo WuyingServerModelMetaInfo { get; set; }
             public class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo : TeaModel {
                 /// <summary>
-                /// <para>The default inference engine for the model under the current specification. This parameter is empty if not configured.</para>
+                /// <para>The default inference engine of the model under the current specification. This parameter is empty when not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vLLM</para>
@@ -162,7 +172,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DefaultInferenceEngine { get; set; }
 
                 /// <summary>
-                /// <para>The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.</para>
+                /// <para>The model description returned in the requested language. This parameter falls back to zh-CN when the corresponding text is missing.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Supports text generation</para>
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.</para>
+                /// <para>The model display properties for the current specification, such as the output resolution and the reference duration for video generation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;outputResolution&quot;:&quot;768P&quot;,&quot;evaluationTimes&quot;:&quot;65–70&quot;}</para>
@@ -182,7 +192,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public Dictionary<string, object> DisplayProperties { get; set; }
 
                 /// <summary>
-                /// <para>The reference first token latency, in seconds. This parameter is empty if not evaluated.</para>
+                /// <para>The reference first token latency, in seconds. This parameter is empty when not evaluated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -192,7 +202,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public double? FirstTokenLatencySeconds { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the central image used by the model for the current specification.</para>
+                /// <para>The ID of the central image used by the model under the current specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>m-example-image</para>
@@ -212,7 +222,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> InputModalities { get; set; }
 
                 /// <summary>
-                /// <para>The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.</para>
+                /// <para>The reference input processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>500</para>
@@ -222,7 +232,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MachineInputTokensPerSecond { get; set; }
 
                 /// <summary>
-                /// <para>The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.</para>
+                /// <para>The reference output processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -232,7 +242,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MachineOutputTokensPerSecond { get; set; }
 
                 /// <summary>
-                /// <para>The default maximum context, in tokens.</para>
+                /// <para>The default maximum context length, in tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32768</para>
@@ -242,7 +252,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLen { get; set; }
 
                 /// <summary>
-                /// <para>The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.</para>
+                /// <para>The upper limit of the configurable maximum contextual length, in tokens, including the border.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>65536</para>
@@ -252,7 +262,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLenMax { get; set; }
 
                 /// <summary>
-                /// <para>The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.</para>
+                /// <para>The lower limit of the configurable maximum contextual length, in tokens, including the border.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -262,7 +272,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLenMin { get; set; }
 
                 /// <summary>
-                /// <para>The upper limit of the configurable maximum concurrency. The boundary value is included.</para>
+                /// <para>The upper limit of the configurable maximum concurrency, inclusive.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -272,7 +282,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? MaxNumSeqsMax { get; set; }
 
                 /// <summary>
-                /// <para>The lower limit of the configurable maximum concurrency. The boundary value is included.</para>
+                /// <para>The lower limit of the configurable maximum concurrency, inclusive.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -312,7 +322,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> OutputModalities { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the current specification is recommended for the model. The default value is false if not configured.</para>
+                /// <para>Specifies whether the model is recommended to use the current specification. The default value is false when not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -356,7 +366,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The current page number of the query results.</para>
+        /// <para>The page number of the current query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
