@@ -39,9 +39,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PREPAID</b>: subscription.</description></item>
-            /// <item><description><b>POSTPAID</b>: pay-as-you-go.
-            /// Default value: POSTPAID.</description></item>
+            /// <item><description><b>PREPAID</b>: subscription</description></item>
+            /// <item><description><b>POSTPAID</b> (default): pay-as-you-go</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -92,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ImageScanCapacity { get; set; }
 
             /// <summary>
-            /// <para>The Security Center instance ID purchased by the member accounts.</para>
+            /// <para>The instance ID of the Security Center purchased by the member accounts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sas-p0anpb26my69</para>
@@ -117,7 +116,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OptType { get; set; }
 
             /// <summary>
-            /// <para>The number of application protection authorizations allocated to the member. Unit: authorizations per month.</para>
+            /// <para>The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>123</para>
+            /// </summary>
+            [NameInMap("OrderId")]
+            [Validation(Required=false)]
+            public long? OrderId { get; set; }
+
+            /// <summary>
+            /// <para>The application protection quota allocated to the member. Unit: quotas per month.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -171,7 +180,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ThreatAnalysisCapacity { get; set; }
 
             /// <summary>
-            /// <para>The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.</para>
+            /// <para>The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -181,7 +190,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ThreatAnalysisFlow { get; set; }
 
             /// <summary>
-            /// <para>The Security Center edition to be bound. Valid values:  </para>
+            /// <para>The Security Center edition to bind. Valid values:  </para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Free Edition </description></item>
             /// <item><description><b>3</b>: Enterprise Edition</description></item>
@@ -205,7 +214,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<UpdateMultiUserInstancesRequestMemberInstancesVersionSummary> VersionSummary { get; set; }
             public class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary : TeaModel {
                 /// <summary>
-                /// <para>The number of core authorizations allocated to the member.</para>
+                /// <para>The number of authorized cores allocated to the member.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6</para>
@@ -215,7 +224,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? CoreCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of ECS instance authorizations allocated to the member.</para>
+                /// <para>The number of authorized instances allocated to the member.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -232,7 +241,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <item><description><b>5</b>: Premium Edition</description></item>
                 /// <item><description><b>6</b>: Anti-virus Edition    </description></item>
                 /// <item><description><b>7</b>: Ultimate Edition   </description></item>
-                /// <item><description><b>8</b>: Multi-edition   </description></item>
+                /// <item><description><b>8</b>: Multiple editions   </description></item>
                 /// <item><description><b>10</b>: Value-added services only</description></item>
                 /// </list>
                 /// 
@@ -260,7 +269,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

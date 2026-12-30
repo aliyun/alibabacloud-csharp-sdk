@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "Sas";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
@@ -66,6 +67,30 @@ namespace AlibabaCloud.SDK.Sas20181203
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("sas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -3932,7 +3957,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds servers from which you want to uninstall the Security Center agent.</para>
+        /// <para>Adds the client uninstallation instance name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3994,7 +4019,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds servers from which you want to uninstall the Security Center agent.</para>
+        /// <para>Adds the client uninstallation instance name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4056,7 +4081,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds servers from which you want to uninstall the Security Center agent.</para>
+        /// <para>Adds the client uninstallation instance name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4074,7 +4099,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds servers from which you want to uninstall the Security Center agent.</para>
+        /// <para>Adds the client uninstallation instance name.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -104504,7 +104529,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the assets for agentless scanning.</para>
+        /// <para>Queries agentless scan assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -104587,7 +104612,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the assets for agentless scanning.</para>
+        /// <para>Queries agentless scan assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -104670,7 +104695,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the assets for agentless scanning.</para>
+        /// <para>Queries agentless scan assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -104693,7 +104718,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the assets for agentless scanning.</para>
+        /// <para>Queries agentless scan assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -135537,6 +135562,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AutoBind"] = request.AutoBind;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoOpenServerless))
+            {
+                query["AutoOpenServerless"] = request.AutoOpenServerless;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindAll))
             {
                 query["BindAll"] = request.BindAll;
@@ -135548,6 +135577,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindAssetType))
             {
                 query["BindAssetType"] = request.BindAssetType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindTemplateIdList))
+            {
+                query["BindTemplateIdList"] = request.BindTemplateIdList;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindUuidList))
             {
@@ -135588,6 +135621,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindAppList))
             {
                 query["UnBindAppList"] = request.UnBindAppList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindTemplateIdList))
+            {
+                query["UnBindTemplateIdList"] = request.UnBindTemplateIdList;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindUuidList))
             {
@@ -135643,6 +135680,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AutoBind"] = request.AutoBind;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoOpenServerless))
+            {
+                query["AutoOpenServerless"] = request.AutoOpenServerless;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindAll))
             {
                 query["BindAll"] = request.BindAll;
@@ -135654,6 +135695,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindAssetType))
             {
                 query["BindAssetType"] = request.BindAssetType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindTemplateIdList))
+            {
+                query["BindTemplateIdList"] = request.BindTemplateIdList;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BindUuidList))
             {
@@ -135694,6 +135739,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindAppList))
             {
                 query["UnBindAppList"] = request.UnBindAppList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindTemplateIdList))
+            {
+                query["UnBindTemplateIdList"] = request.UnBindTemplateIdList;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UnBindUuidList))
             {
@@ -156520,7 +156569,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the allocation of authorizations in multi-account authorization management.</para>
+        /// <para>Modifies the authorization allocation in multi-account authorization management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -156566,7 +156615,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the allocation of authorizations in multi-account authorization management.</para>
+        /// <para>Modifies the authorization allocation in multi-account authorization management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -156612,7 +156661,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the allocation of authorizations in multi-account authorization management.</para>
+        /// <para>Modifies the authorization allocation in multi-account authorization management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -156630,7 +156679,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the allocation of authorizations in multi-account authorization management.</para>
+        /// <para>Modifies the authorization allocation in multi-account authorization management.</para>
         /// </summary>
         /// 
         /// <param name="request">
