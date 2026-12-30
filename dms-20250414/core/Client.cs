@@ -11950,7 +11950,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</para>
+        /// <para>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11995,6 +11995,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 query["Page"] = request.Page;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectedObjectInvolved))
+            {
+                query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenario))
             {
                 query["Scenario"] = request.Scenario;
@@ -12036,7 +12040,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</para>
+        /// <para>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12081,6 +12085,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 query["Page"] = request.Page;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectedObjectInvolved))
+            {
+                query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenario))
             {
                 query["Scenario"] = request.Scenario;
@@ -12122,7 +12130,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</para>
+        /// <para>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12140,7 +12148,7 @@ namespace AlibabaCloud.SDK.Dms20250414
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</para>
+        /// <para>Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12391,6 +12399,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             {
                 query["Page"] = request.Page;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectedObjectInvolved))
+            {
+                query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenario))
             {
                 query["Scenario"] = request.Scenario;
@@ -12476,6 +12488,10 @@ namespace AlibabaCloud.SDK.Dms20250414
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
             {
                 query["Page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtectedObjectInvolved))
+            {
+                query["ProtectedObjectInvolved"] = request.ProtectedObjectInvolved;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scenario))
             {

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListAgenticSqlExecutionHistoriesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</para>
+        /// <para>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>usr_10001</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string DatabaseUuid { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</para>
+        /// <para>The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-01 00:00:00</para>
@@ -80,7 +80,24 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.</para>
+        /// <para>Specifies whether to return only the execution history that involves protected objects. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Returns only records that involve sensitive data.</description></item>
+        /// <item><description>false: Returns only records that explicitly do not involve sensitive data.
+        /// If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.</description></item>
+        /// </list>
+        /// </summary>
+        [NameInMap("ProtectedObjectInvolved")]
+        [Validation(Required=false)]
+        public bool? ProtectedObjectInvolved { get; set; }
+
+        /// <summary>
+        /// <para>The execution scenario for exact matching. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>AGENT_QUERY: The agent directly executes the SQL statement.</description></item>
+        /// <item><description>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+        /// If you do not specify this parameter, both scenarios are queried.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>AGENT_QUERY</para>
@@ -100,7 +117,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy matching based on the original SQL statement.</para>
+        /// <para>The keyword for fuzzy matching against the original SQL statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT</para>
