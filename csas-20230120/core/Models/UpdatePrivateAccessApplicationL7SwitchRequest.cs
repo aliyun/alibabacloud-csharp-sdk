@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string DownloadAuditStatus { get; set; }
 
         /// <summary>
-        /// <para>The port ranges for the internal access application. Multiple port ranges cannot be duplicate or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to <b>Enabled</b>. If this parameter is not specified or an empty set is specified, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the port ranges already configured for the internal access application.</para>
+        /// <para>The port ranges for the internal access application. Multiple port ranges must not be duplicated or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to <b>Enabled</b>. If this parameter is not specified or an empty set is specified when Status is set to <b>Enabled</b>, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the configured port ranges of the internal access application.</para>
         /// </summary>
         [NameInMap("PortRanges")]
         [Validation(Required=false)]
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <item><description><b>Enabled</b>: Enabled.</description></item>
         /// <item><description><b>Disabled</b>: Disabled.</description></item>
         /// </list>
-        /// <para>When the value is <b>Disabled</b>, PortRanges is neither verified nor saved.</para>
+        /// <para>When this parameter is set to <b>Disabled</b>, PortRanges is neither verified nor saved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enabled</para>
@@ -116,7 +116,17 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? TimeoutSec { get; set; }
 
         /// <summary>
-        /// <para>The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size cannot exceed 2,048 bytes after JSON serialization. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when its path and method meet any group of rules at the same time; otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.</para>
+        /// <para>The URL list type of the application, which takes effect for all rule groups. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted. If this parameter is not specified, the original list type is retained. For the first configuration, the default value is Allow.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Allow</para>
+        /// </summary>
+        [NameInMap("UrlAccessMode")]
+        [Validation(Required=false)]
+        public string UrlAccessMode { get; set; }
+
+        /// <summary>
+        /// <para>The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size of the JSON-serialized string cannot exceed 2,048 bytes. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when both the path and the method match any rule group. Otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.</para>
         /// </summary>
         [NameInMap("UrlAccessPaths")]
         [Validation(Required=false)]
@@ -130,7 +140,30 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> AllowMethods { get; set; }
 
             /// <summary>
-            /// <para>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.</para>
+            /// <para>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.</para>
+            /// </summary>
+            [NameInMap("Urls")]
+            [Validation(Required=false)]
+            public List<string> Urls { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The list of URL access rule groups for the application, committed as a JSON array. You can specify up to 20 groups. This parameter takes effect only when application access hardening is enabled. A request matches a rule group only when both the request path and the request method meet the conditions of the same group. Do not specify this parameter and UrlAccessPaths at the same time. If you specify an empty array, omit both path parameters, or disable application access hardening, the original rules are cleared.</para>
+        /// </summary>
+        [NameInMap("UrlAccessPathsV2")]
+        [Validation(Required=false)]
+        public List<UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2> UrlAccessPathsV2 { get; set; }
+        public class UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2 : TeaModel {
+            /// <summary>
+            /// <para>The list of HTTP request methods to match in this group. A whitelist allows only matched requests, and a blacklist blocks matched requests. If only paths are specified, all request methods are matched. If both paths and request methods are empty, this group is ignored.</para>
+            /// </summary>
+            [NameInMap("AllowMethods")]
+            [Validation(Required=false)]
+            public List<string> AllowMethods { get; set; }
+
+            /// <summary>
+            /// <para>The list of URL paths in this group. The number of paths in each group cannot exceed the value of UrlAccessPathLimit, and you can specify up to 20 wildcard paths. If only request methods are specified, all paths are matched.</para>
             /// </summary>
             [NameInMap("Urls")]
             [Validation(Required=false)]
@@ -153,7 +186,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string UserMarkStatus { get; set; }
 
         /// <summary>
-        /// <para>The host bypass prevention switch. Required. Valid values:</para>
+        /// <para>The host anti-bypass switch. Required. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Enabled</b>: Enabled.</description></item>
         /// <item><description><b>Disabled</b>: Disabled.</description></item>

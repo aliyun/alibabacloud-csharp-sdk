@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string DownloadAuditStatus { get; set; }
 
             /// <summary>
-            /// <para>The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to <b>Disabled</b>.</para>
+            /// <para>The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to <b>Disabled</b>, an empty set is returned.</para>
             /// </summary>
             [NameInMap("PortRanges")]
             [Validation(Required=false)]
@@ -122,7 +122,27 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public int? TimeoutSec { get; set; }
 
             /// <summary>
-            /// <para>The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.</para>
+            /// <para>The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Allow</para>
+            /// </summary>
+            [NameInMap("UrlAccessMode")]
+            [Validation(Required=false)]
+            public string UrlAccessMode { get; set; }
+
+            /// <summary>
+            /// <para>The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20</para>
+            /// </summary>
+            [NameInMap("UrlAccessPathLimit")]
+            [Validation(Required=false)]
+            public long? UrlAccessPathLimit { get; set; }
+
+            /// <summary>
+            /// <para>The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.</para>
             /// </summary>
             [NameInMap("UrlAccessPaths")]
             [Validation(Required=false)]
@@ -136,7 +156,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 public List<string> AllowMethods { get; set; }
 
                 /// <summary>
-                /// <para>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.</para>
+                /// <para>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.</para>
                 /// </summary>
                 [NameInMap("Urls")]
                 [Validation(Required=false)]
@@ -159,7 +179,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string UserMarkStatus { get; set; }
 
             /// <summary>
-            /// <para>The host bypass prevention switch. Valid values:</para>
+            /// <para>The host anti-bypass switch. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Enabled</b>: Enabled.</description></item>
             /// <item><description><b>Disabled</b>: Disabled.</description></item>

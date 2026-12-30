@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "csas";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
@@ -29,6 +30,30 @@ namespace AlibabaCloud.SDK.Csas20230120
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("csas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -20731,7 +20756,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Layer 7 switches for internal access applications.</para>
+        /// <para>Queries the Layer 7 switches for internal access applications in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20769,7 +20794,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Layer 7 switches for internal access applications.</para>
+        /// <para>Queries the Layer 7 switches for internal access applications in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20807,7 +20832,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Layer 7 switches for internal access applications.</para>
+        /// <para>Queries the Layer 7 switches for internal access applications in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20825,7 +20850,7 @@ namespace AlibabaCloud.SDK.Csas20230120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Layer 7 switches for internal access applications.</para>
+        /// <para>Queries the Layer 7 switches for internal access applications in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29514,7 +29539,7 @@ namespace AlibabaCloud.SDK.Csas20230120
         /// <para>Updates the Layer 7 switch for an internal access application.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// UpdatePrivateAccessApplicationL7SwitchRequest
         /// </param>
         /// <param name="runtime">
@@ -29524,9 +29549,15 @@ namespace AlibabaCloud.SDK.Csas20230120
         /// <returns>
         /// UpdatePrivateAccessApplicationL7SwitchResponse
         /// </returns>
-        public UpdatePrivateAccessApplicationL7SwitchResponse UpdatePrivateAccessApplicationL7SwitchWithOptions(UpdatePrivateAccessApplicationL7SwitchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public UpdatePrivateAccessApplicationL7SwitchResponse UpdatePrivateAccessApplicationL7SwitchWithOptions(UpdatePrivateAccessApplicationL7SwitchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePrivateAccessApplicationL7SwitchShrinkRequest request = new UpdatePrivateAccessApplicationL7SwitchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UrlAccessPathsV2))
+            {
+                request.UrlAccessPathsV2Shrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UrlAccessPathsV2, "UrlAccessPathsV2", "json");
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
             {
@@ -29557,9 +29588,17 @@ namespace AlibabaCloud.SDK.Csas20230120
             {
                 body["TimeoutSec"] = request.TimeoutSec;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessMode))
+            {
+                body["UrlAccessMode"] = request.UrlAccessMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessPaths))
             {
                 bodyFlat["UrlAccessPaths"] = request.UrlAccessPaths;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessPathsV2Shrink))
+            {
+                body["UrlAccessPathsV2"] = request.UrlAccessPathsV2Shrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserMarkStatus))
             {
@@ -29598,7 +29637,7 @@ namespace AlibabaCloud.SDK.Csas20230120
         /// <para>Updates the Layer 7 switch for an internal access application.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// UpdatePrivateAccessApplicationL7SwitchRequest
         /// </param>
         /// <param name="runtime">
@@ -29608,9 +29647,15 @@ namespace AlibabaCloud.SDK.Csas20230120
         /// <returns>
         /// UpdatePrivateAccessApplicationL7SwitchResponse
         /// </returns>
-        public async Task<UpdatePrivateAccessApplicationL7SwitchResponse> UpdatePrivateAccessApplicationL7SwitchWithOptionsAsync(UpdatePrivateAccessApplicationL7SwitchRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<UpdatePrivateAccessApplicationL7SwitchResponse> UpdatePrivateAccessApplicationL7SwitchWithOptionsAsync(UpdatePrivateAccessApplicationL7SwitchRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePrivateAccessApplicationL7SwitchShrinkRequest request = new UpdatePrivateAccessApplicationL7SwitchShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UrlAccessPathsV2))
+            {
+                request.UrlAccessPathsV2Shrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UrlAccessPathsV2, "UrlAccessPathsV2", "json");
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicationId))
             {
@@ -29641,9 +29686,17 @@ namespace AlibabaCloud.SDK.Csas20230120
             {
                 body["TimeoutSec"] = request.TimeoutSec;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessMode))
+            {
+                body["UrlAccessMode"] = request.UrlAccessMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessPaths))
             {
                 bodyFlat["UrlAccessPaths"] = request.UrlAccessPaths;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UrlAccessPathsV2Shrink))
+            {
+                body["UrlAccessPathsV2"] = request.UrlAccessPathsV2Shrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserMarkStatus))
             {
