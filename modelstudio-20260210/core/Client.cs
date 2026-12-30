@@ -18,12 +18,37 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "ModelStudio";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("modelstudio", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -5844,6 +5869,164 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries budget details.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public QueryPayAsYouGoQuotaRuleResponse QueryPayAsYouGoQuotaRuleWithOptions(QueryPayAsYouGoQuotaRuleRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryPayAsYouGoQuotaRuleShrinkRequest request = new QueryPayAsYouGoQuotaRuleShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AccSubObjValues))
+            {
+                request.AccSubObjValuesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, "accSubObjValues", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjType))
+            {
+                query["accSubObjType"] = request.AccSubObjType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjValuesShrink))
+            {
+                query["accSubObjValues"] = request.AccSubObjValuesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillTime))
+            {
+                query["billTime"] = request.BillTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryPayAsYouGoQuotaRule",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/budget/queryPayAsYouGoQuotaRule",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryPayAsYouGoQuotaRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries budget details.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// QueryPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public async Task<QueryPayAsYouGoQuotaRuleResponse> QueryPayAsYouGoQuotaRuleWithOptionsAsync(QueryPayAsYouGoQuotaRuleRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            QueryPayAsYouGoQuotaRuleShrinkRequest request = new QueryPayAsYouGoQuotaRuleShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AccSubObjValues))
+            {
+                request.AccSubObjValuesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, "accSubObjValues", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjType))
+            {
+                query["accSubObjType"] = request.AccSubObjType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjValuesShrink))
+            {
+                query["accSubObjValues"] = request.AccSubObjValuesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillTime))
+            {
+                query["billTime"] = request.BillTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryPayAsYouGoQuotaRule",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/budget/queryPayAsYouGoQuotaRule",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryPayAsYouGoQuotaRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries budget details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public QueryPayAsYouGoQuotaRuleResponse QueryPayAsYouGoQuotaRule(QueryPayAsYouGoQuotaRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries budget details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public async Task<QueryPayAsYouGoQuotaRuleResponse> QueryPayAsYouGoQuotaRuleAsync(QueryPayAsYouGoQuotaRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryPayAsYouGoQuotaRuleWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.</para>
         /// </summary>
         /// 
@@ -6384,6 +6567,188 @@ namespace AlibabaCloud.SDK.ModelStudio20260210
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await RotateTokenPlanKeyWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a budget.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SetPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public SetPayAsYouGoQuotaRuleResponse SetPayAsYouGoQuotaRuleWithOptions(SetPayAsYouGoQuotaRuleRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetPayAsYouGoQuotaRuleShrinkRequest request = new SetPayAsYouGoQuotaRuleShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AccSubObjValues))
+            {
+                request.AccSubObjValuesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, "accSubObjValues", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjType))
+            {
+                query["accSubObjType"] = request.AccSubObjType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjValuesShrink))
+            {
+                query["accSubObjValues"] = request.AccSubObjValuesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertStatus))
+            {
+                query["alertStatus"] = request.AlertStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertThresholdAmount))
+            {
+                query["alertThresholdAmount"] = request.AlertThresholdAmount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThresholdAmount))
+            {
+                query["thresholdAmount"] = request.ThresholdAmount;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetPayAsYouGoQuotaRule",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/budget/setPayAsYouGoQuotaRule",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetPayAsYouGoQuotaRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a budget.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SetPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public async Task<SetPayAsYouGoQuotaRuleResponse> SetPayAsYouGoQuotaRuleWithOptionsAsync(SetPayAsYouGoQuotaRuleRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SetPayAsYouGoQuotaRuleShrinkRequest request = new SetPayAsYouGoQuotaRuleShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AccSubObjValues))
+            {
+                request.AccSubObjValuesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AccSubObjValues, "accSubObjValues", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjType))
+            {
+                query["accSubObjType"] = request.AccSubObjType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccSubObjValuesShrink))
+            {
+                query["accSubObjValues"] = request.AccSubObjValuesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertStatus))
+            {
+                query["alertStatus"] = request.AlertStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertThresholdAmount))
+            {
+                query["alertThresholdAmount"] = request.AlertThresholdAmount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThresholdAmount))
+            {
+                query["thresholdAmount"] = request.ThresholdAmount;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetPayAsYouGoQuotaRule",
+                Version = "2026-02-10",
+                Protocol = "HTTPS",
+                Pathname = "/modelstudio/budget/setPayAsYouGoQuotaRule",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetPayAsYouGoQuotaRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a budget.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public SetPayAsYouGoQuotaRuleResponse SetPayAsYouGoQuotaRule(SetPayAsYouGoQuotaRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SetPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a budget.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetPayAsYouGoQuotaRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetPayAsYouGoQuotaRuleResponse
+        /// </returns>
+        public async Task<SetPayAsYouGoQuotaRuleResponse> SetPayAsYouGoQuotaRuleAsync(SetPayAsYouGoQuotaRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SetPayAsYouGoQuotaRuleWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
