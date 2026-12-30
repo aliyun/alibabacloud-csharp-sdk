@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public UpdateDashboardResponseBodyDashboard Dashboard { get; set; }
         public class UpdateDashboardResponseBodyDashboard : TeaModel {
             /// <summary>
-            /// <para>The dashboard ID.</para>
+            /// <para>The ID of the dashboard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dash_0123456789abcdef0123456789abcdef</para>
@@ -108,6 +108,16 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             [NameInMap("Revision")]
             [Validation(Required=false)]
             public string Revision { get; set; }
+
+            /// <summary>
+            /// <para>The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: <c>READ</c> only reads the published version; <c>OWNER</c> and <c>EDIT</c> prioritize reading the latest version and fall back to the published version if the image is missing. In <c>GetDashboard(IncludeContent=true)</c> with a specified <c>DashboardVersion</c>, only the target snapshot is signed (no fallback if the image is missing, and <c>READ</c> can only read the published version). In <c>UpdateDashboard</c>, the response for binding a thumbnail directly signs the thumbnail bound in this request.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp</a></para>
+            /// </summary>
+            [NameInMap("ThumbnailUrl")]
+            [Validation(Required=false)]
+            public string ThumbnailUrl { get; set; }
 
             /// <summary>
             /// <para>The display title.</para>

@@ -18,12 +18,37 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "Ada";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ada", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -1304,12 +1329,12 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
-        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass SourceUploadId.</description></item>
+        /// <item><description>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</description></item>
+        /// <item><description>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</description></item>
+        /// <item><description>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1382,12 +1407,12 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
-        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass SourceUploadId.</description></item>
+        /// <item><description>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</description></item>
+        /// <item><description>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</description></item>
+        /// <item><description>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1460,12 +1485,12 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
-        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass SourceUploadId.</description></item>
+        /// <item><description>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</description></item>
+        /// <item><description>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</description></item>
+        /// <item><description>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1490,12 +1515,12 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
-        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>You must specify either Source or SourceUploadId, but not both. To use the upload method, first call CreateDashboardSourceUpload to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass SourceUploadId.</description></item>
+        /// <item><description>If the uploaded envelope already contains filterValues, do not pass FilterValues again in the request. If FilterValues is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description>Title and Description are persisted in the dashboard body and overwrite the fields with the same names in Source.descriptor.metadata. CommitMessage similarly overwrites descriptor.commitMessage. To modify metadata later, call UpdateDashboard.</description></item>
+        /// <item><description>Name must be unique within the current tenant. If Name is not provided, the server uses the generated DashboardId by default.</description></item>
+        /// <item><description>Repeated calls using the same SourceUploadId are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results (ExecuteDashboardQueries(AutoPin=true) → poll GetDashboardExecution until Status=SUCCEEDED and AutoPinStatus=PINNED), and then call PublishDashboardVersion.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1514,15 +1539,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
+        /// <para>Creates a temporary upload ticket for dashboard authoring source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1543,6 +1568,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
             {
                 body["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Purpose))
+            {
+                body["Purpose"] = request.Purpose;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SizeBytes))
             {
@@ -1569,15 +1598,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
+        /// <para>Creates a temporary upload ticket for dashboard authoring source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1598,6 +1627,10 @@ namespace AlibabaCloud.SDK.Ada20260701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
             {
                 body["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Purpose))
+            {
+                body["Purpose"] = request.Purpose;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SizeBytes))
             {
@@ -1624,15 +1657,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
+        /// <para>Creates a temporary upload ticket for dashboard authoring source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1651,15 +1684,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
+        /// <para>Creates a temporary upload ticket for dashboard authoring source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP POST request with multipart/form-data to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3932,14 +3965,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c> (mutually exclusive; do not specify both). If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
         /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by using <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4000,14 +4033,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c> (mutually exclusive; do not specify both). If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
         /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by using <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4068,14 +4101,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c> (mutually exclusive; do not specify both). If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
         /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by using <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4100,14 +4133,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c> (mutually exclusive; do not specify both). If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
         /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by using <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5786,15 +5819,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
+        /// <para>Queries the list of dashboards accessible to the current caller by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permissions to access: dashboards with <c>OWNER</c> or <c>EDIT</c> permissions are visible, while dashboards with only <c>READ</c> permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by <c>Name</c>, substring match by <c>Keyword</c> on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination: when the response returns a non-empty <c>NextToken</c>, pass it as the <c>NextToken</c> in the next request to fetch the next page. When there are no more results, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5857,15 +5890,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
+        /// <para>Queries the list of dashboards accessible to the current caller by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permissions to access: dashboards with <c>OWNER</c> or <c>EDIT</c> permissions are visible, while dashboards with only <c>READ</c> permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by <c>Name</c>, substring match by <c>Keyword</c> on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination: when the response returns a non-empty <c>NextToken</c>, pass it as the <c>NextToken</c> in the next request to fetch the next page. When there are no more results, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5928,15 +5961,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
+        /// <para>Queries the list of dashboards accessible to the current caller by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permissions to access: dashboards with <c>OWNER</c> or <c>EDIT</c> permissions are visible, while dashboards with only <c>READ</c> permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by <c>Name</c>, substring match by <c>Keyword</c> on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination: when the response returns a non-empty <c>NextToken</c>, pass it as the <c>NextToken</c> in the next request to fetch the next page. When there are no more results, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5955,15 +5988,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
+        /// <para>Queries the list of dashboards accessible to the current caller by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permissions to access: dashboards with <c>OWNER</c> or <c>EDIT</c> permissions are visible, while dashboards with only <c>READ</c> permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by <c>Name</c>, substring match by <c>Keyword</c> on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination: when the response returns a non-empty <c>NextToken</c>, pass it as the <c>NextToken</c> in the next request to fetch the next page. When there are no more results, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9618,11 +9651,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
         /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be combined with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). The server performs static compilation and security validation, creates a new version, and returns the <c>Version</c> and the latest <c>Revision</c>. The <c>Patch</c> size is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. Returns <c>403 Forbidden.Dashboard</c> if you do not have the required permissions.</description></item>
+        /// <item><description>Returns <c>409 Conflict.ResourceVersion</c> on optimistic concurrency conflicts. The caller should call <c>GetDashboard</c> to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9676,6 +9709,14 @@ namespace AlibabaCloud.SDK.Ada20260701
             {
                 body["SourceUploadId"] = request.SourceUploadId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailUploadId))
+            {
+                body["ThumbnailUploadId"] = request.ThumbnailUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailVersion))
+            {
+                body["ThumbnailVersion"] = request.ThumbnailVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["Title"] = request.Title;
@@ -9709,11 +9750,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
         /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be combined with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). The server performs static compilation and security validation, creates a new version, and returns the <c>Version</c> and the latest <c>Revision</c>. The <c>Patch</c> size is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. Returns <c>403 Forbidden.Dashboard</c> if you do not have the required permissions.</description></item>
+        /// <item><description>Returns <c>409 Conflict.ResourceVersion</c> on optimistic concurrency conflicts. The caller should call <c>GetDashboard</c> to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9767,6 +9808,14 @@ namespace AlibabaCloud.SDK.Ada20260701
             {
                 body["SourceUploadId"] = request.SourceUploadId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailUploadId))
+            {
+                body["ThumbnailUploadId"] = request.ThumbnailUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ThumbnailVersion))
+            {
+                body["ThumbnailVersion"] = request.ThumbnailVersion;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["Title"] = request.Title;
@@ -9800,11 +9849,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
         /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be combined with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). The server performs static compilation and security validation, creates a new version, and returns the <c>Version</c> and the latest <c>Revision</c>. The <c>Patch</c> size is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. Returns <c>403 Forbidden.Dashboard</c> if you do not have the required permissions.</description></item>
+        /// <item><description>Returns <c>409 Conflict.ResourceVersion</c> on optimistic concurrency conflicts. The caller should call <c>GetDashboard</c> to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9831,11 +9880,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
         /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be combined with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). The server performs static compilation and security validation, creates a new version, and returns the <c>Version</c> and the latest <c>Revision</c>. The <c>Patch</c> size is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. Returns <c>403 Forbidden.Dashboard</c> if you do not have the required permissions.</description></item>
+        /// <item><description>Returns <c>409 Conflict.ResourceVersion</c> on optimistic concurrency conflicts. The caller should call <c>GetDashboard</c> to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
