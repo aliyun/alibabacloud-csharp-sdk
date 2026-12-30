@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <list type="bullet">
             /// <item><description><b>RSA</b>: RSA algorithm.</description></item>
             /// <item><description><b>ECC</b>: ECC algorithm.</description></item>
-            /// <item><description><b>SM2</b>: SM2 (Chinese national cryptographic) algorithm.</description></item>
+            /// <item><description><b>SM2</b>: SM2 algorithm.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CaCertChain { get; set; }
 
             /// <summary>
-            /// <para>The number of certificates issued by the private CA instance.</para>
+            /// <para>The number of certificates that have been issued by the private CA instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public long? CertIssuedCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum validity period for certificates issued by the CA, specified by certMaxTime. Unit: days.</para>
+            /// <para>The maximum validity period of an issued certificate, which is specified by the certMaxTime parameter of the CA. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public int? CertMaxTime { get; set; }
 
             /// <summary>
-            /// <para>The number of remaining certificate quotas available for allocation.</para>
+            /// <para>The number of remaining certificate quotas that can be allocated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <para>The type of the CA certificate. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ROOT</b>: root CA certificate.</description></item>
-            /// <item><description><b>SUB_ROOT</b>: sub-CA certificate.</description></item>
+            /// <item><description><b>SUB_ROOT</b>: subordinate CA certificate.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CertificateType { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the hardware security module (HSM) cluster. (The CA is enabled by using an HSM.)</para>
+            /// <para>The identifier of the hardware security module (HSM) cluster. This parameter is returned when the CA is enabled by using an HSM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>XXX-id</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 
             /// <summary>
             /// <para>The country code of the organization associated with the CA certificate.</para>
-            /// <para>For more information about country codes, see the <b>International codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
+            /// <para>For more information about country codes, see the <b>Country codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CountryCode { get; set; }
 
             /// <summary>
-            /// <para>The CRL validity period, ranging from 1 to 365 days.</para>
+            /// <para>The validity period of the CRL. Valid values: 1 to 365. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public int? CrlDay { get; set; }
 
             /// <summary>
-            /// <para>The certificate revocation list (CRL) status (enabling status).</para>
+            /// <para>The status of the certificate revocation list (CRL).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CrlStatus { get; set; }
 
             /// <summary>
-            /// <para>The CRL URL.</para>
+            /// <para>The URL of the CRL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://crl-cn-publish.oss-cn-hangzhou.aliyuncs.com/pca/crl/1925647866611395/1ed40789-483f-6023-b6b8-29ddd3bb0a9a.crl">https://crl-cn-publish.oss-cn-hangzhou.aliyuncs.com/pca/crl/1925647866611395/1ed40789-483f-6023-b6b8-29ddd3bb0a9a.crl</a></para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CrlUrl { get; set; }
 
             /// <summary>
-            /// <para>The algorithm with key length.</para>
+            /// <para>The algorithm that includes the key length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RSA_2048</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Identifier { get; set; }
 
             /// <summary>
-            /// <para>The issuing CA authority. Valid values:</para>
+            /// <para>The authority that issued the CA. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>local: private certificate.</description></item>
             /// <item><description>iTrusChina: compliant CA.</description></item>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string IssuerType { get; set; }
 
             /// <summary>
-            /// <para>The key index position in the HSM. (The CA is enabled by using an HSM.)</para>
+            /// <para>The index of the HSM key. This parameter is returned when the CA is enabled by using an HSM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public int? KeySize { get; set; }
 
             /// <summary>
-            /// <para>The city where the organization associated with the CA certificate is located.</para>
+            /// <para>The name of the city where the organization associated with the CA certificate is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou</para>
@@ -277,9 +277,19 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string OrganizationUnit { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the root CA certificate that issued this CA certificate.</para>
+            /// <para>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
+            [NameInMap("OwnerUserId")]
+            [Validation(Required=false)]
+            public long? OwnerUserId { get; set; }
+
+            /// <summary>
+            /// <para>The unique identifier of the root CA certificate that issued the CA certificate.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when <b>CertificateType</b> is <b>SUB_ROOT</b> (sub-CA certificate).</para>
+            /// <para>This parameter is returned only when <b>CertificateType</b> is set to <b>SUB_ROOT</b>, which indicates a subordinate CA certificate.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -300,10 +310,10 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
+            /// <para>The subject alternative names (SANs) of the certificate.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>1</para>
+            /// <para>test.com</para>
             /// </summary>
             [NameInMap("Sans")]
             [Validation(Required=false)]
@@ -340,8 +350,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string SignAlgorithm { get; set; }
 
             /// <summary>
-            /// <para>&lt;props=&quot;china&quot;&gt;The province, municipality, or autonomous region where the organization associated with the CA certificate is located.
-            /// &lt;props=&quot;intl&quot;&gt;The province or state where the organization associated with the CA certificate is located.</para>
+            /// <para>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+            /// &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization associated with the CA certificate is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Zhejiang</para>
@@ -353,8 +363,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The status of the CA certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ISSUE</b>: issued.</description></item>
-            /// <item><description><b>REVOKE</b>: revoked.</description></item>
+            /// <item><description><b>ISSUE</b>: The certificate is issued.</description></item>
+            /// <item><description><b>REVOKE</b>: The certificate is revoked.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -365,15 +375,15 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The subject attributes of the CA certificate, which include the following information:</para>
+            /// <para>The subject attributes of the CA certificate. The attributes include the following information:</para>
             /// <list type="bullet">
-            /// <item><description><b>C</b>: The country code of the organization.</description></item>
-            /// <item><description><b>O</b>: The name of the organization.</description></item>
-            /// <item><description><b>OU</b>: The department of the organization.</description></item>
-            /// <item><description><b>L</b>: The city where the organization is located.
-            /// &lt;props=&quot;china&quot;&gt;- <b>ST</b>: The province, municipality, or autonomous region where the organization is located.
-            /// &lt;props=&quot;intl&quot;&gt;- <b>ST</b>: The province or state where the organization is located.</description></item>
-            /// <item><description><b>CN</b>: The common name or abbreviation of the organization.</description></item>
+            /// <item><description><b>C</b>: the country code of the organization.</description></item>
+            /// <item><description><b>O</b>: the name of the organization.</description></item>
+            /// <item><description><b>OU</b>: the department in the organization.</description></item>
+            /// <item><description><b>L</b>: the city where the organization is located.
+            /// &lt;props=&quot;china&quot;&gt;- <b>ST</b>: the province, municipality, or autonomous region where the organization is located.
+            /// &lt;props=&quot;intl&quot;&gt;- <b>ST</b>: the province or state where the organization is located.</description></item>
+            /// <item><description><b>CN</b>: the common name or abbreviation of the organization.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -401,7 +411,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
                 public string TagKey { get; set; }
 
                 /// <summary>
-                /// <para>The tag value.</para>
+                /// <para>The tag.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>BMS</para>
@@ -435,7 +445,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>

@@ -10,24 +10,17 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class CreateRootCACertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The key algorithm of the root CA certificate. The key algorithm is in the <c>&lt;encryption algorithm&gt;_&lt;key length&gt;</c> format. Valid values:</para>
+        /// <para>The key algorithm type of the root CA certificate. The key algorithm is represented in the <c>&lt;Encryption algorithm&gt;_&lt;Key length&gt;</c> format. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RSA_1024</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>RSA_2048</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>RSA_4096</b>: The corresponding signature algorithm is Sha256WithRSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_256</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_384</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECC_512</b>: The corresponding signature algorithm is Sha256WithECDSA.</para>
-        /// </description></item>
-        /// <item><description><para><b>SM2_256</b>: The corresponding signature algorithm is SM3WithSM2.</para>
-        /// </description></item>
+        /// <item><description><b>RSA_1024</b>: The corresponding signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>RSA_2048</b>: The corresponding signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>RSA_4096</b>: The corresponding signature algorithm is Sha256WithRSA.</description></item>
+        /// <item><description><b>ECC_256</b>: The corresponding signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>ECC_384</b>: The corresponding signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>ECC_512</b>: The corresponding signature algorithm is Sha256WithECDSA.</description></item>
+        /// <item><description><b>SM2_256</b>: The corresponding signature algorithm is SM3WithSM2.</description></item>
         /// </list>
-        /// <para>The encryption algorithm of the root CA certificate must be the same as the <b>Certificate Algorithm</b> of the private root CA that you purchased. For example, if you set <b>Certificate Algorithm</b> to <b>RSA</b> when you purchase a private root CA, the key algorithm of the root CA certificate must be <b>RSA_1024</b>, <b>RSA_2048</b>, or <b>RSA_4096</b>.</para>
+        /// <para>The encryption algorithm of the root CA certificate must be the same as the <b>certificate algorithm</b> of the private root CA that you purchased. Example: If you select <b>RSA</b> as the <b>certificate algorithm</b> when you purchase a private root CA, the key algorithm of the root CA certificate must be <b>RSA_1024</b>, <b>RSA_2048</b>, or <b>RSA_4096</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RSA_2048</para>
@@ -37,10 +30,10 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>A client token to ensure the idempotence of the request.</para>
-        /// <para>Generate a unique value for this parameter from your client. The token supports only ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
+        /// <para>You can generate a parameter value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system uses the <b>RequestId</b> of the request as the <b>ClientToken</b>. The <b>RequestId</b> may be different for each request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -51,7 +44,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The common name or abbreviation of the organization. Supports Chinese characters and letters.</para>
+        /// <para>The common name or abbreviation of the organization. Chinese and English characters are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,8 +55,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string CommonName { get; set; }
 
         /// <summary>
-        /// <para>The two-letter uppercase code of the country or region where the organization is located. For example, <b>CN</b> indicates China and <b>US</b> indicates the United States.</para>
-        /// <para>For more information about country codes, see the <b>Country codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
+        /// <para>The code of the country or region where the organization is located, represented by a two-letter uppercase English abbreviation. For example, <b>CN</b> indicates China, and <b>US</b> indicates the United States.</para>
+        /// <para>For more information about country codes, see the <b>Country code</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CN</para>
@@ -73,7 +66,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string CountryCode { get; set; }
 
         /// <summary>
-        /// <para>The name of the city where the organization is located. Supports Chinese characters and letters.</para>
+        /// <para>The name of the city where the organization is located. Chinese and English characters are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -84,7 +77,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string Locality { get; set; }
 
         /// <summary>
-        /// <para>The name of the organization for the root CA certificate. This is typically your company or enterprise name. Supports Chinese characters and letters.</para>
+        /// <para>The name of the organization associated with the root CA certificate, which corresponds to your enterprise or institution. Chinese and English characters are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -95,7 +88,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string Organization { get; set; }
 
         /// <summary>
-        /// <para>The name of the department or branch in the organization. Supports Chinese characters and letters.</para>
+        /// <para>The name of the department or branch under the organization. Chinese and English characters are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -116,7 +109,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>&lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization is located. Supports Chinese characters and letters.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization is located. Chinese and English characters are supported.
+        /// &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization is located. Chinese and English characters are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -127,7 +121,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>A list of tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
@@ -158,7 +152,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         /// <summary>
         /// <para>The validity period of the root CA certificate. Unit: years.</para>
         /// <remarks>
-        /// <para>Set the validity period to 5 to 10 years.</para>
+        /// <para>Set this parameter to a value from 5 to 10.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

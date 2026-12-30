@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class UpdatePcaCertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The alias of the certificate.</para>
+        /// <para>The name of the issued certificate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cert-name</para>
@@ -20,19 +20,19 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string AliasName { get; set; }
 
         /// <summary>
-        /// <para>A client token used to ensure the idempotence of the request. The client generates this value to make sure that it is unique among different requests. The token can be a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</para>
+        /// <para>Ensures the idempotence of the request. The client generates the value of this parameter. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>XXX</para>
+        /// <para>update-pca-cert-20261110-4c7e1b9d</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the CA certificate.</para>
+        /// <para>The unique identifier of the CA certificate to be queried.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> to query the unique identifiers of all CA certificates.</para>
+        /// <para>You can call <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> to query the unique identifiers of all CA certificates.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>A list of tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class TagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The region of the organization to which the certificate owner belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resources.</para>
+        /// <para>The resource ID.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceId")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Set the value to <b>instance</b>.</para>
+        /// <para>The resource type. Default value: <b>instance</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags to add to the resources. You can specify up to 20 tags.</para>
+        /// <para>The tags of the resource.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
+            /// <para>The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Examples: tag.1.key, tag.2.key, ..., tag.20.key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKey1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
+            /// <para>The tag value. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testValue1</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<ListPcaCaCertificateResponseBodyList> List { get; set; }
         public class ListPcaCaCertificateResponseBodyList : TeaModel {
             /// <summary>
-            /// <para>The certificate identifier. Use this identifier to query certificate details.</para>
+            /// <para>The certificate identifier, which can be used to query certificate details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1ef78be5-******-b5ef0f0eba3d</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CertIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The common name of the certificate. This value matches the CommonName field in the certificate Subject.</para>
+            /// <para>The common name of the certificate, which is the same as the CommonName in the subject information of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Example Co., Ltd.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CommonName { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the issuer certificate. Use this identifier to query the issuer certificate.</para>
+            /// <para>The identifier of the issuer certificate, which can be used to query the issuer certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1ef78be5-******-b5ef0f0eba3d</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string IssuerIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The ID of the private CA instance.</para>
+            /// <para>The private CA instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cas_deposit-cn-******</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID.</para>
+            /// <para>The account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>166********</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of entries returned in the result set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of results. Leave this parameter empty to start the query from the first page. If this parameter is not returned, all results have been returned.</para>
+        /// <para>The pagination token. If this parameter is left empty, the query starts from the beginning. If the returned value is empty, it indicates the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-1234-1234-1234-123456789ABC</para>

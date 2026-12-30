@@ -10,11 +10,10 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class DescribeCertificatePrivateKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The password to encrypt the private key. The password can contain uppercase letters, lowercase letters, digits, and special characters, such as <c>,.+-_#</c>. The maximum length is 32 bytes.</para>
+        /// <para>The password used to encrypt the private key. It can contain uppercase letters, lowercase letters, digits, and special characters such as <c>,</c>, <c>.</c>, <c>+</c>, <c>-</c>, <c>_</c>, and <c>#</c>. The maximum length is 32 bytes.</para>
         /// <remarks>
-        /// <para>Warning: </para>
+        /// <para>Warning:  Remember the password that you specify. You will need this password to decrypt the private key in encrypted format. If you forget the password, you cannot decrypt the private key obtained in this call, and you must call this operation again.</para>
         /// </remarks>
-        /// <para>Remember the password you set. You need this password to decrypt the encrypted private key. If you forget the password, you cannot decrypt the private key that you get from this API call. You must call this API again to get a new encrypted key.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,10 +24,12 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string EncryptedCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the client or server-side certificate for which you want to get the private key.</para>
+        /// <para>The unique identifier of the client certificate or server certificate whose private key you want to retrieve.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> to query the unique identifiers of all client and server-side certificates.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> operation to query the unique identifiers of all client and server certificates.</para>
         /// </remarks>
+        /// <para>END_ENTITY certificates are not supported by this operation. If you pass the identifier of an END_ENTITY certificate, NotFound is returned.
+        /// The private keys of some CLIENT or SERVER certificates cannot be exported due to isolation policies. In this case, OperationDenied.NotSupport is returned. We recommend that you filter out END_ENTITY certificates based on the CertificateType parameter in the response of the ListClientCertificate operation before you call this operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

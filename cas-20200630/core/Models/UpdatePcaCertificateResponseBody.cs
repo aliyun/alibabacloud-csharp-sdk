@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class UpdatePcaCertificateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error details of the authorization.</para>
+        /// <para>The authentication error details.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public UpdatePcaCertificateResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class UpdatePcaCertificateResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The unauthorized operation that you attempted to perform.</para>
+            /// <para>The unauthorized action that is attempted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yundun-cert:XXX</para>
@@ -27,14 +27,11 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The identity that is used for authorization in the request. Valid values:</para>
+            /// <para>The identity used for authentication in the request. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>RAM user: UID of the RAM user</para>
-            /// </description></item>
-            /// <item><description><para>RAM role: RoleName:RoleSessionName</para>
-            /// </description></item>
-            /// <item><description><para>Federated user: ProviderType/ProviderName</para>
-            /// </description></item>
+            /// <item><description>RAM user: the UID of the RAM user</description></item>
+            /// <item><description>RAM role: RoleName:RoleSessionName</description></item>
+            /// <item><description>Federated: ProviderType/ProviderName</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,7 +42,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the authorized principal belongs.</para>
+            /// <para>AuthPrincipalOwnerId</para>
             /// 
             /// <b>Example:</b>
             /// <para>186XXX</para>
@@ -55,7 +52,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The type of the identity.</para>
+            /// <para>The identity type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SubUser</para>
@@ -65,7 +62,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The complete diagnostic information that is encrypted.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaEjlETkzRkQ5QjVELTI3NTEtM0I2Ni1BM0E1LThBQUYzMkJBNEJCQg==</para>
@@ -75,7 +72,11 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The reason why the authorization failed. Valid values: ExplicitDeny: The authorization is explicitly denied. ImplicitDeny: The authorization is implicitly denied.</para>
+            /// <para>The cause of the authentication failure. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>ExplicitDeny: explicit denial</description></item>
+            /// <item><description>ImplicitDeny: implicit denial</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -85,7 +86,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>The type of the policy.</para>
+            /// <para>The policy type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Custom</para>
@@ -97,7 +98,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>09470F19-CEE8-5C63-BF2C-02B5E3F07A17</para>

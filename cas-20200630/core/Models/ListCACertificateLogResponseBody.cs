@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class ListCACertificateLogResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of operation logs for the CA certificate.</para>
+        /// <para>The operation logs of the CA certificate.</para>
         /// </summary>
         [NameInMap("LogList")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The time of the operation. This is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The time when the operation was performed. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1634539509000</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Identifier { get; set; }
 
             /// <summary>
-            /// <para>The type of the operation. Valid values:</para>
+            /// <para>The operation type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>ADD</b>: A CA certificate is created.</para>
-            /// </description></item>
-            /// <item><description><para><b>UPDATE</b>: The status of the CA certificate is updated.</para>
-            /// </description></item>
+            /// <item><description><b>ADD</b>: Creates a CA certificate.</description></item>
+            /// <item><description><b>UPDATE</b>: Modifies the status of a CA certificate.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

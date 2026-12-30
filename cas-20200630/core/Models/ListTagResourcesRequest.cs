@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return for this call.</para>
+        /// <para>The maximum number of entries to return for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. If this parameter is empty, no more results exist.</para>
+        /// <para>The token for the next query. An empty value indicates that no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Set the value to <b>instance</b>.</para>
+        /// <para>The resource type. Default value: <b>instance</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The information about the instances and tags that are queried.</para>
+        /// <para>The information about the queried instances and tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<ListTagResourcesRequestTag> Tag { get; set; }
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag to query. You can specify multiple tag keys. n is a positive integer.</para>
+            /// <para>The key of the tag to query. You can specify multiple tag keys. N is a positive integer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKey1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The value of n can be from 1 to 20.</para>
+            /// <para>The tag value. Valid values of N: 1 to 20.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testValue1</para>

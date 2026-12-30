@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class CreateRevokeClientCertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the client or server certificate to revoke.</para>
+        /// <para>The unique identifier of the client certificate or server certificate to be revoked.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> to query the unique identifiers of all client and server certificates.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465990.html">ListClientCertificate</a> operation to query the unique identifiers of all client and server certificates.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

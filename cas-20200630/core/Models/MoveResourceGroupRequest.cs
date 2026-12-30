@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination resource group.</para>
+        /// <para>The ID of the resource group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource to move.</para>
+        /// <para>The ID of the resource whose resource group is to be changed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Set the value to <b>instance</b>.</para>
+        /// <para>The resource type. Valid values: <b>instance</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

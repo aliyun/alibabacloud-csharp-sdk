@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class DescribeClientCertificateStatusForSerialNumberResponseBody : TeaModel {
         /// <summary>
-        /// <para>The certificate status details.</para>
+        /// <para>The detailed information about the certificate status.</para>
         /// </summary>
         [NameInMap("CertificateStatus")]
         [Validation(Required=false)]
         public List<DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus> CertificateStatus { get; set; }
         public class DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus : TeaModel {
             /// <summary>
-            /// <para>The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The date when the certificate was revoked. The value is a timestamp in milliseconds.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when <b>Status</b> is <b>revoked</b> (indicating that the certificate has been revoked).</para>
+            /// <para>This parameter is returned only when <b>Status</b> is set to <b>revoked</b>, which indicates that the certificate is revoked.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The current status of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>good</b>: The certificate has not been revoked.</description></item>
-            /// <item><description><b>revoked</b>: The certificate has been revoked.</description></item>
+            /// <item><description><b>good</b>: The certificate is not revoked.</description></item>
+            /// <item><description><b>revoked</b>: The certificate is revoked.</description></item>
             /// <item><description><b>unknown</b>: The server cannot determine the status of the certificate.</description></item>
             /// </list>
             /// 
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>

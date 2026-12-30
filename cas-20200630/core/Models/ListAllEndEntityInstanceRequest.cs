@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class ListAllEndEntityInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. Default value: 1.</para>
+        /// <para>The page number of the instance list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return for this call.</para>
+        /// <para>The maximum number of entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results. You can get this token from the \<c>NextToken\\</c> response parameter of the previous query.</para>
+        /// <para>The token used to start the next query. If NextToken is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -41,6 +41,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 
         /// <summary>
         /// <para>The ID of the parent instance.</para>
+        /// <para>This parameter is actually required. If it is not provided, the API returns MissingParameter.ParentId (400).</para>
+        /// <para>The resource type and acquisition method (console list) corresponding to this integer ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>37633</para>
@@ -50,7 +52,11 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public long? ParentId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return information about the billing type in the response. Valid values: -<b>0</b>: The information is not returned. -<b>1</b>: The information is returned.</para>
+        /// <para>Specifies whether to include billing type information in the response. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>0</b>: Do not include.</description></item>
+        /// <item><description><b>1</b>: Include.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -60,7 +66,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? RecursiveChildren { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on each page during a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

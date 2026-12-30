@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of your CA certificates, including root and subordinate CA certificates.</para>
+        /// <para>The number of CA certificates that have been created, including root CA certificates and subordinate CA certificates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

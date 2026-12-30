@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<Dictionary<string, object>> List { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned in this call.</para>
+        /// <para>The maximum number of entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that you can use to retrieve the next page of results. If this parameter is empty, all results have been returned.</para>
+        /// <para>The token used to start the next query. If NextToken is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? PageCount { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>443C05A8-6C16-52B5-BB97-5D8798F7A49A</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries displayed on each page of a paged query.</para>
+        /// <para>The maximum number of entries to return on each page during a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

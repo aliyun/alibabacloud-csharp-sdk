@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<DescribeClientCertificateForSerialNumberResponseBodyCertificateList> CertificateList { get; set; }
         public class DescribeClientCertificateForSerialNumberResponseBodyCertificateList : TeaModel {
             /// <summary>
-            /// <para>The expiration date of the certificate. The format is YYYY-MM-DD.</para>
+            /// <para>The time when the certificate expires. Format: YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-23T16:15Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AfterDate { get; set; }
 
             /// <summary>
-            /// <para>The encryption algorithm type of the certificate. Valid values:</para>
+            /// <para>The type of the encryption algorithm used for the certificate. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>RSA</b>: RSA algorithm.</description></item>
             /// <item><description><b>ECC</b>: ECC algorithm.</description></item>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The issuance date of the certificate. The format is YYYY-MM-DD.</para>
+            /// <para>The time when the certificate was issued. Format: YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-28T16:15Z</para>
@@ -72,8 +72,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CommonName { get; set; }
 
             /// <summary>
-            /// <para>The code of the country where the organization associated with the subordinate CA certificate that issued this certificate is located.</para>
-            /// <para>For more information about country codes, see the <b>International codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
+            /// <para>The code of the country where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</para>
+            /// <para>For more information about country codes, see the <b>Country codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public int? KeySize { get; set; }
 
             /// <summary>
-            /// <para>The name of the city where the organization associated with the subordinate CA certificate that issued this certificate is located.</para>
+            /// <para>The name of the city where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou</para>
@@ -123,17 +123,17 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Md5 { get; set; }
 
             /// <summary>
-            /// <para>The name of the organization associated with the subordinate CA certificate that issued this certificate.</para>
+            /// <para>The name of the organization that is associated with the subordinate CA certificate that issued the certificate.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Alibaba Cloud Computing Co., Ltd</para>
+            /// <para>Alibaba Cloud Computing Ltd</para>
             /// </summary>
             [NameInMap("Organization")]
             [Validation(Required=false)]
             public string Organization { get; set; }
 
             /// <summary>
-            /// <para>The name of the department in the organization associated with the subordinate CA certificate that issued this certificate.</para>
+            /// <para>The name of the department under the organization that is associated with the subordinate CA certificate that issued the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Security</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string OrganizationUnit { get; set; }
 
             /// <summary>
-            /// <para>If this parameter is not empty, the client certificate is issued by Alibaba Cloud.</para>
+            /// <para>If this parameter is not empty, it indicates that the client certificate is issued by Alibaba Cloud.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1a83bcbb89e562885e40aa0108f5****</para>
@@ -153,17 +153,18 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string ParentIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The Subject Alternative Name (SAN) extension of the certificate, which indicates other domain names or IP addresses associated with the certificate.</para>
-            /// <para>This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a structure that corresponds to a SAN extension. Each SAN extension structure contains the following parameters:</para>
+            /// <para>The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.</para>
+            /// <para>The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+            /// Each SAN extension struct includes the following parameters:</para>
             /// <list type="bullet">
-            /// <item><description><b>Type</b>: An Integer value that indicates the type of the extension. Valid values:<list type="bullet">
-            /// <item><description><b>1</b>: an email address.</description></item>
-            /// <item><description><b>2</b>: a domain name.</description></item>
-            /// <item><description><b>6</b>: a Uniform Resource Identifier (URI).</description></item>
-            /// <item><description><b>7</b>: an IP address.</description></item>
+            /// <item><description><b>Type</b>: the type of the extension. This parameter is of the INTEGER type. Valid values:<list type="bullet">
+            /// <item><description><b>1</b>: email address.</description></item>
+            /// <item><description><b>2</b>: domain name.</description></item>
+            /// <item><description><b>6</b>: Uniform Resource Identifier (URI).</description></item>
+            /// <item><description><b>7</b>: IP address.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>Value</b>: A String value that indicates the content of the extension.</description></item>
+            /// <item><description><b>Value</b>: the content of the extension. This parameter is of the STRING type.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -204,8 +205,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string SignAlgorithm { get; set; }
 
             /// <summary>
-            /// <para>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued this certificate is located.
-            /// &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization associated with the subordinate CA certificate that issued this certificate is located.</para>
+            /// <para>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
+            /// &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization that is associated with the subordinate CA certificate that issued the certificate is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Zhejiang</para>
@@ -217,8 +218,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The status of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ISSUE</b>: issued.</description></item>
-            /// <item><description><b>REVOKE</b>: revoked.</description></item>
+            /// <item><description><b>ISSUE</b>: The certificate is issued.</description></item>
+            /// <item><description><b>REVOKE</b>: The certificate is revoked.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -229,19 +230,19 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The DN contains the following information:</para>
+            /// <para>The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:</para>
             /// <list type="bullet">
-            /// <item><description><b>C</b>: The country.</description></item>
-            /// <item><description><b>O</b>: The organization.</description></item>
-            /// <item><description><b>OU</b>: The department.</description></item>
-            /// <item><description><b>L</b>: The city.
-            /// &lt;props=&quot;china&quot;&gt;- <b>ST</b>: The province, municipality, or autonomous region.
-            /// &lt;props=&quot;intl&quot;&gt;- <b>ST</b>: The province or state.</description></item>
-            /// <item><description><b>CN</b>: The common name.</description></item>
+            /// <item><description><b>C</b>: the country.</description></item>
+            /// <item><description><b>O</b>: the organization.</description></item>
+            /// <item><description><b>OU</b>: the organizational unit.</description></item>
+            /// <item><description><b>L</b>: the locality.
+            /// &lt;props=&quot;china&quot;&gt;- <b>ST</b>: the province, municipality, or autonomous region.
+            /// &lt;props=&quot;intl&quot;&gt;- <b>ST</b>: the province or state.</description></item>
+            /// <item><description><b>CN</b>: the common name.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</para>
+            /// <para>C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</para>
             /// </summary>
             [NameInMap("SubjectDN")]
             [Validation(Required=false)]
@@ -270,7 +271,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>

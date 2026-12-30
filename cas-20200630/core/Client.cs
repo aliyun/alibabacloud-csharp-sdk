@@ -18,6 +18,10 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
+            this._productId = "cas";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -75,6 +79,30 @@ namespace AlibabaCloud.SDK.Cas20200630
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("cas", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -93,14 +121,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of allocated certificates.</para>
+        /// <para>Allocates the number of certificates to use.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the number of CA certificates (including root CA certificates and subordinate CA certificates) that you have created.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -150,14 +178,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of allocated certificates.</para>
+        /// <para>Allocates the number of certificates to use.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the number of CA certificates (including root CA certificates and subordinate CA certificates) that you have created.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -207,14 +235,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of allocated certificates.</para>
+        /// <para>Allocates the number of certificates to use.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the number of CA certificates (including root CA certificates and subordinate CA certificates) that you have created.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -232,14 +260,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of allocated certificates.</para>
+        /// <para>Allocates the number of certificates to use.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the number of CA certificates (including root CA certificates and subordinate CA certificates) that you have created.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -262,9 +290,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and called <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a sub-CA certificate. Only sub-CA certificates can issue client certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate. Only subordinate CA certificates can issue client certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -401,9 +429,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and called <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a sub-CA certificate. Only sub-CA certificates can issue client certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate. Only subordinate CA certificates can issue client certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -540,9 +568,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and called <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a sub-CA certificate. Only sub-CA certificates can issue client certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate. Only subordinate CA certificates can issue client certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -565,9 +593,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and called <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a sub-CA certificate. Only sub-CA certificates can issue client certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.</para>
+        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate. Only subordinate CA certificates can issue client certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -901,27 +929,29 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a custom digital certificate with specified subject, subject alternative names (SANs), key usage, and extended key usage attributes.</para>
+        /// <para>Issues a digital certificate with the specified subject name, subject alternative names, key usages, and extended key usages.
+        /// Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the certificate subject is retrieved from the Certificate Signing Request (CSR). If you specify a certificate subject, the subject from the CSR is ignored and the specified subject is used to issue the certificate.
-        /// You must specify the key usage or extended key usage based on your scenario. The following examples show common scenarios:</para>
+        /// <para>Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.
+        /// By default, the certificate subject name is obtained from the CSR to issue the certificate. If a certificate subject name is specified, the certificate subject name in the CSR becomes invalid, and the specified certificate subject name is used to issue the certificate.
+        /// You must specify key usages or extension key usages based on common scenarios. The following examples show common scenarios:</para>
         /// <list type="bullet">
-        /// <item><description>Server-side authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth</description></item>
-        /// <item><description>Client authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: clientAuth</description></item>
-        /// <item><description>mTLS mutual authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth, clientAuth</description></item>
-        /// <item><description>Email signing certificate
-        /// Key usage: digitalSignature, contentCommitment
-        /// Extended key usage: emailProtection
-        /// Note: Compliance CAs are managed by third-party authorities and do not support this operation.</description></item>
+        /// <item><description>Server authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: serverAuth.</description></item>
+        /// <item><description>Client authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: clientAuth.</description></item>
+        /// <item><description>mTLS mutual authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usages: serverAuth and clientAuth.</description></item>
+        /// <item><description>Email signing certificate.
+        /// Key usages: digitalSignature and contentCommitment.
+        /// Extended key usage: emailProtection.
+        /// Note: Compliance CAs are managed by third-party authorities and do not support this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -996,27 +1026,29 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a custom digital certificate with specified subject, subject alternative names (SANs), key usage, and extended key usage attributes.</para>
+        /// <para>Issues a digital certificate with the specified subject name, subject alternative names, key usages, and extended key usages.
+        /// Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the certificate subject is retrieved from the Certificate Signing Request (CSR). If you specify a certificate subject, the subject from the CSR is ignored and the specified subject is used to issue the certificate.
-        /// You must specify the key usage or extended key usage based on your scenario. The following examples show common scenarios:</para>
+        /// <para>Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.
+        /// By default, the certificate subject name is obtained from the CSR to issue the certificate. If a certificate subject name is specified, the certificate subject name in the CSR becomes invalid, and the specified certificate subject name is used to issue the certificate.
+        /// You must specify key usages or extension key usages based on common scenarios. The following examples show common scenarios:</para>
         /// <list type="bullet">
-        /// <item><description>Server-side authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth</description></item>
-        /// <item><description>Client authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: clientAuth</description></item>
-        /// <item><description>mTLS mutual authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth, clientAuth</description></item>
-        /// <item><description>Email signing certificate
-        /// Key usage: digitalSignature, contentCommitment
-        /// Extended key usage: emailProtection
-        /// Note: Compliance CAs are managed by third-party authorities and do not support this operation.</description></item>
+        /// <item><description>Server authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: serverAuth.</description></item>
+        /// <item><description>Client authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: clientAuth.</description></item>
+        /// <item><description>mTLS mutual authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usages: serverAuth and clientAuth.</description></item>
+        /// <item><description>Email signing certificate.
+        /// Key usages: digitalSignature and contentCommitment.
+        /// Extended key usage: emailProtection.
+        /// Note: Compliance CAs are managed by third-party authorities and do not support this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1091,27 +1123,29 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a custom digital certificate with specified subject, subject alternative names (SANs), key usage, and extended key usage attributes.</para>
+        /// <para>Issues a digital certificate with the specified subject name, subject alternative names, key usages, and extended key usages.
+        /// Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the certificate subject is retrieved from the Certificate Signing Request (CSR). If you specify a certificate subject, the subject from the CSR is ignored and the specified subject is used to issue the certificate.
-        /// You must specify the key usage or extended key usage based on your scenario. The following examples show common scenarios:</para>
+        /// <para>Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.
+        /// By default, the certificate subject name is obtained from the CSR to issue the certificate. If a certificate subject name is specified, the certificate subject name in the CSR becomes invalid, and the specified certificate subject name is used to issue the certificate.
+        /// You must specify key usages or extension key usages based on common scenarios. The following examples show common scenarios:</para>
         /// <list type="bullet">
-        /// <item><description>Server-side authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth</description></item>
-        /// <item><description>Client authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: clientAuth</description></item>
-        /// <item><description>mTLS mutual authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth, clientAuth</description></item>
-        /// <item><description>Email signing certificate
-        /// Key usage: digitalSignature, contentCommitment
-        /// Extended key usage: emailProtection
-        /// Note: Compliance CAs are managed by third-party authorities and do not support this operation.</description></item>
+        /// <item><description>Server authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: serverAuth.</description></item>
+        /// <item><description>Client authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: clientAuth.</description></item>
+        /// <item><description>mTLS mutual authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usages: serverAuth and clientAuth.</description></item>
+        /// <item><description>Email signing certificate.
+        /// Key usages: digitalSignature and contentCommitment.
+        /// Extended key usage: emailProtection.
+        /// Note: Compliance CAs are managed by third-party authorities and do not support this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1130,27 +1164,29 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a custom digital certificate with specified subject, subject alternative names (SANs), key usage, and extended key usage attributes.</para>
+        /// <para>Issues a digital certificate with the specified subject name, subject alternative names, key usages, and extended key usages.
+        /// Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the certificate subject is retrieved from the Certificate Signing Request (CSR). If you specify a certificate subject, the subject from the CSR is ignored and the specified subject is used to issue the certificate.
-        /// You must specify the key usage or extended key usage based on your scenario. The following examples show common scenarios:</para>
+        /// <para>Before you call this API operation, if the SUB_ROOT CA specified by ParentIdentifier is newly created, you must first call AssignCertificateCount (set the CaIdentifier parameter to the value of ParentIdentifier) to allocate a certificate quota (CertTotalCount) for the CA. Otherwise, the QuotaExceeded error is returned.
+        /// By default, the certificate subject name is obtained from the CSR to issue the certificate. If a certificate subject name is specified, the certificate subject name in the CSR becomes invalid, and the specified certificate subject name is used to issue the certificate.
+        /// You must specify key usages or extension key usages based on common scenarios. The following examples show common scenarios:</para>
         /// <list type="bullet">
-        /// <item><description>Server-side authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth</description></item>
-        /// <item><description>Client authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: clientAuth</description></item>
-        /// <item><description>mTLS mutual authentication certificate
-        /// Key usage: digitalSignature, keyEncipherment
-        /// Extended key usage: serverAuth, clientAuth</description></item>
-        /// <item><description>Email signing certificate
-        /// Key usage: digitalSignature, contentCommitment
-        /// Extended key usage: emailProtection
-        /// Note: Compliance CAs are managed by third-party authorities and do not support this operation.</description></item>
+        /// <item><description>Server authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: serverAuth.</description></item>
+        /// <item><description>Client authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usage: clientAuth.</description></item>
+        /// <item><description>mTLS mutual authentication certificate.
+        /// Key usages: digitalSignature and keyEncipherment.
+        /// Extended key usages: serverAuth and clientAuth.</description></item>
+        /// <item><description>Email signing certificate.
+        /// Key usages: digitalSignature and contentCommitment.
+        /// Extended key usage: emailProtection.
+        /// Note: Compliance CAs are managed by third-party authorities and do not support this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1176,12 +1212,12 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional pass parameter configurations through the API.</description></item>
-        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA instance to activate.</description></item>
-        /// <item><description>The <c>Csr</c> field must contain a valid certificate signing request.</description></item>
+        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional API pass-through parameters.</description></item>
+        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA to be enabled.</description></item>
+        /// <item><description>The <c>Csr</c> field must contain valid certificate signing request content.</description></item>
         /// <item><description>The <c>Validity</c> parameter defines the certificate validity period and supports both relative time and absolute time formats.</description></item>
-        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite certain information in the CSR or add additional certificate extensions, such as Subject and Extensions.</description></item>
-        /// <item><description>Note: For EndEntity CA certificates, the Settings of <c>pathLenConstraint</c> should be 0.</description></item>
+        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite specific information in the CSR or add additional certificate extensions, such as the subject and extensions.</description></item>
+        /// <item><description>Note: For EndEntity CA certificates, the pathLenConstraint must be set to 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1261,12 +1297,12 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional pass parameter configurations through the API.</description></item>
-        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA instance to activate.</description></item>
-        /// <item><description>The <c>Csr</c> field must contain a valid certificate signing request.</description></item>
+        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional API pass-through parameters.</description></item>
+        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA to be enabled.</description></item>
+        /// <item><description>The <c>Csr</c> field must contain valid certificate signing request content.</description></item>
         /// <item><description>The <c>Validity</c> parameter defines the certificate validity period and supports both relative time and absolute time formats.</description></item>
-        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite certain information in the CSR or add additional certificate extensions, such as Subject and Extensions.</description></item>
-        /// <item><description>Note: For EndEntity CA certificates, the Settings of <c>pathLenConstraint</c> should be 0.</description></item>
+        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite specific information in the CSR or add additional certificate extensions, such as the subject and extensions.</description></item>
+        /// <item><description>Note: For EndEntity CA certificates, the pathLenConstraint must be set to 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1346,12 +1382,12 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional pass parameter configurations through the API.</description></item>
-        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA instance to activate.</description></item>
-        /// <item><description>The <c>Csr</c> field must contain a valid certificate signing request.</description></item>
+        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional API pass-through parameters.</description></item>
+        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA to be enabled.</description></item>
+        /// <item><description>The <c>Csr</c> field must contain valid certificate signing request content.</description></item>
         /// <item><description>The <c>Validity</c> parameter defines the certificate validity period and supports both relative time and absolute time formats.</description></item>
-        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite certain information in the CSR or add additional certificate extensions, such as Subject and Extensions.</description></item>
-        /// <item><description>Note: For EndEntity CA certificates, the Settings of <c>pathLenConstraint</c> should be 0.</description></item>
+        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite specific information in the CSR or add additional certificate extensions, such as the subject and extensions.</description></item>
+        /// <item><description>Note: For EndEntity CA certificates, the pathLenConstraint must be set to 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1377,12 +1413,12 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional pass parameter configurations through the API.</description></item>
-        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA instance to activate.</description></item>
-        /// <item><description>The <c>Csr</c> field must contain a valid certificate signing request.</description></item>
+        /// <item><description>This operation creates an external subordinate CA certificate based on the provided certificate signing request (CSR) and optional API pass-through parameters.</description></item>
+        /// <item><description><c>InstanceId</c> is required and specifies the instance ID of the external subordinate CA to be enabled.</description></item>
+        /// <item><description>The <c>Csr</c> field must contain valid certificate signing request content.</description></item>
         /// <item><description>The <c>Validity</c> parameter defines the certificate validity period and supports both relative time and absolute time formats.</description></item>
-        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite certain information in the CSR or add additional certificate extensions, such as Subject and Extensions.</description></item>
-        /// <item><description>Note: For EndEntity CA certificates, the Settings of <c>pathLenConstraint</c> should be 0.</description></item>
+        /// <item><description>You can use <c>ApiPassthrough</c> to overwrite specific information in the CSR or add additional certificate extensions, such as the subject and extensions.</description></item>
+        /// <item><description>Note: For EndEntity CA certificates, the pathLenConstraint must be set to 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1401,15 +1437,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a client certificate or a server certificate issued by a private certificate authority (CA).</para>
+        /// <para>Revokes a client certificate or a server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After a client or server certificate is revoked, the client or server where the certificate is installed cannot establish HTTPS connections with other devices.
-        /// After a client or server certificate is revoked, you can call <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> to permanently delete the certificate.</para>
+        /// <para>After a client certificate or a server certificate is revoked, the client or server on which the certificate is installed cannot establish HTTPS connections with other devices.
+        /// After you revoke a client certificate or a server certificate, you can call the <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> operation to permanently delete the certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The limit on queries per second (QPS) for this operation is 10 per user. If you exceed this limit, API calls are throttled, which can affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1451,15 +1487,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a client certificate or a server certificate issued by a private certificate authority (CA).</para>
+        /// <para>Revokes a client certificate or a server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After a client or server certificate is revoked, the client or server where the certificate is installed cannot establish HTTPS connections with other devices.
-        /// After a client or server certificate is revoked, you can call <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> to permanently delete the certificate.</para>
+        /// <para>After a client certificate or a server certificate is revoked, the client or server on which the certificate is installed cannot establish HTTPS connections with other devices.
+        /// After you revoke a client certificate or a server certificate, you can call the <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> operation to permanently delete the certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The limit on queries per second (QPS) for this operation is 10 per user. If you exceed this limit, API calls are throttled, which can affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1501,15 +1537,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a client certificate or a server certificate issued by a private certificate authority (CA).</para>
+        /// <para>Revokes a client certificate or a server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After a client or server certificate is revoked, the client or server where the certificate is installed cannot establish HTTPS connections with other devices.
-        /// After a client or server certificate is revoked, you can call <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> to permanently delete the certificate.</para>
+        /// <para>After a client certificate or a server certificate is revoked, the client or server on which the certificate is installed cannot establish HTTPS connections with other devices.
+        /// After you revoke a client certificate or a server certificate, you can call the <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> operation to permanently delete the certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The limit on queries per second (QPS) for this operation is 10 per user. If you exceed this limit, API calls are throttled, which can affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1527,15 +1563,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes a client certificate or a server certificate issued by a private certificate authority (CA).</para>
+        /// <para>Revokes a client certificate or a server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After a client or server certificate is revoked, the client or server where the certificate is installed cannot establish HTTPS connections with other devices.
-        /// After a client or server certificate is revoked, you can call <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> to permanently delete the certificate.</para>
+        /// <para>After a client certificate or a server certificate is revoked, the client or server on which the certificate is installed cannot establish HTTPS connections with other devices.
+        /// After you revoke a client certificate or a server certificate, you can call the <a href="https://help.aliyun.com/document_detail/465981.html">DeleteClientCertificate</a> operation to permanently delete the certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The limit on queries per second (QPS) for this operation is 10 per user. If you exceed this limit, API calls are throttled, which can affect your business. Plan your API calls accordingly.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1553,15 +1589,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a root certificate authority (CA) certificate.</para>
+        /// <para>Creates a root CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of a private trust chain within an enterprise. After you create a root CA certificate, you can use it to issue intermediate CA certificates. You can then use the intermediate CA certificates to issue client and server-side certificates.
-        /// Before calling this operation, purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">SSL Certificate Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed the limit, API calls are throttled, which may affect your business. Call the API at a reasonable rate.</para>
+        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of the trust chain for private certificates within an enterprise. You can use the root CA certificate to issue subordinate CA certificates only after you create the root CA certificate, and then use the subordinate CA certificates to issue client and server certificates.
+        /// Before you call this operation, you must purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1643,15 +1679,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a root certificate authority (CA) certificate.</para>
+        /// <para>Creates a root CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of a private trust chain within an enterprise. After you create a root CA certificate, you can use it to issue intermediate CA certificates. You can then use the intermediate CA certificates to issue client and server-side certificates.
-        /// Before calling this operation, purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">SSL Certificate Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed the limit, API calls are throttled, which may affect your business. Call the API at a reasonable rate.</para>
+        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of the trust chain for private certificates within an enterprise. You can use the root CA certificate to issue subordinate CA certificates only after you create the root CA certificate, and then use the subordinate CA certificates to issue client and server certificates.
+        /// Before you call this operation, you must purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1733,15 +1769,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a root certificate authority (CA) certificate.</para>
+        /// <para>Creates a root CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of a private trust chain within an enterprise. After you create a root CA certificate, you can use it to issue intermediate CA certificates. You can then use the intermediate CA certificates to issue client and server-side certificates.
-        /// Before calling this operation, purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">SSL Certificate Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed the limit, API calls are throttled, which may affect your business. Call the API at a reasonable rate.</para>
+        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of the trust chain for private certificates within an enterprise. You can use the root CA certificate to issue subordinate CA certificates only after you create the root CA certificate, and then use the subordinate CA certificates to issue client and server certificates.
+        /// Before you call this operation, you must purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1759,15 +1795,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a root certificate authority (CA) certificate.</para>
+        /// <para>Creates a root CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of a private trust chain within an enterprise. After you create a root CA certificate, you can use it to issue intermediate CA certificates. You can then use the intermediate CA certificates to issue client and server-side certificates.
-        /// Before calling this operation, purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">SSL Certificate Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed the limit, API calls are throttled, which may affect your business. Call the API at a reasonable rate.</para>
+        /// <para>This operation creates a self-signed root CA certificate. A root CA certificate is the starting point of the trust chain for private certificates within an enterprise. You can use the root CA certificate to issue subordinate CA certificates only after you create the root CA certificate, and then use the subordinate CA certificates to issue client and server certificates.
+        /// Before you call this operation, you must purchase a private root CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. Otherwise, the call fails. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2398,10 +2434,10 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. The subordinate CA certificate can be used to issue client and server certificates.
-        /// Before you call this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The China site (aliyun.com) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site.</para>
+        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. Subordinate CA certificates can be used to issue client and server certificates.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The rate limit for a single user is 10 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2514,10 +2550,10 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. The subordinate CA certificate can be used to issue client and server certificates.
-        /// Before you call this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The China site (aliyun.com) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site.</para>
+        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. Subordinate CA certificates can be used to issue client and server certificates.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The rate limit for a single user is 10 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2630,10 +2666,10 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. The subordinate CA certificate can be used to issue client and server certificates.
-        /// Before you call this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The China site (aliyun.com) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site.</para>
+        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. Subordinate CA certificates can be used to issue client and server certificates.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The rate limit for a single user is 10 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2656,10 +2692,10 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. The subordinate CA certificate can be used to issue client and server certificates.
-        /// Before you call this operation, you must have called <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The China site (aliyun.com) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site (Chinese): The China site (Chinese) and China site.</para>
+        /// <para>This operation issues a subordinate CA certificate by using an existing root CA certificate. Subordinate CA certificates can be used to issue client and server certificates.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The rate limit for a single user is 10 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2677,14 +2713,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a revoked client certificate or server certificate. Only revoked certificates can be deleted.</para>
+        /// <para>Deletes a revoked client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke the client or server-side certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation supports up to 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke a client certificate or server certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2726,14 +2762,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a revoked client certificate or server certificate. Only revoked certificates can be deleted.</para>
+        /// <para>Deletes a revoked client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke the client or server-side certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation supports up to 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke a client certificate or server certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2775,14 +2811,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a revoked client certificate or server certificate. Only revoked certificates can be deleted.</para>
+        /// <para>Deletes a revoked client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke the client or server-side certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation supports up to 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke a client certificate or server certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2800,14 +2836,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a revoked client certificate or server certificate. Only revoked certificates can be deleted.</para>
+        /// <para>Deletes a revoked client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke the client or server-side certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation supports up to 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465972.html">CreateRevokeClientCertificate</a> to revoke a client certificate or server certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2825,15 +2861,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a CA certificate.</para>
+        /// <para>Queries the details of a certificate authority (CA).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of a root CA certificate or sub-CA certificate by using the unique identifier of the certificate. For example, you can query the serial number, subject information, and certificate content of a CA certificate.
-        /// Before you call this operation, you must have created a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and created a sub-CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>Queries the details of a single root CA certificate or subordinate CA certificate by using the unique identifier of the certificate. The details include the serial number, subject information, and certificate content of the CA certificate.
+        /// Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> operation to create a root CA certificate and call the <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> operation to create a subordinate CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 10 requests per second per user. If the number of requests per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2875,15 +2911,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a CA certificate.</para>
+        /// <para>Queries the details of a certificate authority (CA).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of a root CA certificate or sub-CA certificate by using the unique identifier of the certificate. For example, you can query the serial number, subject information, and certificate content of a CA certificate.
-        /// Before you call this operation, you must have created a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and created a sub-CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>Queries the details of a single root CA certificate or subordinate CA certificate by using the unique identifier of the certificate. The details include the serial number, subject information, and certificate content of the CA certificate.
+        /// Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> operation to create a root CA certificate and call the <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> operation to create a subordinate CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 10 requests per second per user. If the number of requests per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2925,15 +2961,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a CA certificate.</para>
+        /// <para>Queries the details of a certificate authority (CA).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of a root CA certificate or sub-CA certificate by using the unique identifier of the certificate. For example, you can query the serial number, subject information, and certificate content of a CA certificate.
-        /// Before you call this operation, you must have created a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and created a sub-CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>Queries the details of a single root CA certificate or subordinate CA certificate by using the unique identifier of the certificate. The details include the serial number, subject information, and certificate content of the CA certificate.
+        /// Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> operation to create a root CA certificate and call the <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> operation to create a subordinate CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 10 requests per second per user. If the number of requests per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2951,15 +2987,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a CA certificate.</para>
+        /// <para>Queries the details of a certificate authority (CA).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of a root CA certificate or sub-CA certificate by using the unique identifier of the certificate. For example, you can query the serial number, subject information, and certificate content of a CA certificate.
-        /// Before you call this operation, you must have created a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and created a sub-CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
+        /// <para>Queries the details of a single root CA certificate or subordinate CA certificate by using the unique identifier of the certificate. The details include the serial number, subject information, and certificate content of the CA certificate.
+        /// Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> operation to create a root CA certificate and call the <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> operation to create a subordinate CA certificate.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 10 requests per second per user. If the number of requests per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2977,14 +3013,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of certificate authority (CA) certificates that you created.</para>
+        /// <para>Queries the number of created CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>Each user is limited to 10 queries per second (QPS) for this API operation. If you exceed the limit, your API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -3014,14 +3050,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of certificate authority (CA) certificates that you created.</para>
+        /// <para>Queries the number of created CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>Each user is limited to 10 queries per second (QPS) for this API operation. If you exceed the limit, your API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="runtime">
@@ -3051,14 +3087,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of certificate authority (CA) certificates that you created.</para>
+        /// <para>Queries the number of created CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>Each user is limited to 10 queries per second (QPS) for this API operation. If you exceed the limit, your API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <returns>
@@ -3072,14 +3108,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of certificate authority (CA) certificates that you created.</para>
+        /// <para>Queries the number of created CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation queries the number of CA certificates that you have created, including root CA certificates and subordinate CA certificates.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>Each user is limited to 10 queries per second (QPS) for this API operation. If you exceed the limit, your API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <returns>
@@ -3093,14 +3129,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all root CA certificates and subordinate CA certificates.</para>
+        /// <para>Queries the details of all root and subordinate CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can invoke this operation to query detailed information about all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, sequence number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Invoke this operation appropriately.</para>
+        /// <para>This operation supports paging and paged query to retrieve the details of all CA certificates (including root and subordinate CA certificates) that you have created. The details include the unique identifier, serial number, subject information, and certificate content of the CA certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3170,14 +3206,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all root CA certificates and subordinate CA certificates.</para>
+        /// <para>Queries the details of all root and subordinate CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can invoke this operation to query detailed information about all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, sequence number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Invoke this operation appropriately.</para>
+        /// <para>This operation supports paging and paged query to retrieve the details of all CA certificates (including root and subordinate CA certificates) that you have created. The details include the unique identifier, serial number, subject information, and certificate content of the CA certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3247,14 +3283,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all root CA certificates and subordinate CA certificates.</para>
+        /// <para>Queries the details of all root and subordinate CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can invoke this operation to query detailed information about all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, sequence number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Invoke this operation appropriately.</para>
+        /// <para>This operation supports paging and paged query to retrieve the details of all CA certificates (including root and subordinate CA certificates) that you have created. The details include the unique identifier, serial number, subject information, and certificate content of the CA certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3272,14 +3308,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about all root CA certificates and subordinate CA certificates.</para>
+        /// <para>Queries the details of all root and subordinate CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can invoke this operation to query detailed information about all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, sequence number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Invoke this operation appropriately.</para>
+        /// <para>This operation supports paging and paged query to retrieve the details of all CA certificates (including root and subordinate CA certificates) that you have created. The details include the unique identifier, serial number, subject information, and certificate content of the CA certificates.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3297,25 +3333,25 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the encrypted private key of a client certificate or server certificate.</para>
+        /// <para>Retrieves the private key (in encrypted format) of a single client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API applies only to certificates that are issued from a system-generated Certificate Signing Request (CSR). You can use this API to retrieve the encrypted private key of a client certificate or a server-side certificate. Before you call this API, you must have issued a client or server-side certificate by calling one of the following APIs:</para>
+        /// <para>This operation applies only to certificates issued based on a system-generated certificate signing request (CSR). It is used to retrieve the private key (in encrypted format) of a client certificate or server certificate. Before you call this operation, you must call one of the following operations to issue a client certificate or server certificate:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a>
-        /// To keep the private key secure during transmission, this API uses a password that you set to encrypt the private key. The API then returns the encrypted private key. After you retrieve the encrypted private key, you can decrypt it using one of the following methods:</description></item>
-        /// <item><description>If the certificate uses the RSA encryption algorithm, run the <c>openssl rsa -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the ECC encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the SM2 encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.<remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> to query the encryption algorithm of the client or server-side certificate.</para>
+        /// To ensure the security of the private key during transmission, this operation encrypts the private key by using a private key password (an encryption string) that you specify, and returns the encrypted private key. After you obtain the private key in encrypted format, you can decrypt the private key by using one of the following methods:</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is RSA, run the <c>openssl rsa -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is ECC, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is SM2, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> operation to query the encryption algorithm type of the client certificate or server certificate.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>This API has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, your API calls are throttled. Throttling can affect your business. Plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit on this operation is 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3365,25 +3401,25 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the encrypted private key of a client certificate or server certificate.</para>
+        /// <para>Retrieves the private key (in encrypted format) of a single client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API applies only to certificates that are issued from a system-generated Certificate Signing Request (CSR). You can use this API to retrieve the encrypted private key of a client certificate or a server-side certificate. Before you call this API, you must have issued a client or server-side certificate by calling one of the following APIs:</para>
+        /// <para>This operation applies only to certificates issued based on a system-generated certificate signing request (CSR). It is used to retrieve the private key (in encrypted format) of a client certificate or server certificate. Before you call this operation, you must call one of the following operations to issue a client certificate or server certificate:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a>
-        /// To keep the private key secure during transmission, this API uses a password that you set to encrypt the private key. The API then returns the encrypted private key. After you retrieve the encrypted private key, you can decrypt it using one of the following methods:</description></item>
-        /// <item><description>If the certificate uses the RSA encryption algorithm, run the <c>openssl rsa -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the ECC encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the SM2 encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.<remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> to query the encryption algorithm of the client or server-side certificate.</para>
+        /// To ensure the security of the private key during transmission, this operation encrypts the private key by using a private key password (an encryption string) that you specify, and returns the encrypted private key. After you obtain the private key in encrypted format, you can decrypt the private key by using one of the following methods:</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is RSA, run the <c>openssl rsa -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is ECC, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is SM2, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> operation to query the encryption algorithm type of the client certificate or server certificate.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>This API has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, your API calls are throttled. Throttling can affect your business. Plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit on this operation is 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3433,25 +3469,25 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the encrypted private key of a client certificate or server certificate.</para>
+        /// <para>Retrieves the private key (in encrypted format) of a single client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API applies only to certificates that are issued from a system-generated Certificate Signing Request (CSR). You can use this API to retrieve the encrypted private key of a client certificate or a server-side certificate. Before you call this API, you must have issued a client or server-side certificate by calling one of the following APIs:</para>
+        /// <para>This operation applies only to certificates issued based on a system-generated certificate signing request (CSR). It is used to retrieve the private key (in encrypted format) of a client certificate or server certificate. Before you call this operation, you must call one of the following operations to issue a client certificate or server certificate:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a>
-        /// To keep the private key secure during transmission, this API uses a password that you set to encrypt the private key. The API then returns the encrypted private key. After you retrieve the encrypted private key, you can decrypt it using one of the following methods:</description></item>
-        /// <item><description>If the certificate uses the RSA encryption algorithm, run the <c>openssl rsa -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the ECC encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the SM2 encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.<remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> to query the encryption algorithm of the client or server-side certificate.</para>
+        /// To ensure the security of the private key during transmission, this operation encrypts the private key by using a private key password (an encryption string) that you specify, and returns the encrypted private key. After you obtain the private key in encrypted format, you can decrypt the private key by using one of the following methods:</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is RSA, run the <c>openssl rsa -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is ECC, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is SM2, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> operation to query the encryption algorithm type of the client certificate or server certificate.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>This API has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, your API calls are throttled. Throttling can affect your business. Plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit on this operation is 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3469,25 +3505,25 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the encrypted private key of a client certificate or server certificate.</para>
+        /// <para>Retrieves the private key (in encrypted format) of a single client certificate or server certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API applies only to certificates that are issued from a system-generated Certificate Signing Request (CSR). You can use this API to retrieve the encrypted private key of a client certificate or a server-side certificate. Before you call this API, you must have issued a client or server-side certificate by calling one of the following APIs:</para>
+        /// <para>This operation applies only to certificates issued based on a system-generated certificate signing request (CSR). It is used to retrieve the private key (in encrypted format) of a client certificate or server certificate. Before you call this operation, you must call one of the following operations to issue a client certificate or server certificate:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a>
-        /// To keep the private key secure during transmission, this API uses a password that you set to encrypt the private key. The API then returns the encrypted private key. After you retrieve the encrypted private key, you can decrypt it using one of the following methods:</description></item>
-        /// <item><description>If the certificate uses the RSA encryption algorithm, run the <c>openssl rsa -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the ECC encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.</description></item>
-        /// <item><description>If the certificate uses the SM2 encryption algorithm, run the <c>openssl ec -in &lt;encrypted_private_key_file&gt; -passin pass:&lt;private_key_password&gt; -out &lt;decrypted_private_key_file&gt;</c> command to decrypt the private key. You must run this command on a computer that has <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> installed.<remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> to query the encryption algorithm of the client or server-side certificate.</para>
+        /// To ensure the security of the private key during transmission, this operation encrypts the private key by using a private key password (an encryption string) that you specify, and returns the encrypted private key. After you obtain the private key in encrypted format, you can decrypt the private key by using one of the following methods:</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is RSA, run the <c>openssl rsa -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is ECC, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://www.openssl.org/source/">OpenSSL</a> or <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.</description></item>
+        /// <item><description>If the encryption algorithm of the certificate is SM2, run the <c>openssl ec -in &lt;Encrypted private key file&gt; -passin pass:&lt;Private key password&gt; -out &lt;Decrypted private key file&gt;</c> command on a computer where <a href="https://github.com/BabaSSL/BabaSSL">BabaSSL</a> is installed to decrypt the private key.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/465985.html">DescribeClientCertificate</a> operation to query the encryption algorithm type of the client certificate or server certificate.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>This API has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, your API calls are throttled. Throttling can affect your business. Plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit on this operation is 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3505,23 +3541,23 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a client certificate or server certificate by its unique identifier.</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the details of a client certificate or a server-side certificate by its unique identifier. The details include the serial number, subject, content, and status of the certificate.
-        /// Before you call this operation, you must create a client certificate or a server-side certificate.
-        /// To create a client certificate by calling an API, see the following topics:</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate. The details include the serial number, subject information, content, and status of the certificate.
+        /// Before you call this operation, you must create a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465970.html">CreateClientCertificateWithCsr</a>
-        /// To create a server-side certificate by calling an API, see the following topics:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465979.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
-        /// <h2>Limits</h2>
-        /// <para>The queries per second (QPS) limit for this API call is 10 per user. If you exceed this limit, throttling is triggered, which may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3563,23 +3599,23 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a client certificate or server certificate by its unique identifier.</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the details of a client certificate or a server-side certificate by its unique identifier. The details include the serial number, subject, content, and status of the certificate.
-        /// Before you call this operation, you must create a client certificate or a server-side certificate.
-        /// To create a client certificate by calling an API, see the following topics:</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate. The details include the serial number, subject information, content, and status of the certificate.
+        /// Before you call this operation, you must create a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465970.html">CreateClientCertificateWithCsr</a>
-        /// To create a server-side certificate by calling an API, see the following topics:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465979.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
-        /// <h2>Limits</h2>
-        /// <para>The queries per second (QPS) limit for this API call is 10 per user. If you exceed this limit, throttling is triggered, which may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3621,23 +3657,23 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a client certificate or server certificate by its unique identifier.</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the details of a client certificate or a server-side certificate by its unique identifier. The details include the serial number, subject, content, and status of the certificate.
-        /// Before you call this operation, you must create a client certificate or a server-side certificate.
-        /// To create a client certificate by calling an API, see the following topics:</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate. The details include the serial number, subject information, content, and status of the certificate.
+        /// Before you call this operation, you must create a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465970.html">CreateClientCertificateWithCsr</a>
-        /// To create a server-side certificate by calling an API, see the following topics:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465979.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
-        /// <h2>Limits</h2>
-        /// <para>The queries per second (QPS) limit for this API call is 10 per user. If you exceed this limit, throttling is triggered, which may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3655,23 +3691,23 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a client certificate or server certificate by its unique identifier.</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the details of a client certificate or a server-side certificate by its unique identifier. The details include the serial number, subject, content, and status of the certificate.
-        /// Before you call this operation, you must create a client certificate or a server-side certificate.
-        /// To create a client certificate by calling an API, see the following topics:</para>
+        /// <para>Queries the details of a single client certificate or server certificate by using the unique identifier of the certificate. The details include the serial number, subject information, content, and status of the certificate.
+        /// Before you call this operation, you must create a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/465967.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465970.html">CreateClientCertificateWithCsr</a>
-        /// To create a server-side certificate by calling an API, see the following topics:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465975.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/465979.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
-        /// <h2>Limits</h2>
-        /// <para>The queries per second (QPS) limit for this API call is 10 per user. If you exceed this limit, throttling is triggered, which may affect your business. Plan your calls accordingly.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3693,24 +3729,24 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of client certificates or server certificates in batch by certificate serial number.</para>
+        /// <para>Queries the details of one or more client certificates or server certificates by serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Description</h1>
-        /// <para>This operation allows you to query the details of client certificates or server certificates in batch by certificate serial number. The details include the serial number, subject information, content, and status of the certificates.
-        /// Before you call this operation, you must have created client certificates or server certificates.
-        /// For information about how to call an API operation to create a client certificate, see:</para>
+        /// <h1>Usage notes</h1>
+        /// <para>This operation queries the details of one or more client certificates or server certificates by serial number, such as the serial number, subject information, content, and status of the certificates.
+        /// Before you call this operation, make sure that you have created a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/330873.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330875.html">CreateClientCertificateWithCsr</a>
-        /// For information about how to call an API operation to create a server certificate, see:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330877.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330878.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
         /// <h1>QPS limit</h1>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per account. If the number of queries per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3758,24 +3794,24 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of client certificates or server certificates in batch by certificate serial number.</para>
+        /// <para>Queries the details of one or more client certificates or server certificates by serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Description</h1>
-        /// <para>This operation allows you to query the details of client certificates or server certificates in batch by certificate serial number. The details include the serial number, subject information, content, and status of the certificates.
-        /// Before you call this operation, you must have created client certificates or server certificates.
-        /// For information about how to call an API operation to create a client certificate, see:</para>
+        /// <h1>Usage notes</h1>
+        /// <para>This operation queries the details of one or more client certificates or server certificates by serial number, such as the serial number, subject information, content, and status of the certificates.
+        /// Before you call this operation, make sure that you have created a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/330873.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330875.html">CreateClientCertificateWithCsr</a>
-        /// For information about how to call an API operation to create a server certificate, see:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330877.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330878.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
         /// <h1>QPS limit</h1>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per account. If the number of queries per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3823,24 +3859,24 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of client certificates or server certificates in batch by certificate serial number.</para>
+        /// <para>Queries the details of one or more client certificates or server certificates by serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Description</h1>
-        /// <para>This operation allows you to query the details of client certificates or server certificates in batch by certificate serial number. The details include the serial number, subject information, content, and status of the certificates.
-        /// Before you call this operation, you must have created client certificates or server certificates.
-        /// For information about how to call an API operation to create a client certificate, see:</para>
+        /// <h1>Usage notes</h1>
+        /// <para>This operation queries the details of one or more client certificates or server certificates by serial number, such as the serial number, subject information, content, and status of the certificates.
+        /// Before you call this operation, make sure that you have created a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/330873.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330875.html">CreateClientCertificateWithCsr</a>
-        /// For information about how to call an API operation to create a server certificate, see:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330877.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330878.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
         /// <h1>QPS limit</h1>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per account. If the number of queries per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3864,24 +3900,24 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of client certificates or server certificates in batch by certificate serial number.</para>
+        /// <para>Queries the details of one or more client certificates or server certificates by serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>Description</h1>
-        /// <para>This operation allows you to query the details of client certificates or server certificates in batch by certificate serial number. The details include the serial number, subject information, content, and status of the certificates.
-        /// Before you call this operation, you must have created client certificates or server certificates.
-        /// For information about how to call an API operation to create a client certificate, see:</para>
+        /// <h1>Usage notes</h1>
+        /// <para>This operation queries the details of one or more client certificates or server certificates by serial number, such as the serial number, subject information, content, and status of the certificates.
+        /// Before you call this operation, make sure that you have created a client certificate or a server certificate.
+        /// For more information about how to call an API operation to create a client certificate, see:</para>
         /// <list type="bullet">
         /// <item><description><a href="https://help.aliyun.com/document_detail/330873.html">CreateClientCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330875.html">CreateClientCertificateWithCsr</a>
-        /// For information about how to call an API operation to create a server certificate, see:</description></item>
+        /// For more information about how to call an API operation to create a server certificate, see:</description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330877.html">CreateServerCertificate</a></description></item>
         /// <item><description><a href="https://help.aliyun.com/document_detail/330878.html">CreateServerCertificateWithCsr</a></description></item>
         /// </list>
         /// <h1>QPS limit</h1>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as appropriate.</para>
+        /// <para>The QPS limit on this operation is 10 queries per second per account. If the number of queries per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4049,14 +4085,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of client certificates and server certificates by certificate serial number.</para>
+        /// <para>Queries the status information of client certificates and server certificates by certificate serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to query the status of client certificates or server certificates in batches by certificate serial number. For example, you can check whether a certificate has been revoked.</para>
+        /// <para>This operation queries the status of client certificates or server certificates in batches by certificate serial number, such as whether a certificate has been revoked.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The China QPS limit for this operation is 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4098,14 +4134,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of client certificates and server certificates by certificate serial number.</para>
+        /// <para>Queries the status information of client certificates and server certificates by certificate serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to query the status of client certificates or server certificates in batches by certificate serial number. For example, you can check whether a certificate has been revoked.</para>
+        /// <para>This operation queries the status of client certificates or server certificates in batches by certificate serial number, such as whether a certificate has been revoked.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The China QPS limit for this operation is 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4147,14 +4183,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of client certificates and server certificates by certificate serial number.</para>
+        /// <para>Queries the status information of client certificates and server certificates by certificate serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to query the status of client certificates or server certificates in batches by certificate serial number. For example, you can check whether a certificate has been revoked.</para>
+        /// <para>This operation queries the status of client certificates or server certificates in batches by certificate serial number, such as whether a certificate has been revoked.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The China QPS limit for this operation is 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4172,14 +4208,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of client certificates and server certificates by certificate serial number.</para>
+        /// <para>Queries the status information of client certificates and server certificates by certificate serial number.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation allows you to query the status of client certificates or server certificates in batches by certificate serial number. For example, you can check whether a certificate has been revoked.</para>
+        /// <para>This operation queries the status of client certificates or server certificates in batches by certificate serial number, such as whether a certificate has been revoked.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The China QPS limit for this operation is 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Call this operation as needed.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4197,14 +4233,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns all CA certificates for the user, including certificates generated internally by PCA and imported external certificates.</para>
+        /// <para>Retrieves all CA certificates of the user, including internally generated PCA certificates and imported external certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes this operation to query the detailed information of all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, serial number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this API is 10 invokes per second. If this limit is exceeded, the API invokes are throttled, which may affect your business. Invoke this API appropriately.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all CA certificates that you have created, including root CA certificates and subordinate CA certificates. The queried information includes the unique identifier, serial number, subject information, and certificate content of the CA certificates. The paging feature is supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded when you call the API, throttling is applied, which may affect your services. Always call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4258,14 +4294,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns all CA certificates for the user, including certificates generated internally by PCA and imported external certificates.</para>
+        /// <para>Retrieves all CA certificates of the user, including internally generated PCA certificates and imported external certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes this operation to query the detailed information of all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, serial number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this API is 10 invokes per second. If this limit is exceeded, the API invokes are throttled, which may affect your business. Invoke this API appropriately.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all CA certificates that you have created, including root CA certificates and subordinate CA certificates. The queried information includes the unique identifier, serial number, subject information, and certificate content of the CA certificates. The paging feature is supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded when you call the API, throttling is applied, which may affect your services. Always call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4319,14 +4355,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns all CA certificates for the user, including certificates generated internally by PCA and imported external certificates.</para>
+        /// <para>Retrieves all CA certificates of the user, including internally generated PCA certificates and imported external certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes this operation to query the detailed information of all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, serial number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this API is 10 invokes per second. If this limit is exceeded, the API invokes are throttled, which may affect your business. Invoke this API appropriately.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all CA certificates that you have created, including root CA certificates and subordinate CA certificates. The queried information includes the unique identifier, serial number, subject information, and certificate content of the CA certificates. The paging feature is supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded when you call the API, throttling is applied, which may affect your services. Always call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4344,14 +4380,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns all CA certificates for the user, including certificates generated internally by PCA and imported external certificates.</para>
+        /// <para>Retrieves all CA certificates of the user, including internally generated PCA certificates and imported external certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Invokes this operation to query the detailed information of all CA certificates (including root CA certificates and subordinate CA certificates) that you have created by using paging. The information includes the unique identifier, serial number, subject information, and certificate content of each CA certificate.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this API is 10 invokes per second. If this limit is exceeded, the API invokes are throttled, which may affect your business. Invoke this API appropriately.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all CA certificates that you have created, including root CA certificates and subordinate CA certificates. The queried information includes the unique identifier, serial number, subject information, and certificate content of the CA certificates. The paging feature is supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded when you call the API, throttling is applied, which may affect your services. Always call the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4369,15 +4405,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a private certificate authority (CA) instance, including the remaining certificate quota.</para>
+        /// <para>Queries the status information of a private root CA instance or a private subordinate CA instance that you purchased from the SSL Certificate Service console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to query the status of a private CA instance by its ID. The status information includes the instance\&quot;s status, the total number of certificates it can issue, and the number of certificates already issued.
-        /// Before you call this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of certificates that have been issued.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations will be throttled, which may affect your business. Invoke the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4423,15 +4459,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a private certificate authority (CA) instance, including the remaining certificate quota.</para>
+        /// <para>Queries the status information of a private root CA instance or a private subordinate CA instance that you purchased from the SSL Certificate Service console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to query the status of a private CA instance by its ID. The status information includes the instance\&quot;s status, the total number of certificates it can issue, and the number of certificates already issued.
-        /// Before you call this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of certificates that have been issued.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations will be throttled, which may affect your business. Invoke the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4477,15 +4513,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a private certificate authority (CA) instance, including the remaining certificate quota.</para>
+        /// <para>Queries the status information of a private root CA instance or a private subordinate CA instance that you purchased from the SSL Certificate Service console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to query the status of a private CA instance by its ID. The status information includes the instance\&quot;s status, the total number of certificates it can issue, and the number of certificates already issued.
-        /// Before you call this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of certificates that have been issued.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations will be throttled, which may affect your business. Invoke the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4503,15 +4539,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a private certificate authority (CA) instance, including the remaining certificate quota.</para>
+        /// <para>Queries the status information of a private root CA instance or a private subordinate CA instance that you purchased from the SSL Certificate Service console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use this operation to query the status of a private CA instance by its ID. The status information includes the instance\&quot;s status, the total number of certificates it can issue, and the number of certificates already issued.
-        /// Before you call this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of certificates that have been issued.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations will be throttled, which may affect your business. Invoke the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4529,15 +4565,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the certificate revocation list (CRL) URL of a certificate authority (CA).</para>
+        /// <para>Retrieves the CRL URL of a CA.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-        /// Before you invoke this operation, you must have purchased a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</para>
+        /// <para>The queries-per-second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4583,15 +4619,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the certificate revocation list (CRL) URL of a certificate authority (CA).</para>
+        /// <para>Retrieves the CRL URL of a CA.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-        /// Before you invoke this operation, you must have purchased a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</para>
+        /// <para>The queries-per-second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4637,15 +4673,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the certificate revocation list (CRL) URL of a certificate authority (CA).</para>
+        /// <para>Retrieves the CRL URL of a CA.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-        /// Before you invoke this operation, you must have purchased a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</para>
+        /// <para>The queries-per-second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4663,15 +4699,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the certificate revocation list (CRL) URL of a certificate authority (CA).</para>
+        /// <para>Retrieves the CRL URL of a CA.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. For example, you can query the status of the CA instance, the number of certificates included, and the number of certificates issued.
-        /// Before you invoke this operation, you must have purchased a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</para>
+        /// <para>The queries-per-second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4689,15 +4725,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the end-entity instances under a private certificate authority (CA).</para>
+        /// <para>Queries terminal instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status of a private Certificate Authority (CA) instance by its ID. It returns details for a private CA instance that you purchased in the Certificate Management Service (CAS) console. These details include the instance status, the number of certificates it contains, and the number of issued certificates.
-        /// Before calling this operation, purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second for each user. If you exceed the limit, API calls are throttled, which may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates it contains, and the number of certificates that have been issued.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4759,15 +4795,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the end-entity instances under a private certificate authority (CA).</para>
+        /// <para>Queries terminal instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status of a private Certificate Authority (CA) instance by its ID. It returns details for a private CA instance that you purchased in the Certificate Management Service (CAS) console. These details include the instance status, the number of certificates it contains, and the number of issued certificates.
-        /// Before calling this operation, purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second for each user. If you exceed the limit, API calls are throttled, which may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates it contains, and the number of certificates that have been issued.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4829,15 +4865,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the end-entity instances under a private certificate authority (CA).</para>
+        /// <para>Queries terminal instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status of a private Certificate Authority (CA) instance by its ID. It returns details for a private CA instance that you purchased in the Certificate Management Service (CAS) console. These details include the instance status, the number of certificates it contains, and the number of issued certificates.
-        /// Before calling this operation, purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second for each user. If you exceed the limit, API calls are throttled, which may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates it contains, and the number of certificates that have been issued.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4855,15 +4891,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the end-entity instances under a private certificate authority (CA).</para>
+        /// <para>Queries terminal instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status of a private Certificate Authority (CA) instance by its ID. It returns details for a private CA instance that you purchased in the Certificate Management Service (CAS) console. These details include the instance status, the number of certificates it contains, and the number of issued certificates.
-        /// Before calling this operation, purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second for each user. If you exceed the limit, API calls are throttled, which may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates it contains, and the number of certificates that have been issued.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4881,13 +4917,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of a certificate authority (CA) certificate, such as issuance and revocation events.</para>
+        /// <para>Queries the operation logs of a CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API to query the operation logs for a Certificate Authority (CA) certificate. These logs record operations, such as certificate creation and status changes, for both root and subordinate CA certificates.
-        /// This API is limited to 10 queries per second (QPS) per user. API calls that exceed this limit are throttled. This can impact your business. Ensure that you call the API within this limit.</para>
+        /// <para>This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as CA certificate creation logs and status modification logs.
+        /// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4929,13 +4965,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of a certificate authority (CA) certificate, such as issuance and revocation events.</para>
+        /// <para>Queries the operation logs of a CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API to query the operation logs for a Certificate Authority (CA) certificate. These logs record operations, such as certificate creation and status changes, for both root and subordinate CA certificates.
-        /// This API is limited to 10 queries per second (QPS) per user. API calls that exceed this limit are throttled. This can impact your business. Ensure that you call the API within this limit.</para>
+        /// <para>This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as CA certificate creation logs and status modification logs.
+        /// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4977,13 +5013,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of a certificate authority (CA) certificate, such as issuance and revocation events.</para>
+        /// <para>Queries the operation logs of a CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API to query the operation logs for a Certificate Authority (CA) certificate. These logs record operations, such as certificate creation and status changes, for both root and subordinate CA certificates.
-        /// This API is limited to 10 queries per second (QPS) per user. API calls that exceed this limit are throttled. This can impact your business. Ensure that you call the API within this limit.</para>
+        /// <para>This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as CA certificate creation logs and status modification logs.
+        /// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5001,13 +5037,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of a certificate authority (CA) certificate, such as issuance and revocation events.</para>
+        /// <para>Queries the operation logs of a CA certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use this API to query the operation logs for a Certificate Authority (CA) certificate. These logs record operations, such as certificate creation and status changes, for both root and subordinate CA certificates.
-        /// This API is limited to 10 queries per second (QPS) per user. API calls that exceed this limit are throttled. This can impact your business. Ensure that you call the API within this limit.</para>
+        /// <para>This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as CA certificate creation logs and status modification logs.
+        /// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5030,9 +5066,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of certificates. If you want to query certificates by a specific intermediate CA and do not have the unique identifier of the CA certificate, call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> first and pass the returned Identifier as the ParentIdentifier parameter.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// <para>This operation queries a list of certificates. If you need to query certificates issued by a specific intermediate CA but do not have the unique identifier of the CA certificate, you can first call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the identifier and pass the returned Identifier as ParentIdentifier.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5115,9 +5151,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of certificates. If you want to query certificates by a specific intermediate CA and do not have the unique identifier of the CA certificate, call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> first and pass the returned Identifier as the ParentIdentifier parameter.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// <para>This operation queries a list of certificates. If you need to query certificates issued by a specific intermediate CA but do not have the unique identifier of the CA certificate, you can first call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the identifier and pass the returned Identifier as ParentIdentifier.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5200,9 +5236,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of certificates. If you want to query certificates by a specific intermediate CA and do not have the unique identifier of the CA certificate, call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> first and pass the returned Identifier as the ParentIdentifier parameter.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// <para>This operation queries a list of certificates. If you need to query certificates issued by a specific intermediate CA but do not have the unique identifier of the CA certificate, you can first call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the identifier and pass the returned Identifier as ParentIdentifier.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5225,9 +5261,9 @@ namespace AlibabaCloud.SDK.Cas20200630
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of certificates. If you want to query certificates by a specific intermediate CA and do not have the unique identifier of the CA certificate, call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> first and pass the returned Identifier as the ParentIdentifier parameter.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Call this operation as needed.</para>
+        /// <para>This operation queries a list of certificates. If you need to query certificates issued by a specific intermediate CA but do not have the unique identifier of the CA certificate, you can first call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the identifier and pass the returned Identifier as ParentIdentifier.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5245,14 +5281,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all client certificates and server certificates issued by a private certificate authority (CA).</para>
+        /// <para>Queries the details of all client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs a paged query to retrieve the details of all client and server-side certificates that you have created. These details include the unique identifier, serial number, subject information, content, and status of each certificate.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all client certificates and server certificates that you have created, such as the unique identifier, serial number, subject information, content, and status of the certificates.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If you exceed this limit, your API calls are throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5306,14 +5342,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all client certificates and server certificates issued by a private certificate authority (CA).</para>
+        /// <para>Queries the details of all client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs a paged query to retrieve the details of all client and server-side certificates that you have created. These details include the unique identifier, serial number, subject information, content, and status of each certificate.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all client certificates and server certificates that you have created, such as the unique identifier, serial number, subject information, content, and status of the certificates.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If you exceed this limit, your API calls are throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5367,14 +5403,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all client certificates and server certificates issued by a private certificate authority (CA).</para>
+        /// <para>Queries the details of all client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs a paged query to retrieve the details of all client and server-side certificates that you have created. These details include the unique identifier, serial number, subject information, content, and status of each certificate.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all client certificates and server certificates that you have created, such as the unique identifier, serial number, subject information, content, and status of the certificates.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If you exceed this limit, your API calls are throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5392,14 +5428,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all client certificates and server certificates issued by a private certificate authority (CA).</para>
+        /// <para>Queries the details of all client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API performs a paged query to retrieve the details of all client and server-side certificates that you have created. These details include the unique identifier, serial number, subject information, content, and status of each certificate.</para>
+        /// <para>This operation performs a paged query to retrieve the details of all client certificates and server certificates that you have created, such as the unique identifier, serial number, subject information, content, and status of the certificates.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If you exceed this limit, your API calls are throttled, which may affect your business. Call this API at a reasonable rate.</para>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5417,13 +5453,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists private certificate authority (CA) certificates.</para>
+        /// <para>Queries private CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation lists CA certificates, including root and subordinate CA certificates.
-        /// This operation has a limit of 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the list of CA certificates, including root CA certificates and subordinate CA certificates.
+        /// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5469,13 +5505,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists private certificate authority (CA) certificates.</para>
+        /// <para>Queries private CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation lists CA certificates, including root and subordinate CA certificates.
-        /// This operation has a limit of 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the list of CA certificates, including root CA certificates and subordinate CA certificates.
+        /// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5521,13 +5557,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists private certificate authority (CA) certificates.</para>
+        /// <para>Queries private CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation lists CA certificates, including root and subordinate CA certificates.
-        /// This operation has a limit of 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the list of CA certificates, including root CA certificates and subordinate CA certificates.
+        /// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5545,13 +5581,13 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists private certificate authority (CA) certificates.</para>
+        /// <para>Queries private CA certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation lists CA certificates, including root and subordinate CA certificates.
-        /// This operation has a limit of 10 queries per second (QPS) for each user. If you exceed the limit, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the list of CA certificates, including root CA certificates and subordinate CA certificates.
+        /// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5569,14 +5605,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all revoked client certificates and server certificates.</para>
+        /// <para>Queries the details of all revoked client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the details of all revoked client and server-side certificates, such as the unique identifier, serial number, and revocation date.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this API is 10 for each user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this API at a reasonable rate.</para>
+        /// <para>This operation queries the details of all revoked client certificates and server certificates by page, such as the unique identifier, serial number, and revocation date of a certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5622,14 +5658,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all revoked client certificates and server certificates.</para>
+        /// <para>Queries the details of all revoked client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the details of all revoked client and server-side certificates, such as the unique identifier, serial number, and revocation date.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this API is 10 for each user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this API at a reasonable rate.</para>
+        /// <para>This operation queries the details of all revoked client certificates and server certificates by page, such as the unique identifier, serial number, and revocation date of a certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5675,14 +5711,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all revoked client certificates and server certificates.</para>
+        /// <para>Queries the details of all revoked client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the details of all revoked client and server-side certificates, such as the unique identifier, serial number, and revocation date.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this API is 10 for each user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this API at a reasonable rate.</para>
+        /// <para>This operation queries the details of all revoked client certificates and server certificates by page, such as the unique identifier, serial number, and revocation date of a certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5700,14 +5736,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all revoked client certificates and server certificates.</para>
+        /// <para>Queries the details of all revoked client certificates and server certificates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query to retrieve the details of all revoked client and server-side certificates, such as the unique identifier, serial number, and revocation date.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this API is 10 for each user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this API at a reasonable rate.</para>
+        /// <para>This operation queries the details of all revoked client certificates and server certificates by page, such as the unique identifier, serial number, and revocation date of a certificate.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5725,15 +5761,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Certificate Management Service resources.</para>
+        /// <para>Queries the mappings between resources (SSL certificate instances) and tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.
-        /// You can call this operation up to 10 times per second per Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>Queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 10 times per second for each Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered, which may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5795,15 +5831,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Certificate Management Service resources.</para>
+        /// <para>Queries the mappings between resources (SSL certificate instances) and tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.
-        /// You can call this operation up to 10 times per second per Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>Queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 10 times per second for each Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered, which may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5865,15 +5901,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Certificate Management Service resources.</para>
+        /// <para>Queries the mappings between resources (SSL certificate instances) and tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.
-        /// You can call this operation up to 10 times per second per Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>Queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 10 times per second for each Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered, which may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5891,15 +5927,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to Certificate Management Service resources.</para>
+        /// <para>Queries the mappings between resources (SSL certificate instances) and tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.
-        /// You can call this operation up to 10 times per second per Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>Queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 10 times per second for each Alibaba Cloud account. If the number of calls per second exceeds this limit, throttling is triggered, which may affect your business. We recommend that you plan your calls accordingly.</para>
+        /// <para>The queries per second (QPS) limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5917,15 +5953,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Moves a Certificate Management Service resource to a different resource group.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status information of a private CA instance that you purchased in the Certificate Management Service (CAS) console. You can query by the private CA instance ID to retrieve information such as the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
-        /// Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation within the specified limit.</para>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5979,15 +6015,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Moves a Certificate Management Service resource to a different resource group.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status information of a private CA instance that you purchased in the Certificate Management Service (CAS) console. You can query by the private CA instance ID to retrieve information such as the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
-        /// Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation within the specified limit.</para>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6041,15 +6077,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Moves a Certificate Management Service resource to a different resource group.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status information of a private CA instance that you purchased in the Certificate Management Service (CAS) console. You can query by the private CA instance ID to retrieve information such as the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
-        /// Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation within the specified limit.</para>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6067,15 +6103,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Moves a Certificate Management Service resource to a different resource group.</para>
+        /// <para>Modifies the resource group of a resource.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the status information of a private CA instance that you purchased in the Certificate Management Service (CAS) console. You can query by the private CA instance ID to retrieve information such as the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
-        /// Before you call this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the total number of certificates, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this operation within the specified limit.</para>
+        /// <para>The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6093,15 +6129,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches tags to one or more Certificate Management Service resources.</para>
+        /// <para>Binds a tag to a specified resource (SSL certificate instance).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds tags to one or more resources. You can add tags to private CA instances that you purchased in the Certificate Management Service (CAS) console.
-        /// Before calling this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 invocations per second per user. Exceeding this limit triggers throttling, which may affect your services. Invoke this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6155,15 +6191,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches tags to one or more Certificate Management Service resources.</para>
+        /// <para>Binds a tag to a specified resource (SSL certificate instance).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds tags to one or more resources. You can add tags to private CA instances that you purchased in the Certificate Management Service (CAS) console.
-        /// Before calling this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 invocations per second per user. Exceeding this limit triggers throttling, which may affect your services. Invoke this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6217,15 +6253,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches tags to one or more Certificate Management Service resources.</para>
+        /// <para>Binds a tag to a specified resource (SSL certificate instance).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds tags to one or more resources. You can add tags to private CA instances that you purchased in the Certificate Management Service (CAS) console.
-        /// Before calling this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 invocations per second per user. Exceeding this limit triggers throttling, which may affect your services. Invoke this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6243,15 +6279,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches tags to one or more Certificate Management Service resources.</para>
+        /// <para>Binds a tag to a specified resource (SSL certificate instance).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation adds tags to one or more resources. You can add tags to private CA instances that you purchased in the Certificate Management Service (CAS) console.
-        /// Before calling this operation, purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation queries the status information of a private CA instance that you purchased in the SSL Certificate service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you invoke this operation, you must purchase a private CA in the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for this operation is 10 invocations per second per user. Exceeding this limit triggers throttling, which may affect your services. Invoke this operation as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6269,15 +6305,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more Certificate Management Service resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries status information for a private Certificate Authority (CA) instance that you purchased in the Certificate Management Service (CAS) console. You can use the private CA instance ID to retrieve information such as the instance status, the number of certificates it contains, and the number of certificates issued.
-        /// Before you call this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6335,15 +6371,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more Certificate Management Service resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries status information for a private Certificate Authority (CA) instance that you purchased in the Certificate Management Service (CAS) console. You can use the private CA instance ID to retrieve information such as the instance status, the number of certificates it contains, and the number of certificates issued.
-        /// Before you call this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6401,15 +6437,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more Certificate Management Service resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries status information for a private Certificate Authority (CA) instance that you purchased in the Certificate Management Service (CAS) console. You can use the private CA instance ID to retrieve information such as the instance status, the number of certificates it contains, and the number of certificates issued.
-        /// Before you call this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6427,15 +6463,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from one or more Certificate Management Service resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries status information for a private Certificate Authority (CA) instance that you purchased in the Certificate Management Service (CAS) console. You can use the private CA instance ID to retrieve information such as the instance status, the number of certificates it contains, and the number of certificates issued.
-        /// Before you call this operation, you must purchase a private CA from the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">CAS console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+        /// Before you call this operation, you must purchase a private CA through the <a href="https://yundun.console.aliyun.com/?p=cas#/pca/rootlist">Digital Certificate Management Service console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/208553.html">Purchase a private CA</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6453,15 +6489,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a root or subordinate certificate authority (CA) certificate, such as revoking or disabling an active CA.</para>
+        /// <para>Changes the status of a root CA certificate or a subordinate CA certificate from issued to revoked.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a CA certificate, its status is ISSUE by default. You can call this API operation to change the status of a CA certificate from ISSUE to REVOKE. A CA certificate in the ISSUE state can be used to issue certificates. A CA certificate in the REVOKE state cannot be used to issue certificates, and all certificates issued by this CA certificate become invalid.
-        /// Before you call this API operation, create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and an intermediate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
+        /// <para>After a CA certificate is created, its default status is issued. You can call this operation to change the status of the CA certificate from issued to revoked. In the issued status, the CA certificate can be used to issue certificates. In the revoked status, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate or call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6511,15 +6547,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a root or subordinate certificate authority (CA) certificate, such as revoking or disabling an active CA.</para>
+        /// <para>Changes the status of a root CA certificate or a subordinate CA certificate from issued to revoked.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a CA certificate, its status is ISSUE by default. You can call this API operation to change the status of a CA certificate from ISSUE to REVOKE. A CA certificate in the ISSUE state can be used to issue certificates. A CA certificate in the REVOKE state cannot be used to issue certificates, and all certificates issued by this CA certificate become invalid.
-        /// Before you call this API operation, create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and an intermediate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
+        /// <para>After a CA certificate is created, its default status is issued. You can call this operation to change the status of the CA certificate from issued to revoked. In the issued status, the CA certificate can be used to issue certificates. In the revoked status, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate or call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6569,15 +6605,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a root or subordinate certificate authority (CA) certificate, such as revoking or disabling an active CA.</para>
+        /// <para>Changes the status of a root CA certificate or a subordinate CA certificate from issued to revoked.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a CA certificate, its status is ISSUE by default. You can call this API operation to change the status of a CA certificate from ISSUE to REVOKE. A CA certificate in the ISSUE state can be used to issue certificates. A CA certificate in the REVOKE state cannot be used to issue certificates, and all certificates issued by this CA certificate become invalid.
-        /// Before you call this API operation, create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and an intermediate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
+        /// <para>After a CA certificate is created, its default status is issued. You can call this operation to change the status of the CA certificate from issued to revoked. In the issued status, the CA certificate can be used to issue certificates. In the revoked status, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate or call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6595,15 +6631,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a root or subordinate certificate authority (CA) certificate, such as revoking or disabling an active CA.</para>
+        /// <para>Changes the status of a root CA certificate or a subordinate CA certificate from issued to revoked.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you create a CA certificate, its status is ISSUE by default. You can call this API operation to change the status of a CA certificate from ISSUE to REVOKE. A CA certificate in the ISSUE state can be used to issue certificates. A CA certificate in the REVOKE state cannot be used to issue certificates, and all certificates issued by this CA certificate become invalid.
-        /// Before you call this API operation, create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and an intermediate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
+        /// <para>After a CA certificate is created, its default status is issued. You can call this operation to change the status of the CA certificate from issued to revoked. In the issued status, the CA certificate can be used to issue certificates. In the revoked status, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate or call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
         /// <h2>QPS limit</h2>
-        /// <para>This operation is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled. This may affect your business. Plan your calls accordingly.</para>
+        /// <para>The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6621,15 +6657,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a private CA certificate, such as the export status.</para>
+        /// <para>Updates the attributes of a certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When a Certificate Authority (CA) certificate is created, its status is Normal by default. You can call this API operation to change the status of a CA certificate to Revoked. A CA certificate in the Normal status can be used to issue certificates. A revoked CA certificate cannot be used to issue certificates, and all certificates previously issued by it become invalid.
-        /// Before you call this API operation, you must create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and a subordinate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This API operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6689,15 +6725,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a private CA certificate, such as the export status.</para>
+        /// <para>Updates the attributes of a certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When a Certificate Authority (CA) certificate is created, its status is Normal by default. You can call this API operation to change the status of a CA certificate to Revoked. A CA certificate in the Normal status can be used to issue certificates. A revoked CA certificate cannot be used to issue certificates, and all certificates previously issued by it become invalid.
-        /// Before you call this API operation, you must create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and a subordinate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This API operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6757,15 +6793,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a private CA certificate, such as the export status.</para>
+        /// <para>Updates the attributes of a certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When a Certificate Authority (CA) certificate is created, its status is Normal by default. You can call this API operation to change the status of a CA certificate to Revoked. A CA certificate in the Normal status can be used to issue certificates. A revoked CA certificate cannot be used to issue certificates, and all certificates previously issued by it become invalid.
-        /// Before you call this API operation, you must create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and a subordinate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This API operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6783,15 +6819,15 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a private CA certificate, such as the export status.</para>
+        /// <para>Updates the attributes of a certificate.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When a Certificate Authority (CA) certificate is created, its status is Normal by default. You can call this API operation to change the status of a CA certificate to Revoked. A CA certificate in the Normal status can be used to issue certificates. A revoked CA certificate cannot be used to issue certificates, and all certificates previously issued by it become invalid.
-        /// Before you call this API operation, you must create a root CA certificate by calling <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> and a subordinate CA certificate by calling <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a>.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>This API operation is limited to 10 queries per second (QPS) per user. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <para>After a CA certificate is created, it is in the normal issuance state by default. You can call this operation to change the state of the CA certificate from normal issuance to revoked. In the normal issuance state, the CA certificate can be used to issue certificates. In the revoked state, the CA certificate cannot be used to issue certificates, and the certificates issued by this CA certificate also become invalid.
+        /// Before calling this operation, you must call <a href="https://help.aliyun.com/document_detail/465962.html">CreateRootCACertificate</a> to create a root CA certificate and call <a href="https://help.aliyun.com/document_detail/465959.html">CreateSubCACertificate</a> to create a subordinate CA certificate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6809,14 +6845,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a private CA certificate to Certificate Management Service for centralized management.</para>
+        /// <para>Uploads PCA certificates to Certificate Management Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation uploads a PCA certificate to a certificate repository.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 calls per second for each user. If you exceed the limit, your API calls are throttled. Throttling may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation is typically used to upload PCA certificates to the certificate repository.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6858,14 +6894,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a private CA certificate to Certificate Management Service for centralized management.</para>
+        /// <para>Uploads PCA certificates to Certificate Management Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation uploads a PCA certificate to a certificate repository.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 calls per second for each user. If you exceed the limit, your API calls are throttled. Throttling may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation is typically used to upload PCA certificates to the certificate repository.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6907,14 +6943,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a private CA certificate to Certificate Management Service for centralized management.</para>
+        /// <para>Uploads PCA certificates to Certificate Management Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation uploads a PCA certificate to a certificate repository.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 calls per second for each user. If you exceed the limit, your API calls are throttled. Throttling may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation is typically used to upload PCA certificates to the certificate repository.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6932,14 +6968,14 @@ namespace AlibabaCloud.SDK.Cas20200630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uploads a private CA certificate to Certificate Management Service for centralized management.</para>
+        /// <para>Uploads PCA certificates to Certificate Management Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation uploads a PCA certificate to a certificate repository.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>This operation has a queries per second (QPS) limit of 10 calls per second for each user. If you exceed the limit, your API calls are throttled. Throttling may affect your business. We recommend that you call this operation at a reasonable rate.</para>
+        /// <para>This operation is typically used to upload PCA certificates to the certificate repository.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">

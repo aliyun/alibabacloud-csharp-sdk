@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values: true and false. Default value: false.</para>
+        /// <para>Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true</description></item>
+        /// <item><description>false
+        /// Default value: false.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -39,7 +44,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Set the value to <b>instance</b>.</para>
+        /// <para>The resource type. Set the value to <b>instance</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

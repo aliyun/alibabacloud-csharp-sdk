@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 {
     public class DescribeCACertificateListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of CA certificate details.</para>
+        /// <para>The details of the CA certificates.</para>
         /// </summary>
         [NameInMap("CertificateList")]
         [Validation(Required=false)]
         public List<DescribeCACertificateListResponseBodyCertificateList> CertificateList { get; set; }
         public class DescribeCACertificateListResponseBodyCertificateList : TeaModel {
             /// <summary>
-            /// <para>The expiration date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The expiration date of the CA certificate. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1665819958000</para>
@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The encryption algorithm type of the CA certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RSA</b>: RSA algorithm.</description></item>
-            /// <item><description><b>ECC</b>: ECC algorithm.</description></item>
-            /// <item><description><b>SM2</b>: SM2 (Chinese national cryptographic) algorithm.</description></item>
+            /// <item><description><b>RSA</b>: RSA algorithm</description></item>
+            /// <item><description><b>ECC</b>: ECC algorithm</description></item>
+            /// <item><description><b>SM2</b>: SM2 algorithm</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The instance alias.</para>
+            /// <para>The alias of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Aliyun_CA</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The issuance date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The issuance date of the CA certificate. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1634283958000</para>
@@ -64,8 +64,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The type of the CA certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ROOT</b>: root CA certificate.</description></item>
-            /// <item><description><b>SUB_ROOT</b>: subordinate CA certificate.</description></item>
+            /// <item><description><b>ROOT</b>: root CA certificate</description></item>
+            /// <item><description><b>SUB_ROOT</b>: subordinate CA certificate</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
 
             /// <summary>
             /// <para>The country code of the organization associated with the CA certificate.</para>
-            /// <para>For more information about country codes, see the <b>International codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
+            /// <para>For more information about country codes, see the <b>Country codes</b> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN</para>
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CountryCode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance is a complimentary instance. Valid values:</para>
+            /// <para>Specifies whether the instance is a free instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: No.</description></item>
-            /// <item><description>1: Yes.</description></item>
+            /// <item><description>0: no</description></item>
+            /// <item><description>1: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -154,14 +154,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <para>The name of the organization associated with the CA certificate.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>阿里云计算有限公司</para>
+            /// <para>Alibaba Cloud Computing Ltd</para>
             /// </summary>
             [NameInMap("Organization")]
             [Validation(Required=false)]
             public string Organization { get; set; }
 
             /// <summary>
-            /// <para>The name of the department within the organization associated with the CA certificate.</para>
+            /// <para>The name of the department under the organization associated with the CA certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Security</para>
@@ -171,9 +171,19 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string OrganizationUnit { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the root CA certificate that issued this CA certificate.</para>
+            /// <para>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
+            [NameInMap("OwnerUserId")]
+            [Validation(Required=false)]
+            public long? OwnerUserId { get; set; }
+
+            /// <summary>
+            /// <para>The unique identifier of the root CA certificate that issued the CA certificate.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when <b>CertificateType</b> is <b>SUB_ROOT</b> (subordinate CA certificate).</para>
+            /// <para>This parameter is returned only when <b>CertificateType</b> is set to <b>SUB_ROOT</b>, which indicates a subordinate CA certificate.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -194,7 +204,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The Subject Alternative Names (SANs) of the certificate.</para>
+            /// <para>The subject alternative names (SANs) of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -247,8 +257,8 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             /// <summary>
             /// <para>The status of the CA certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ISSUE</b>: The certificate is issued normally.</description></item>
-            /// <item><description><b>REVOKE</b>: The certificate has been revoked.</description></item>
+            /// <item><description><b>ISSUE</b>: The certificate is normally issued.</description></item>
+            /// <item><description><b>REVOKE</b>: The certificate is revoked.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -259,27 +269,27 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The Distinguished Name (DN) attribute of the CA certificate, which represents the subject of the certificate. It contains the following information:</para>
+            /// <para>The distinguished name (DN) attribute of the CA certificate, which indicates the subject of the certificate. The attribute includes the following information:</para>
             /// <list type="bullet">
-            /// <item><description><b>C</b>: The country code of the organization.</description></item>
-            /// <item><description><b>O</b>: The name of the organization.</description></item>
-            /// <item><description><b>OU</b>: The department within the organization.</description></item>
-            /// <item><description><b>L</b>: The city where the organization is located.</description></item>
-            /// <item><description><b>CN</b>: The common name or abbreviation of the organization.</description></item>
+            /// <item><description><b>C</b>: the country code of the organization.</description></item>
+            /// <item><description><b>O</b>: the name of the organization.</description></item>
+            /// <item><description><b>OU</b>: the department under the organization.</description></item>
+            /// <item><description><b>L</b>: the city where the organization is located.</description></item>
+            /// <item><description><b>CN</b>: the common name or abbreviation of the organization.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>C=CN,O=阿里云计算有限公司,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</para>
+            /// <para>C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun</para>
             /// </summary>
             [NameInMap("SubjectDN")]
             [Validation(Required=false)]
             public string SubjectDN { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance is a trial instance. Valid values:</para>
+            /// <para>Specifies whether the instance is a trial instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: No.</description></item>
-            /// <item><description>1: Yes.</description></item>
+            /// <item><description>0: no</description></item>
+            /// <item><description>1: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -312,7 +322,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current page.</para>
+        /// <para>The page number of the returned page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -342,7 +352,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of CA certificates per page.</para>
+        /// <para>The number of CA certificates returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -352,7 +362,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? ShowSize { get; set; }
 
         /// <summary>
-        /// <para>The total number of root CA certificates and subordinate CA certificates.</para>
+        /// <para>The total number of root and subordinate CA certificates returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

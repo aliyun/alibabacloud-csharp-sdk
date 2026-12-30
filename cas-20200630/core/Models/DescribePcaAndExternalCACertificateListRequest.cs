@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string Identifiers { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. Fuzzy search by name, domain name, or SANs is supported.</para>
+        /// <para>The query keyword. Fuzzy search is supported by name, domain name, and SANs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_name</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>The number of records to display per page. Default value: 50.</para>
+        /// <para>Specifies the number of records to display on each page. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

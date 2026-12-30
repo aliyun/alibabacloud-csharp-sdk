@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string CaInstanceStatus { get; set; }
 
         /// <summary>
-        /// <para>The CA type.</para>
+        /// <para>The type of the CA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>uploadCA</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string CrlUrl { get; set; }
 
         /// <summary>
-        /// <para>The hash code used to identify whether new revoked certificates exist in the CRL.</para>
+        /// <para>Indicates whether the CRL contains newly revoked certificates.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5481d1b1228fXXX40ee70dc8cd</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public string HashCode { get; set; }
 
         /// <summary>
-        /// <para>The next update time of the CRL. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The next update time of the CRL. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1778688000000</para>
@@ -58,6 +58,16 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         [NameInMap("NextUpdateTime")]
         [Validation(Required=false)]
         public string NextUpdateTime { get; set; }
+
+        /// <summary>
+        /// <para>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890123456</para>
+        /// </summary>
+        [NameInMap("OwnerUserId")]
+        [Validation(Required=false)]
+        public long? OwnerUserId { get; set; }
 
         /// <summary>
         /// <para>Id of the request</para>

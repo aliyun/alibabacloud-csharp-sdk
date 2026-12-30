@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The data source ID to which the certificates belong.</para>
+        /// <para>The ID of the data source to which the certificate belongs.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
         public List<ListCertResponseBodyList> List { get; set; }
         public class ListCertResponseBodyList : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the certificate in UTC/GMT.</para>
+            /// <para>The expiration time of the certificate (UTC/GMT).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Mon Nov 05 16:33:52 CST 2035</para>
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AfterDate { get; set; }
 
             /// <summary>
-            /// <para>The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.</para>
+            /// <para>The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.</para>
             /// <remarks>
-            /// <para>The <b>BeforeTime</b> and <b>AfterTime</b> parameters must both be empty or both be specified.</para>
+            /// <para><b>BeforeTime</b> and <b>AfterTime</b> must be both empty or both specified.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The name of the issued certificate.</para>
+            /// <para>The name set for the issued certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string AliasName { get; set; }
 
             /// <summary>
-            /// <para>The issuance time of the certificate in UTC/GMT.</para>
+            /// <para>The issuance time of the certificate (UTC/GMT).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Wed Nov 05 16:33:52 CST 2025</para>
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string BeforeDate { get; set; }
 
             /// <summary>
-            /// <para>The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.</para>
+            /// <para>The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.</para>
             /// <remarks>
-            /// <para>The <b>BeforeTime</b> and <b>AfterTime</b> parameters must both be empty or both be specified.</para>
+            /// <para><b>BeforeTime</b> and <b>AfterTime</b> must be both empty or both specified.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -93,11 +93,11 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public long? BeforeTime { get; set; }
 
             /// <summary>
-            /// <para>The certificate type. Valid values:</para>
+            /// <para>The type of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>free: free certificate.</description></item>
-            /// <item><description>cas: China Security certificate.</description></item>
-            /// <item><description>upload: custom upload.</description></item>
+            /// <item><description>free: Free certificate.</description></item>
+            /// <item><description>cas: Cloud Shield certificate.</description></item>
+            /// <item><description>upload: Custom upload.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string CommonName { get; set; }
 
             /// <summary>
-            /// <para>The user-defined identifier, which serves as a unique key.</para>
+            /// <para>The custom identifier of the user, which is a unique key.</para>
             /// 
             /// <b>Example:</b>
             /// <para><em><b>b86sca4384811e0b5e8707e68</b></em></para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>The data source ID of the certificate order.</para>
+            /// <para>The ID of the data source to which the certificate order belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1806958</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Identifier { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the certificate can be used. Valid values:</para>
+            /// <para>Specifies whether the certificate can be used. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: The certificate can be used.</description></item>
             /// <item><description>false: The certificate cannot be used.</description></item>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Organization { get; set; }
 
             /// <summary>
-            /// <para>The name of the company or organization to which the certificate purchaser belongs.</para>
+            /// <para>The name of the company or organization to which the user who purchased the certificate belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IT</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string SerialNumber { get; set; }
 
             /// <summary>
-            /// <para>The certificate status. Valid values:</para>
+            /// <para>The status of the certificate. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ISSUE: Normal.</description></item>
             /// <item><description>REVOKE: Revoked.</description></item>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The subscription relationship ID.</para>
+            /// <para>The ID of the subscription relationship.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SubjectDn</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return.</para>
+        /// <para>The maximum number of entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.Cas20200630.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. If this parameter is empty, no more results exist.</para>
+        /// <para>The token used to start the next query. If NextToken is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1d2db86sca4384811e0b5e8707e68181f</para>
