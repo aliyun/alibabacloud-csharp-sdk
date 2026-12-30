@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class SubmitTranslationTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</para>
+        /// <para>The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sk-0123456789ab****0123456789abcdef</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string APIKey { get; set; }
 
         /// <summary>
-        /// <para>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</para>
+        /// <para>The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.</para>
         /// <list type="bullet">
-        /// <item><description>Specify either this parameter or TaskId.</description></item>
+        /// <item><description>You must specify either this parameter or TaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,8 +64,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         /// <summary>
         /// <para>The translation task ID.</para>
         /// <list type="bullet">
-        /// <item><description>The task ID obtained from UploadTranslationFile.</description></item>
-        /// <item><description>Specify either this parameter or BaseTaskId.</description></item>
+        /// <item><description>The task ID obtained from the UploadTranslationFile operation.</description></item>
+        /// <item><description>You must specify either this parameter or BaseTaskId.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,6 +75,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         [Validation(Required=false)]
         public string TaskId { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.</para>
+        /// </summary>
         [NameInMap("UseNewCommercialFlow")]
         [Validation(Required=false)]
         public bool? UseNewCommercialFlow { get; set; }

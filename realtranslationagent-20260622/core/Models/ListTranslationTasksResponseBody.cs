@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class ListTranslationTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code.</para>
+        /// <para>The response code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -26,15 +26,29 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         [Validation(Required=false)]
         public ListTranslationTasksResponseBodyData Data { get; set; }
         public class ListTranslationTasksResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;SeatTier&quot;:&quot;FREE&quot;,&quot;Categories&quot;:[{&quot;Type&quot;:&quot;OFFICE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:1}]}</para>
+            /// </summary>
             [NameInMap("Concurrency")]
             [Validation(Required=false)]
             public ListTranslationTasksResponseBodyDataConcurrency Concurrency { get; set; }
             public class ListTranslationTasksResponseBodyDataConcurrency : TeaModel {
+                /// <summary>
+                /// <para>The concurrency limit and actual usage of translation tasks in each category for the current member.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[{&quot;Type&quot;:&quot;OFFICE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:1},{&quot;Type&quot;:&quot;PDF_IMAGE&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0},{&quot;Type&quot;:&quot;VIDEO&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0},{&quot;Type&quot;:&quot;REALTIME&quot;,&quot;Limit&quot;:1,&quot;ProcessingTaskCount&quot;:0}]</para>
+                /// </summary>
                 [NameInMap("Categories")]
                 [Validation(Required=false)]
                 public List<ListTranslationTasksResponseBodyDataConcurrencyCategories> Categories { get; set; }
                 public class ListTranslationTasksResponseBodyDataConcurrencyCategories : TeaModel {
                     /// <summary>
+                    /// <para>The concurrency limit for the current member in this category.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
                     /// </summary>
@@ -43,6 +57,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                     public int? Limit { get; set; }
 
                     /// <summary>
+                    /// <para>The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
                     /// </summary>
@@ -51,6 +67,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                     public long? ProcessingTaskCount { get; set; }
 
                     /// <summary>
+                    /// <para>The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>OFFICE</para>
                     /// </summary>
@@ -61,6 +79,8 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 }
 
                 /// <summary>
+                /// <para>The seat tier. Valid values: FREE, PRO, and MAX.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>FREE</para>
                 /// </summary>
@@ -78,7 +98,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public List<ListTranslationTasksResponseBodyDataList> List { get; set; }
             public class ListTranslationTasksResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The task completion time, in 13-digit timestamp format.</para>
+                /// <para>The time when the task was completed. The value is a 13-digit timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1782459562000</para>
@@ -88,7 +108,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string CompleteTime { get; set; }
 
                 /// <summary>
-                /// <para>The credits consumed by this task.</para>
+                /// <para>The number of credits consumed by the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>81.2992</para>
@@ -98,7 +118,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public double? CostCredits { get; set; }
 
                 /// <summary>
-                /// <para>The time consumed, in milliseconds.</para>
+                /// <para>The time consumed by the task, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>196</para>
@@ -108,7 +128,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public long? CostTime { get; set; }
 
                 /// <summary>
-                /// <para>The creator ID.</para>
+                /// <para>The ID of the creator.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acc_93****c936</para>
@@ -118,7 +138,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string Creator { get; set; }
 
                 /// <summary>
-                /// <para>The creator name.</para>
+                /// <para>The name of the creator.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="mailto:tes_account@test.com">tes_account@test.com</a></para>
@@ -128,7 +148,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string CreatorName { get; set; }
 
                 /// <summary>
-                /// <para>The error message when the task fails.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>device offline</para>
@@ -136,6 +156,16 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 [NameInMap("ErrorMessage")]
                 [Validation(Required=false)]
                 public string ErrorMessage { get; set; }
+
+                /// <summary>
+                /// <para>The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>VIDEO_NO_SPEECH</para>
+                /// </summary>
+                [NameInMap("FailureCode")]
+                [Validation(Required=false)]
+                public string FailureCode { get; set; }
 
                 /// <summary>
                 /// <para>The parsed file format.</para>
@@ -148,7 +178,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string FileFormat { get; set; }
 
                 /// <summary>
-                /// <para>The file name.</para>
+                /// <para>The name of the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>translated_a_file.pptx</para>
@@ -158,7 +188,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The task creation time, in 13-digit timestamp format.</para>
+                /// <para>The time when the task was created. The value is a 13-digit timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1782459562000</para>
@@ -168,7 +198,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The organization ID.</para>
+                /// <para>The ID of the organization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>org_c6******cdc2ce7</para>
@@ -178,7 +208,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string OrgId { get; set; }
 
                 /// <summary>
-                /// <para>The source file address.</para>
+                /// <para>The address of the source file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>translated_a_file.pptx</para>
@@ -198,7 +228,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public long? PageCount { get; set; }
 
                 /// <summary>
-                /// <para>The task progress.</para>
+                /// <para>The progress of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61</para>
@@ -218,7 +248,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string SourceLanguage { get; set; }
 
                 /// <summary>
-                /// <para>The task start time, in 13-digit timestamp format.</para>
+                /// <para>The start time of the task. The value is a 13-digit timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1782459562000</para>
@@ -228,14 +258,14 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The task status. Valid values:</para>
+                /// <para>The status of the task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CANCELLED: Cancelled.</description></item>
-                /// <item><description>COMPLETED: Completed.</description></item>
-                /// <item><description>FAILED: Failed.</description></item>
-                /// <item><description>PROCESSING: Processing.</description></item>
-                /// <item><description>PENDING: Pending.</description></item>
-                /// <item><description>ANALYZED: Analyzed.</description></item>
+                /// <item><description>CANCELLED: The task is canceled.</description></item>
+                /// <item><description>COMPLETED: The task is completed.</description></item>
+                /// <item><description>FAILED: The task failed.</description></item>
+                /// <item><description>PROCESSING: The task is being processed.</description></item>
+                /// <item><description>PENDING: The task is pending.</description></item>
+                /// <item><description>ANALYZED: The task is analyzed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -256,7 +286,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string TargetLanguage { get; set; }
 
                 /// <summary>
-                /// <para>The translation task ID.</para>
+                /// <para>The ID of the translation task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>f9c35b0453b</para>
@@ -266,9 +296,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The task type. Valid values:</para>
+                /// <para>The type of the task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>DOCUMENT: document type.</description></item>
+                /// <item><description>DOCUMENT: Document.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -302,7 +332,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public long? WordCount { get; set; }
 
                 /// <summary>
-                /// <para>The workspace ID.</para>
+                /// <para>The ID of the workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6458351*****0cc5</para>
@@ -314,7 +344,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of results returned per request when using the NextToken-based pagination.</para>
+            /// <para>The maximum number of results to return per query when you use the NextToken parameter for pagination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -324,10 +354,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a token exists for the next query. Valid values:</para>
+            /// <para>The token for the next query. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-            /// <item><description>If <b>NextToken</b> has a value, the value is the token for the next query.</description></item>
+            /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+            /// <item><description>If <b>NextToken</b> returns a value, the value is the token for the next query.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -350,7 +380,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         }
 
         /// <summary>
-        /// <para>The return message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -370,7 +400,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

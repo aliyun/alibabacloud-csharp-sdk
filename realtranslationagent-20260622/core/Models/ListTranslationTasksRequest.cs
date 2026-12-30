@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class ListTranslationTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.</para>
+        /// <para>The API key that serves as the identity for member accounts. You can obtain the API key from the Ruiyibao console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sk-1***s</para>
@@ -20,10 +20,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string APIKey { get; set; }
 
         /// <summary>
-        /// <para>The end time of the task.</para>
-        /// <list type="bullet">
-        /// <item><description>Format: YYYY-MM-dd HH:mm:ss.</description></item>
-        /// </list>
+        /// <para>The end time of the task. Format: YYYY-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-27 00:00:00</para>
@@ -33,7 +30,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return per request when using the NextToken-based pagination.</para>
+        /// <para>The maximum number of results to return per query when you use the NextToken parameter for pagination.</para>
         /// <para>Valid values: 1 to 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -75,10 +72,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string SourceLanguage { get; set; }
 
         /// <summary>
-        /// <para>The start time of the task.</para>
-        /// <list type="bullet">
-        /// <item><description>Format: YYYY-MM-dd HH:mm:ss.</description></item>
-        /// </list>
+        /// <para>The start time of the task. Format: YYYY-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-26 00:00:00</para>
@@ -88,14 +82,14 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values:</para>
+        /// <para>The status of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CANCELLED: Cancelled.</description></item>
-        /// <item><description>COMPLETED: Completed.</description></item>
-        /// <item><description>FAILED: Failed.</description></item>
-        /// <item><description>PROCESSING: Processing.</description></item>
-        /// <item><description>PENDING: Pending.</description></item>
-        /// <item><description>ANALYZED: Analyzed.</description></item>
+        /// <item><description>CANCELLED: The task is canceled.</description></item>
+        /// <item><description>COMPLETED: The task is completed.</description></item>
+        /// <item><description>FAILED: The task failed.</description></item>
+        /// <item><description>PROCESSING: The task is being processed.</description></item>
+        /// <item><description>PENDING: The task is pending.</description></item>
+        /// <item><description>ANALYZED: The task is analyzed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -116,7 +110,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string TargetLanguage { get; set; }
 
         /// <summary>
-        /// <para>The translation task ID, which is the TaskId obtained from UploadTranslationFile.</para>
+        /// <para>The ID of the translation task, which is obtained from the TaskId returned by UploadTranslationFile.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f9c35b0453b</para>
@@ -125,6 +119,12 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         [Validation(Required=false)]
         public string TaskId { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to use the new commercial flow. If you set this parameter to true, the seat tier of the current member and the concurrent usage of each task type are returned. If you set this parameter to false or leave it empty, the original list query is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
         [NameInMap("UseNewCommercialFlow")]
         [Validation(Required=false)]
         public bool? UseNewCommercialFlow { get; set; }

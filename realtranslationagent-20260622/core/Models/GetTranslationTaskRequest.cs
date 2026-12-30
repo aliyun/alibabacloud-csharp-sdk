@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
 {
     public class GetTranslationTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The API key that represents the identity of member accounts. You can obtain the API key from the Ruiyibao console.</para>
+        /// <para>The API key that represents the identity of member accounts. You can obtain it from the Ruiyibao workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sk-0123456789ab****0123456789abcdef</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public string APIKey { get; set; }
 
         /// <summary>
-        /// <para>The ID of the translation task. This ID is returned by the UploadTranslationFile operation.</para>
+        /// <para>The ID of the translation task, which is obtained from UploadTranslationFile.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

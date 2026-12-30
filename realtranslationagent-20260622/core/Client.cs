@@ -821,7 +821,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries translation tasks by paging.</para>
+        /// <para>Performs a paging query of translation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -903,7 +903,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries translation tasks by paging.</para>
+        /// <para>Performs a paging query of translation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -985,7 +985,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries translation tasks by paging.</para>
+        /// <para>Performs a paging query of translation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1003,7 +1003,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries translation tasks by paging.</para>
+        /// <para>Performs a paging query of translation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1021,21 +1021,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
+        /// <para>Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Billing</em>*
-        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the <c>CreditBreakdown</c> field.
         /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
+        /// <item><description>To submit a new translation task, pass the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must pass either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass both at the same time.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1110,21 +1110,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
+        /// <para>Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Billing</em>*
-        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the <c>CreditBreakdown</c> field.
         /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
+        /// <item><description>To submit a new translation task, pass the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must pass either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass both at the same time.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1199,21 +1199,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
+        /// <para>Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Billing</em>*
-        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the <c>CreditBreakdown</c> field.
         /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
+        /// <item><description>To submit a new translation task, pass the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must pass either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass both at the same time.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1232,21 +1232,21 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
+        /// <para>Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Billing</em>*
-        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <c>CreditBreakdown</c> field.
+        /// This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <c>UploadTranslationFile</c>, you can check the <c>CreditsAvailable</c> field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the <c>CreditBreakdown</c> field.
         /// <b>Task submission</b></para>
         /// <list type="bullet">
-        /// <item><description>To submit a new translation task, specify the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
-        /// <item><description>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
-        /// <item><description>You must specify either <c>TaskId</c> or <c>BaseTaskId</c>, but not both.
+        /// <item><description>To submit a new translation task, pass the <c>TaskId</c> returned by the <c>UploadTranslationFile</c> operation.</description></item>
+        /// <item><description>To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is <c>BaseTaskId</c>.</description></item>
+        /// <item><description>You must pass either <c>TaskId</c> or <c>BaseTaskId</c>. You cannot pass both at the same time.
         /// <b>Precautions</b></description></item>
-        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</description></item>
-        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
+        /// <item><description>The <c>Style</c> parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.</description></item>
+        /// <item><description>For a new task, you can obtain the list of available fonts from the <c>Fonts</c> field in the response of <c>UploadTranslationFile</c>. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the <c>GetTranslationTask</c> operation.</description></item>
         /// </list>
         /// </description>
         /// 
