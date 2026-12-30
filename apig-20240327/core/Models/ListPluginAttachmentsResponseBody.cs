@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListPluginAttachmentsResponseBodyDataItems> Items { get; set; }
             public class ListPluginAttachmentsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The mount resource type of the plugin. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</para>
+                /// <para>The plugin mount resource type. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GatewayRoute</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

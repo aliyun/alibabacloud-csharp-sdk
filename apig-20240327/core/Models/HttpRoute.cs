@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Builtin { get; set; }
 
         /// <summary>
-        /// <para>The creation time. Unit: milliseconds.</para>
+        /// <para>The creation time, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1726649310593</para>
@@ -35,6 +35,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("createTimestamp")]
         [Validation(Required=false)]
         public long? CreateTimestamp { get; set; }
+
+        /// <summary>
+        /// <para>The reason for the last deployment failure.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>service not found</para>
+        /// </summary>
+        [NameInMap("deployErrorMessage")]
+        [Validation(Required=false)]
+        public string DeployErrorMessage { get; set; }
 
         /// <summary>
         /// <para>The deployment status.</para>
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</para>
+        /// <para>The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.</para>
         /// </summary>
         [NameInMap("dfpConfig")]
         [Validation(Required=false)]
@@ -191,7 +201,56 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of default second-level domain names for the environment.</para>
+            /// <para>The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.</para>
+            /// </summary>
+            [NameInMap("publishedDomains")]
+            [Validation(Required=false)]
+            public List<HttpRouteEnvironmentInfoPublishedDomains> PublishedDomains { get; set; }
+            public class HttpRouteEnvironmentInfoPublishedDomains : TeaModel {
+                /// <summary>
+                /// <para>The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>d-xxx</para>
+                /// </summary>
+                [NameInMap("domainId")]
+                [Validation(Required=false)]
+                public string DomainId { get; set; }
+
+                /// <summary>
+                /// <para>The domain name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="http://www.example.com">www.example.com</a></para>
+                /// </summary>
+                [NameInMap("name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Internet</para>
+                /// </summary>
+                [NameInMap("networkType")]
+                [Validation(Required=false)]
+                public string NetworkType { get; set; }
+
+                /// <summary>
+                /// <para>The access protocol. Valid values: HTTP and HTTPS.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>HTTPS</para>
+                /// </summary>
+                [NameInMap("protocol")]
+                [Validation(Required=false)]
+                public string Protocol { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of default second-level domain names of the environment.</para>
             /// </summary>
             [NameInMap("subDomains")]
             [Validation(Required=false)]
@@ -240,7 +299,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</para>
+            /// <para>Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -252,7 +311,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The route publish status.</para>
+        /// <para>The routing publish status.</para>
         /// </summary>
         [NameInMap("gatewayStatus")]
         [Validation(Required=false)]
@@ -293,7 +352,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ImportInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The Nacos MCP server identifier.</para>
+            /// <para>The Nacos MCP server ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-002</para>
@@ -313,7 +372,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ImportNamespace { get; set; }
 
             /// <summary>
-            /// <para>The MCP routing information.</para>
+            /// <para>The MCP route information.</para>
             /// </summary>
             [NameInMap("mcpRouteConfig")]
             [Validation(Required=false)]
@@ -364,14 +423,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</para>
+        /// <para>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.</para>
         /// </summary>
         [NameInMap("policyConfigs")]
         [Validation(Required=false)]
         public List<HttpApiPolicyConfigs> PolicyConfigs { get; set; }
 
         /// <summary>
-        /// <para>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</para>
+        /// <para>The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</para>
@@ -391,7 +450,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RouteId { get; set; }
 
         /// <summary>
-        /// <para>The update time. Unit: milliseconds.</para>
+        /// <para>The update time, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1726819895636</para>

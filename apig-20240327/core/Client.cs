@@ -6398,9 +6398,17 @@ namespace AlibabaCloud.SDK.APIG20240327
                 query["clientToken"] = request.ClientToken;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {
@@ -6478,9 +6486,17 @@ namespace AlibabaCloud.SDK.APIG20240327
                 query["clientToken"] = request.ClientToken;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {
@@ -16016,7 +16032,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -16063,7 +16079,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -16110,7 +16126,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <returns>
@@ -16136,7 +16152,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</para>
         /// </description>
         /// 
         /// <returns>
@@ -18481,7 +18497,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18532,7 +18548,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18583,7 +18599,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -18607,7 +18623,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -20039,7 +20055,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a plugin attachment.</para>
+        /// <para>Queries a plug-in attachment.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -20075,7 +20091,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a plugin attachment.</para>
+        /// <para>Queries a plug-in attachment.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -20111,7 +20127,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a plugin attachment.</para>
+        /// <para>Queries a plug-in attachment.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -20126,7 +20142,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a plugin attachment.</para>
+        /// <para>Queries a plug-in attachment.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -24046,7 +24062,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24111,7 +24127,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24176,7 +24192,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24206,7 +24222,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29211,7 +29227,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29269,7 +29285,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29327,7 +29343,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29346,7 +29362,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
+        /// <para>Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34849,7 +34865,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the impact of modifying a logical model.</para>
+        /// <para>Simulates the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34869,9 +34885,17 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {
@@ -34919,7 +34943,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the impact of modifying a logical model.</para>
+        /// <para>Simulates the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34939,9 +34963,17 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {
@@ -34989,7 +35021,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the impact of modifying a logical model.</para>
+        /// <para>Simulates the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35008,7 +35040,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Previews the impact of modifying a logical model.</para>
+        /// <para>Simulates the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35157,7 +35189,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35259,7 +35291,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35361,7 +35393,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35380,7 +35412,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41964,9 +41996,17 @@ namespace AlibabaCloud.SDK.APIG20240327
                 query["expectedRevision"] = request.ExpectedRevision;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {
@@ -42044,9 +42084,17 @@ namespace AlibabaCloud.SDK.APIG20240327
                 query["expectedRevision"] = request.ExpectedRevision;
             }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BillingMode))
+            {
+                body["billingMode"] = request.BillingMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CallStrategy))
             {
                 body["callStrategy"] = request.CallStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Credit))
+            {
+                body["credit"] = request.Credit;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FallbackTargets))
             {

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the plugin mount point. This parameter is not enabled.</para>
+        /// <para>The plugin mount point type. This parameter is not enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GatewayRoute</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceType { get; set; }
 
         /// <summary>
-        /// <para>The types of mount points. Separate multiple values with commas.</para>
+        /// <para>The mount point types. Separate multiple values with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GatewayRoute</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string PluginId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return parent resource mounts.&gt;Notice: When this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></para>
+        /// <para>Specifies whether to return parent resource mounts.&gt;Notice: If this parameter is set to true, it must be used together with a single value of attachResourceTypes. The single value must be GatewayRoute or Operation.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

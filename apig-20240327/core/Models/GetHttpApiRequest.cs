@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetHttpApiRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to expand independent policy configurations. If this parameter is omitted or set to true, a full compatibility view is returned. If this parameter is set to false, policy-managed Model API token throttling returns policy references and optional read-only plug-in statuses, and the rule body can be retrieved by calling GetPolicy.</para>
+        /// <para>Specifies whether to expand independent policy configurations. If this parameter is omitted or set to true, a full compatibility view is returned. If this parameter is set to false, the policy-managed Model API token throttling returns policy references and optional read-only plug-in status. The rule body can be retrieved by calling GetPolicy.</para>
         /// </summary>
         [NameInMap("expandPolicyConfigs")]
         [Validation(Required=false)]

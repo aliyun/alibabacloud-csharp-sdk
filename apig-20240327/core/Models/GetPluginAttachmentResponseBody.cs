@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetPluginAttachmentResponseBodyData Data { get; set; }
         public class GetPluginAttachmentResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the plugin is enabled.</para>
+            /// <para>Indicates whether the plug-in is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public ParentResourceInfo ParentResourceInfo { get; set; }
 
             /// <summary>
-            /// <para>The ID of the plugin attachment.</para>
+            /// <para>The ID of the plug-in attachment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pa-d05f1tmm1hku195dd8j0</para>
@@ -68,14 +68,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string PluginAttachmentId { get; set; }
 
             /// <summary>
-            /// <para>The plugin class information.</para>
+            /// <para>The plug-in class information.</para>
             /// </summary>
             [NameInMap("pluginClassInfo")]
             [Validation(Required=false)]
             public PluginClassInfo PluginClassInfo { get; set; }
 
             /// <summary>
-            /// <para>The Base64-encoded content of the original plugin configuration.</para>
+            /// <para>The Base64-encoded content of the original plug-in configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cHJlcGVuZDoKLSByb2xlOiBzeXN0ZW0KICBjb250ZW50OiDor7fkvb/nlKjoi7Hor63lm57nrZTpl67popgKYXBwZW5kOgotIHJvbGU6IHVzZXIKICBjb250ZW50OiDmr4/mrKHlm57nrZTlrozpl67popjvvIzlsJ3or5Xov5vooYzlj43pl64K</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string PluginConfig { get; set; }
 
             /// <summary>
-            /// <para>The ID of the plugin.</para>
+            /// <para>The ID of the plug-in.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pl-cvo8ub6m1hkvgv03r3k0</para>

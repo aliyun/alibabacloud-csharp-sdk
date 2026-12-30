@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AuthConfig AuthConfig { get; set; }
 
         /// <summary>
-        /// <para>The API base path.</para>
+        /// <para>The base path of the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string BasePath { get; set; }
 
         /// <summary>
-        /// <para>The deployment status of API operations.</para>
+        /// <para>The publishing status of API operations.</para>
         /// </summary>
         [NameInMap("deployCntMap")]
         [Validation(Required=false)]
@@ -55,17 +55,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDeployConfig> DeployConfigs { get; set; }
 
         /// <summary>
-        /// <para>The API description.</para>
+        /// <para>The description of the API.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test API</para>
+        /// <para>Test-only API</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable authentication.</para>
+        /// <para>Specifies whether authentication is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -92,6 +92,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Alias { get; set; }
 
             /// <summary>
+            /// <para>The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ai-xxx</para>
+            /// </summary>
+            [NameInMap("apiInstanceId")]
+            [Validation(Required=false)]
+            public string ApiInstanceId { get; set; }
+
+            /// <summary>
             /// <para>The deployment scenario.</para>
             /// 
             /// <b>Example:</b>
@@ -112,11 +122,31 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string BackendType { get; set; }
 
             /// <summary>
+            /// <para>The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>apr-xxx</para>
+            /// </summary>
+            [NameInMap("currentRevisionId")]
+            [Validation(Required=false)]
+            public string CurrentRevisionId { get; set; }
+
+            /// <summary>
             /// <para>The custom domain name information.</para>
             /// </summary>
             [NameInMap("customDomains")]
             [Validation(Required=false)]
             public List<HttpApiDomainInfo> CustomDomains { get; set; }
+
+            /// <summary>
+            /// <para>The cause of the most recent deployment failure.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>service not found</para>
+            /// </summary>
+            [NameInMap("deployErrorMessage")]
+            [Validation(Required=false)]
+            public string DeployErrorMessage { get; set; }
 
             /// <summary>
             /// <para>The deployment status of the API in the current environment.</para>
@@ -139,7 +169,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string EnvironmentId { get; set; }
 
             /// <summary>
-            /// <para>The information about the gateway instance to which the current environment belongs.</para>
+            /// <para>The gateway instance information for the current environment.</para>
             /// </summary>
             [NameInMap("gatewayInfo")]
             [Validation(Required=false)]
@@ -188,7 +218,56 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The existing service configurations.</para>
+            /// <para>The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.</para>
+            /// </summary>
+            [NameInMap("publishedDomains")]
+            [Validation(Required=false)]
+            public List<HttpApiApiInfoEnvironmentsPublishedDomains> PublishedDomains { get; set; }
+            public class HttpApiApiInfoEnvironmentsPublishedDomains : TeaModel {
+                /// <summary>
+                /// <para>The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>d-xxx</para>
+                /// </summary>
+                [NameInMap("domainId")]
+                [Validation(Required=false)]
+                public string DomainId { get; set; }
+
+                /// <summary>
+                /// <para>The domain name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="http://www.example.com">www.example.com</a></para>
+                /// </summary>
+                [NameInMap("name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Internet</para>
+                /// </summary>
+                [NameInMap("networkType")]
+                [Validation(Required=false)]
+                public string NetworkType { get; set; }
+
+                /// <summary>
+                /// <para>The access protocol. Valid values: HTTP and HTTPS.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>HTTPS</para>
+                /// </summary>
+                [NameInMap("protocol")]
+                [Validation(Required=false)]
+                public string Protocol { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The existing service configuration.</para>
             /// </summary>
             [NameInMap("serviceConfigs")]
             [Validation(Required=false)]
@@ -205,7 +284,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string GatewayServiceId { get; set; }
 
                 /// <summary>
-                /// <para>The match condition.</para>
+                /// <para>The matching condition.</para>
                 /// </summary>
                 [NameInMap("match")]
                 [Validation(Required=false)]
@@ -323,7 +402,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</para>
+            /// <para>Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -355,7 +434,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string HttpApiId { get; set; }
 
         /// <summary>
-        /// <para>The HTTP Ingress API information.</para>
+        /// <para>The information about the HTTP Ingress API.</para>
         /// </summary>
         [NameInMap("ingressInfo")]
         [Validation(Required=false)]
@@ -381,7 +460,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The Ingress class to listen to.</para>
+            /// <para>The Ingress class to listen on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mse</para>
@@ -430,7 +509,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The watched namespace.</para>
+            /// <para>The namespace to watch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -489,7 +568,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The API versioning information.</para>
+        /// <para>The versioning information of the API.</para>
         /// </summary>
         [NameInMap("versionInfo")]
         [Validation(Required=false)]

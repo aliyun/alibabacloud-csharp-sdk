@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public QueryConsumerAuthorizationRulesResponseBodyData Data { get; set; }
         public class QueryConsumerAuthorizationRulesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of consumer rules.</para>
+            /// <para>The consumer rules.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<QueryConsumerAuthorizationRulesResponseBodyDataItems> Items { get; set; }
             public class QueryConsumerAuthorizationRulesResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The API details.</para>
+                /// <para>The API information.</para>
                 /// </summary>
                 [NameInMap("apiInfo")]
                 [Validation(Required=false)]
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ConsumerId { get; set; }
 
                 /// <summary>
-                /// <para>The consumer details.</para>
+                /// <para>The consumer information.</para>
                 /// </summary>
                 [NameInMap("consumerInfo")]
                 [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? CreateTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The publication status of the API in the current environment.</para>
+                /// <para>The publish status of the API in the current environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public EnvironmentInfo EnvironmentInfo { get; set; }
 
                 /// <summary>
-                /// <para>The expiration mode. Valid values: LongTerm and ShortTerm.</para>
+                /// <para>The expiration mode. Valid values: LongTerm, ShortTerm.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ShortTerm</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public GatewayInfo GatewayInfo { get; set; }
 
                 /// <summary>
-                /// <para>The principal type. Valid values: Consumer and ConsumerGroup.</para>
+                /// <para>The principal type. Valid values: Consumer, ConsumerGroup.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ConsumerGroup</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ResourceId { get; set; }
 
                 /// <summary>
-                /// <para>The resource details.</para>
+                /// <para>The resource information.</para>
                 /// </summary>
                 [NameInMap("resourceInfo")]
                 [Validation(Required=false)]
