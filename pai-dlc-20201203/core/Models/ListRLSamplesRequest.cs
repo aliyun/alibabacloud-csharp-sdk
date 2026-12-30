@@ -20,7 +20,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.</para>
+        /// <para>Filters evaluation reward events by global step. The value must be a non-negative integer. 0 is a valid value. This parameter can be specified together with Task. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12</para>
+        /// </summary>
+        [NameInMap("GlobalStep")]
+        [Validation(Required=false)]
+        public long? GlobalStep { get; set; }
+
+        /// <summary>
+        /// <para>The page number. Pages start from 1. This parameter must be provided together with PageSize. If neither is provided, the default values PageNumber=1 and PageSize=10 are used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.</para>
+        /// <para>The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value 10 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -50,7 +60,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>取值区分大小写。train 选择训练采样轨迹，eval 选择评估轨迹。省略或留空时返回两类轨迹。</para>
+        /// <para>Filters evaluation reward events by exact match of the full task path. The value can be up to 512 characters in length and cannot contain vertical lines or control characters. This parameter can be specified together with GlobalStep. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>math_opensource/train/cot/aime25</para>
+        /// </summary>
+        [NameInMap("Task")]
+        [Validation(Required=false)]
+        public string Task { get; set; }
+
+        /// <summary>
+        /// <para>The trajectory type. The value is case-sensitive. Set the value to train to select training sampling trajectories, or eval to select evaluation trajectories. If this parameter is omitted or left empty, both types of trajectories are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>train</para>

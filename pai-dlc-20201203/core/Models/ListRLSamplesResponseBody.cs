@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The actual page number returned. If pagination parameters are not specified, the default value 1 is used.</para>
+        /// <para>The actual page number. If pagination parameters are not provided, the default value 1 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The actual number of entries per page returned. If pagination parameters are not specified, the default value 10 is used.</para>
+        /// <para>The actual number of entries per page. If pagination parameters are not provided, the default value 10 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLSample> Samples { get; set; }
 
         /// <summary>
-        /// <para>The total number of trajectories within the query window before pagination. If Truncated is true, this value represents a lower bound rather than the exact total.</para>
+        /// <para>The total number of trajectories in the window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21596</para>

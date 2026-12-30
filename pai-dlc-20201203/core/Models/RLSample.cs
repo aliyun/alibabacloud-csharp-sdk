@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLSample : TeaModel {
         /// <summary>
+        /// <para>The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12</para>
+        /// </summary>
+        [NameInMap("GlobalStep")]
+        [Validation(Required=false)]
+        public string GlobalStep { get; set; }
+
+        /// <summary>
         /// <para>The detail of the latest event.</para>
         /// 
         /// <b>Example:</b>
@@ -60,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PromptUid { get; set; }
 
         /// <summary>
-        /// <para>The trajectory index (numeric string).</para>
+        /// <para>The trajectory index represented as a numeric string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -70,7 +80,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SampleIndex { get; set; }
 
         /// <summary>
-        /// <para>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.</para>
+        /// <para>Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>trained: Training is completed.</description></item>
+        /// <item><description>eval: Evaluation trajectory.</description></item>
+        /// <item><description>discarded: Discarded.</description></item>
+        /// <item><description>cancelled: Cancelled.
+        /// An empty string indicates that the terminal state is not yet recorded.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>trained</para>
@@ -80,7 +97,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TerminalState { get; set; }
 
         /// <summary>
-        /// <para>The number of event records associated with the trajectory.</para>
+        /// <para>The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
