@@ -18,6 +18,7 @@ namespace AlibabaCloud.SDK.AISC20260101
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "AISC";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
@@ -50,6 +51,30 @@ namespace AlibabaCloud.SDK.AISC20260101
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("aisc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -1749,6 +1774,10 @@ namespace AlibabaCloud.SDK.AISC20260101
             {
                 query["Vendor"] = request.Vendor;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -1862,6 +1891,10 @@ namespace AlibabaCloud.SDK.AISC20260101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
                 query["Vendor"] = request.Vendor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
+            {
+                query["WorkspaceId"] = request.WorkspaceId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

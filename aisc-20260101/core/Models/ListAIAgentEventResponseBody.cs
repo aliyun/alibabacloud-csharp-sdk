@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 {
     public class ListAIAgentEventResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of returned event information.</para>
+        /// <para>The list of returned events.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
             /// <summary>
             /// <para>The type of the risky asset. Valid values:</para>
-            /// <ol>
+            /// <list type="bullet">
             /// <item><description>rag</description></item>
             /// <item><description>internet</description></item>
             /// <item><description>datasets</description></item>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             /// <item><description>skill</description></item>
             /// <item><description>app</description></item>
             /// <item><description>identity</description></item>
-            /// </ol>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>tool</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             public string CheckTime { get; set; }
 
             /// <summary>
-            /// <para>The event processing time. The value is a UNIX timestamp in seconds.</para>
+            /// <para>The event handling time. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1763949968</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             /// <para>The risk description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The workflow does not have AI security guardrails enabled, which may lead to various risks such as compliance violations, prompt injection and bypass, and sensitive data leakage</para>
+            /// <para>The workflow does not have AI security guardrails enabled, which may lead to compliance violations, prompt injection and bypass, sensitive data leakage, and other risks</para>
             /// </summary>
             [NameInMap("RiskDesc")]
             [Validation(Required=false)]
@@ -203,13 +203,13 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
             /// <summary>
             /// <para>The event source. Valid values:</para>
-            /// <ol>
+            /// <list type="bullet">
             /// <item><description>cspm</description></item>
             /// <item><description>aiguard</description></item>
             /// <item><description>SASE</description></item>
             /// <item><description>SAS </description></item>
             /// <item><description>Agent-Runtime-Guard</description></item>
-            /// </ol>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>SASE</para>
@@ -220,13 +220,13 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
             /// <summary>
             /// <para>The status. Valid values:</para>
-            /// <ol>
-            /// <item><description>unhandled: Pending.</description></item>
-            /// <item><description>handling: Processing.</description></item>
-            /// <item><description>fixed: Fixed.</description></item>
-            /// <item><description>ignored: Ignored.</description></item>
-            /// <item><description>rescanned: Rescanned.</description></item>
-            /// </ol>
+            /// <list type="bullet">
+            /// <item><description>unhandled: pending</description></item>
+            /// <item><description>handling: processing</description></item>
+            /// <item><description>fixed: fixed</description></item>
+            /// <item><description>ignored: ignored</description></item>
+            /// <item><description>rescanned: rescanned</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>unhandled</para>
@@ -238,12 +238,12 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
             /// <summary>
             /// <para>The cloud asset vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>** DIFY**: DIFY.</description></item>
-            /// <item><description>** BAILIAN**: BAILIAN.</description></item>
-            /// <item><description>** VOLCAI**: VOLCAI.</description></item>
-            /// <item><description>** AGENTRUN**: AGENTRUN.</description></item>
-            /// <item><description>** PAI**: PAI.</description></item>
-            /// <item><description>** OpenClaw**: OpenClaw.</description></item>
+            /// <item><description>** DIFY**: DIFY</description></item>
+            /// <item><description>** BAILIAN**: BAILIAN</description></item>
+            /// <item><description>** VOLCAI**: VOLCAI</description></item>
+            /// <item><description>** AGENTRUN**: AGENTRUN</description></item>
+            /// <item><description>** PAI**: PAI</description></item>
+            /// <item><description>** OpenClaw**: OpenClaw</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

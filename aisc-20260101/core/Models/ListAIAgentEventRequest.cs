@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
         /// <summary>
         /// <para>The type of the agent asset. Valid values:</para>
-        /// <ol>
+        /// <list type="bullet">
         /// <item><description>rag</description></item>
         /// <item><description>internet</description></item>
         /// <item><description>datasets</description></item>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         /// <item><description>skill</description></item>
         /// <item><description>app</description></item>
         /// <item><description>identity</description></item>
-        /// </ol>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>identity</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The infrastructure instance ID.</para>
+        /// <para>The instance ID of the basic Settings.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-test</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         /// <summary>
         /// <para>The language of the notification message. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b> (default): Chinese.</description></item>
+        /// <item><description><b>zh</b>: Chinese. This is the default value.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -114,7 +114,11 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: asc for ascending order; desc for descending order.</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>asc: ascending order</description></item>
+        /// <item><description>desc: descending order</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -124,7 +128,7 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. Currently, only sorting by check time is supported.</para>
+        /// <para>The field by which to sort the results. Currently, only sorting by check time is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CheckTime</para>
@@ -144,7 +148,10 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account). You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>1460245082233792</para>
@@ -180,13 +187,13 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
         /// <summary>
         /// <para>The event source. Valid values:</para>
-        /// <ol>
+        /// <list type="bullet">
         /// <item><description>cspm</description></item>
         /// <item><description>aiguard</description></item>
         /// <item><description>SASE</description></item>
         /// <item><description>SAS </description></item>
         /// <item><description>Agent-Runtime-Guard</description></item>
-        /// </ol>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>CSPM</para>
@@ -197,13 +204,13 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
 
         /// <summary>
         /// <para>The event status. Valid values:</para>
-        /// <ol>
-        /// <item><description>unhandled: Pending.</description></item>
-        /// <item><description>handling: Processing.</description></item>
-        /// <item><description>fixed: Fixed.</description></item>
-        /// <item><description>ignored: Ignored.</description></item>
-        /// <item><description>rescanned: Rescanned.</description></item>
-        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>unhandled: pending</description></item>
+        /// <item><description>handling: processing</description></item>
+        /// <item><description>fixed: fixed</description></item>
+        /// <item><description>ignored: ignored</description></item>
+        /// <item><description>rescanned: rescanned</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>fixed</para>
@@ -222,12 +229,12 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         /// <summary>
         /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>** DIFY**: DIFY.</description></item>
-        /// <item><description>** BAILIAN**: BAILIAN.</description></item>
-        /// <item><description>** VOLCAI**: VOLCAI.</description></item>
-        /// <item><description>** AGENTRUN**: AGENTRUN.</description></item>
-        /// <item><description>** PAI**: PAI.</description></item>
-        /// <item><description>** OpenClaw**: OpenClaw.</description></item>
+        /// <item><description>** DIFY**: DIFY</description></item>
+        /// <item><description>** BAILIAN**: BAILIAN</description></item>
+        /// <item><description>** VOLCAI**: VOLCAI</description></item>
+        /// <item><description>** AGENTRUN**: AGENTRUN</description></item>
+        /// <item><description>** PAI**: PAI</description></item>
+        /// <item><description>** OpenClaw**: OpenClaw</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -236,6 +243,16 @@ namespace AlibabaCloud.SDK.AISC20260101.Models
         [NameInMap("Vendor")]
         [Validation(Required=false)]
         public string Vendor { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ws-0123456789abcdef</para>
+        /// </summary>
+        [NameInMap("WorkspaceId")]
+        [Validation(Required=false)]
+        public string WorkspaceId { get; set; }
 
     }
 
