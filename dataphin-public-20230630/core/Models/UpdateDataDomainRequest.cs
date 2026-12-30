@@ -61,6 +61,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? BizUnitId { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("ClearParent")]
+            [Validation(Required=false)]
+            public bool? ClearParent { get; set; }
+
+            /// <summary>
             /// <para>The data domain ID.</para>
             /// <para>This parameter is required.</para>
             /// 

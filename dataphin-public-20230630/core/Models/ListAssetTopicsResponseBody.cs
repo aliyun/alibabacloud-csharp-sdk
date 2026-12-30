@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListAssetTopicsResponseBodyData Data { get; set; }
         public class ListAssetTopicsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of topics.</para>
+            /// <para>The topic list.</para>
             /// </summary>
             [NameInMap("TopicList")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AssetType { get; set; }
 
                 /// <summary>
-                /// <para>The last modified time.</para>
+                /// <para>The last modification time. Format: YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-06-30 00:00:00</para>
@@ -74,13 +74,23 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The username.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>John</para>
+                    /// <para>Zhang San</para>
                     /// </summary>
                     [NameInMap("UserName")]
                     [Validation(Required=false)]
                     public string UserName { get; set; }
 
                 }
+
+                /// <summary>
+                /// <para>The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>DRAFT</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
 
                 /// <summary>
                 /// <para>The topic description.</para>
@@ -113,7 +123,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string TopicName { get; set; }
 
                 /// <summary>
-                /// <para>The visibility scope. Valid values: PUBLIC, SPECIFIED.</para>
+                /// <para>The visibility scope. Valid values: PUBLIC and SPECIFIED.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SPECIFIED</para>
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The username.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Jane</para>
+                    /// <para>Li Si</para>
                     /// </summary>
                     [NameInMap("UserName")]
                     [Validation(Required=false)]
@@ -183,7 +193,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The total number of records that match the query conditions.</para>
+            /// <para>The total number of records that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>-599403204152</para>
@@ -205,7 +215,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The details of the backend exception.</para>
+        /// <para>The backend exception details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>
@@ -225,7 +235,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

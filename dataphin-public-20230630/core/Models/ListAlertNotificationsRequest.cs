@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListAlertNotificationsRequestListQuery ListQuery { get; set; }
         public class ListAlertNotificationsRequestListQuery : TeaModel {
             /// <summary>
-            /// <para>The list of alert reasons.</para>
+            /// <para>The list of alert causes.</para>
             /// </summary>
             [NameInMap("AlertReasonList")]
             [Validation(Required=false)]

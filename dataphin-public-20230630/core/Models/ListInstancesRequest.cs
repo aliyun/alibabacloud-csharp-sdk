@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>The environment identifier. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>DEV: Development environment. </description></item>
-        /// <item><description>PROD (default): Production environment.</description></item>
+        /// <item><description>PROD: Production environment. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string BizType { get; set; }
 
             /// <summary>
-            /// <para>The business unit ID. Required when querying aggregate logical tables.</para>
+            /// <para>The business unit ID. This parameter is required when you query aggregate logical tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6232322111</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? BizUnitId { get; set; }
 
             /// <summary>
-            /// <para>The workflow ID.</para>
+            /// <para>The task flow ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1021</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string FlowId { get; set; }
 
             /// <summary>
-            /// <para>The end business date and time. The time format must match the partition format specified by the business unit.</para>
+            /// <para>The end business date and time. The time format must comply with the partition format specified by the business unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-05-31</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string MaxBizDate { get; set; }
 
             /// <summary>
-            /// <para>The maximum instance run time.</para>
+            /// <para>The maximum instance run time, in the YYYY-MM-DD format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-05-31</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string MaxRunDate { get; set; }
 
             /// <summary>
-            /// <para>The start business date and time. The time format must match the partition format specified by the business unit.</para>
+            /// <para>The start business date and time. The time format must comply with the partition format specified by the business unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-05-30</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string MinBizDate { get; set; }
 
             /// <summary>
-            /// <para>The minimum instance run time.</para>
+            /// <para>The minimum instance run time, in the YYYY-MM-DD format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-05-30</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? Page { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of records per page.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The priority. Valid values:</para>
+            /// <para>The priorities. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>HIGHEST</description></item>
             /// <item><description>HIGH</description></item>
@@ -171,11 +171,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <summary>
             /// <para>The run status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>INIT: Init.</description></item>
-            /// <item><description>WAIT_SUBMISSION: Waiting for submission.</description></item>
-            /// <item><description>WAIT_SCHEDULE: Waiting for schedule time.</description></item>
+            /// <item><description>INIT: Initialization.</description></item>
+            /// <item><description>WAIT_SUBMISSION: Waiting for commit.</description></item>
+            /// <item><description>WAIT_SCHEDULE: Waiting for the scheduling time.</description></item>
             /// <item><description>DISPATCH_BLOCKED: Throttled.</description></item>
-            /// <item><description>WAIT_RESOURCE: Waiting for schedule resource.</description></item>
+            /// <item><description>WAIT_RESOURCE: Waiting for scheduling resources.</description></item>
             /// <item><description>RUNNING: Running.</description></item>
             /// <item><description>SUCCESS: Succeeded.</description></item>
             /// <item><description>FAILED: Failed.</description></item>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public bool? SchedulePaused { get; set; }
 
             /// <summary>
-            /// <para>The scheduling period. Valid values:</para>
+            /// <para>The scheduling periods. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>YEARLY</description></item>
             /// <item><description>MONTHLY</description></item>
@@ -223,17 +223,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string ScheduleType { get; set; }
 
             /// <summary>
-            /// <para>Fuzzy match by node name or exact match by node ID.</para>
+            /// <para>The search text for fuzzy matching by node name or exact matching by node ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xx</para>
+            /// <para>example-node</para>
             /// </summary>
             [NameInMap("SearchText")]
             [Validation(Required=false)]
             public string SearchText { get; set; }
 
             /// <summary>
-            /// <para>The sub-business type. Valid values:</para>
+            /// <para>The sub-business types. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>MAX_COMPUTE_SQL</description></item>
             /// <item><description>HIVE_SQL</description></item>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<string> SubBizTypeList { get; set; }
 
             /// <summary>
-            /// <para>The node tag filter list. Each element is a numeric string of a node tag ID (such as &quot;123&quot;). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.</para>
+            /// <para>The task tag filter list. Elements are numeric strings of task tag IDs, such as &quot;123&quot;. Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.</para>
             /// </summary>
             [NameInMap("TagList")]
             [Validation(Required=false)]
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The operator user ID.</para>
+        /// <para>The operator ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

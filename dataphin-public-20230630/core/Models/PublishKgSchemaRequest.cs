@@ -46,16 +46,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies> DataAdjustmentPolicies { get; set; }
             public class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies : TeaModel {
                 /// <summary>
-                /// <para>The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.</para>
-                /// <para>This parameter is required.</para>
+                /// <para>The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.</para>
                 /// </summary>
                 [NameInMap("BackFillDefaultValuePolicy")]
                 [Validation(Required=false)]
                 public PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy BackFillDefaultValuePolicy { get; set; }
                 public class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy : TeaModel {
                     /// <summary>
-                    /// <para>The default value to be backfilled for the property.</para>
-                    /// <para>This parameter is required.</para>
+                    /// <para>The default value of the property to be backfilled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>123</para>
@@ -66,7 +64,6 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 
                     /// <summary>
                     /// <para>The property code.</para>
-                    /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>name</para>
@@ -78,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).</para>
+                /// <para>The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -89,8 +86,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string PolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).</para>
-                /// <para>This parameter is required.</para>
+                /// <para>The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ENTITY</para>
@@ -100,8 +96,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The code of the entity type or relationship type.</para>
-                /// <para>This parameter is required.</para>
+                /// <para>The code of the entity type or relation type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Product</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public GetAssetAttributesResponseBodyData Data { get; set; }
         public class GetAssetAttributesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of asset properties.</para>
+            /// <para>The list of asset attributes.</para>
             /// </summary>
             [NameInMap("AssetAttributeList")]
             [Validation(Required=false)]
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AssetType { get; set; }
 
                 /// <summary>
-                /// <para>The list of property values.</para>
+                /// <para>The list of attribute values.</para>
                 /// </summary>
                 [NameInMap("AttributeList")]
                 [Validation(Required=false)]
                 public List<GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList> AttributeList { get; set; }
                 public class GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList : TeaModel {
                     /// <summary>
-                    /// <para>The property code.</para>
+                    /// <para>The attribute code.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>data_level</para>
@@ -71,24 +71,24 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string AttributeCode { get; set; }
 
                     /// <summary>
-                    /// <para>The display name of the property.</para>
+                    /// <para>The display name of the attribute.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Data Level</para>
+                    /// <para>Data level</para>
                     /// </summary>
                     [NameInMap("AttributeName")]
                     [Validation(Required=false)]
                     public string AttributeName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the property is required.</para>
+                    /// <para>Indicates whether the attribute is required.</para>
                     /// </summary>
                     [NameInMap("Required")]
                     [Validation(Required=false)]
                     public bool? Required { get; set; }
 
                     /// <summary>
-                    /// <para>The list of property values.</para>
+                    /// <para>The list of attribute values.</para>
                     /// </summary>
                     [NameInMap("Values")]
                     [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Guid { get; set; }
 
                 /// <summary>
-                /// <para>The last modified time, in the format of yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>The last modified time, in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-06-01 10:30:00</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The details of the backend exception.</para>
+        /// <para>The backend exception details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

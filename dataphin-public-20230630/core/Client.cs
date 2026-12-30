@@ -18,12 +18,37 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "dataphin-public";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("dataphin-public", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -18158,7 +18183,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.</para>
+        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18220,7 +18245,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.</para>
+        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18282,7 +18307,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.</para>
+        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18300,7 +18325,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.</para>
+        /// <para>Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lakehouse table format.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19838,7 +19863,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries asset property values. Online version: v6.3.0.</para>
+        /// <para>Queries the attribute values of assets. Available since v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -19896,7 +19921,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries asset property values. Online version: v6.3.0.</para>
+        /// <para>Queries the attribute values of assets. Available since v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -19954,7 +19979,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries asset property values. Online version: v6.3.0.</para>
+        /// <para>Queries the attribute values of assets. Available since v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19972,7 +19997,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries asset property values. Online version: v6.3.0.</para>
+        /// <para>Queries the attribute values of assets. Available since v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24150,7 +24175,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the summary of API error impacts.</para>
+        /// <para>Retrieves a summary of API exception impacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24208,7 +24233,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the summary of API error impacts.</para>
+        /// <para>Retrieves a summary of API exception impacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24266,7 +24291,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the summary of API error impacts.</para>
+        /// <para>Retrieves a summary of API exception impacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24284,7 +24309,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the summary of API error impacts.</para>
+        /// <para>Retrieves a summary of API exception impacts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40258,7 +40283,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants resource permissions to users.</para>
+        /// <para>Grants permissions to users for resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -40316,7 +40341,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants resource permissions to users.</para>
+        /// <para>Grants permissions to users for resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -40374,7 +40399,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants resource permissions to users.</para>
+        /// <para>Grants permissions to users for resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40392,7 +40417,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Grants resource permissions to users.</para>
+        /// <para>Grants permissions to users for resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41002,7 +41027,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries multiple push records based on conditions.</para>
+        /// <para>Queries multiple push records based on a conditional query.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41060,7 +41085,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries multiple push records based on conditions.</para>
+        /// <para>Queries multiple push records based on a conditional query.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41118,7 +41143,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries multiple push records based on conditions.</para>
+        /// <para>Queries multiple push records based on a conditional query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41136,7 +41161,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries multiple push records based on conditions.</para>
+        /// <para>Queries multiple push records based on a conditional query.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41478,7 +41503,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the published folder list under a specified asset topic. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published directories under a specified asset topic. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41536,7 +41561,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the published folder list under a specified asset topic. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published directories under a specified asset topic. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41594,7 +41619,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the published folder list under a specified asset topic. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published directories under a specified asset topic. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41612,7 +41637,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the published folder list under a specified asset topic. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published directories under a specified asset topic. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41630,7 +41655,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of published asset listing topics. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published asset listing topics. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41688,7 +41713,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of published asset listing topics. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published asset listing topics. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -41746,7 +41771,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of published asset listing topics. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published asset listing topics. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41764,7 +41789,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of published asset listing topics. Online version: v6.3.0.</para>
+        /// <para>Queries the list of published asset listing topics. Release version: v6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43354,7 +43379,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of compute sources.</para>
+        /// <para>Queries the list of compute sources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -43412,7 +43437,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of compute sources.</para>
+        /// <para>Queries the list of compute sources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -43470,7 +43495,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of compute sources.</para>
+        /// <para>Queries the list of compute sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43488,7 +43513,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of compute sources.</para>
+        /// <para>Queries the list of compute sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55814,7 +55839,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a graph model. The online version is v6.2.0.</para>
+        /// <para>Publishes a graph model. The online version number is v6.2.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -55876,7 +55901,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a graph model. The online version is v6.2.0.</para>
+        /// <para>Publishes a graph model. The online version number is v6.2.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -55938,7 +55963,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a graph model. The online version is v6.2.0.</para>
+        /// <para>Publishes a graph model. The online version number is v6.2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55956,7 +55981,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a graph model. The online version is v6.2.0.</para>
+        /// <para>Publishes a graph model. The online version number is v6.2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -62018,7 +62043,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates asset property values. Online version: v6.3.0.</para>
+        /// <para>Updates the attribute values of assets. Available since version 6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -62076,7 +62101,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates asset property values. Online version: v6.3.0.</para>
+        /// <para>Updates the attribute values of assets. Available since version 6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -62134,7 +62159,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates asset property values. Online version: v6.3.0.</para>
+        /// <para>Updates the attribute values of assets. Available since version 6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -62152,7 +62177,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates asset property values. Online version: v6.3.0.</para>
+        /// <para>Updates the attribute values of assets. Available since version 6.3.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63165,6 +63190,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <para>Updates a business entity.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// UpdateBizEntityRequest
         /// </param>
@@ -63222,6 +63252,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <summary>
         /// <para>Updates a business entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// UpdateBizEntityRequest
@@ -63281,6 +63316,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <para>Updates a business entity.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateBizEntityRequest
         /// </param>
@@ -63298,6 +63338,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <summary>
         /// <para>Updates a business entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateBizEntityRequest
@@ -64305,6 +64350,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <para>Updates a data domain.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// UpdateDataDomainRequest
         /// </param>
@@ -64362,6 +64412,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <summary>
         /// <para>Updates a data domain.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// UpdateDataDomainRequest
@@ -64421,6 +64476,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <para>Updates a data domain.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateDataDomainRequest
         /// </param>
@@ -64438,6 +64498,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         /// <summary>
         /// <para>Updates a data domain.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateDataDomainRequest
@@ -67626,6 +67691,474 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdatePipelineByAsyncWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+        /// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.</description></item>
+        /// <item><description>You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;AsyncId&quot;: 56789
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and change the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass {&quot;paused&quot;:true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+        /// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePipelineIncrementallyByAsyncRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyByAsyncResponse
+        /// </returns>
+        public UpdatePipelineIncrementallyByAsyncResponse UpdatePipelineIncrementallyByAsyncWithOptions(UpdatePipelineIncrementallyByAsyncRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePipelineIncrementallyByAsyncShrinkRequest request = new UpdatePipelineIncrementallyByAsyncShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UpdateCommand))
+            {
+                request.UpdateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, "UpdateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateCommandShrink))
+            {
+                body["UpdateCommand"] = request.UpdateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePipelineIncrementallyByAsync",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePipelineIncrementallyByAsyncResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+        /// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.</description></item>
+        /// <item><description>You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;AsyncId&quot;: 56789
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and change the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass {&quot;paused&quot;:true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+        /// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePipelineIncrementallyByAsyncRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyByAsyncResponse
+        /// </returns>
+        public async Task<UpdatePipelineIncrementallyByAsyncResponse> UpdatePipelineIncrementallyByAsyncWithOptionsAsync(UpdatePipelineIncrementallyByAsyncRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePipelineIncrementallyByAsyncShrinkRequest request = new UpdatePipelineIncrementallyByAsyncShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UpdateCommand))
+            {
+                request.UpdateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, "UpdateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateCommandShrink))
+            {
+                body["UpdateCommand"] = request.UpdateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePipelineIncrementallyByAsync",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePipelineIncrementallyByAsyncResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+        /// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.</description></item>
+        /// <item><description>You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;AsyncId&quot;: 56789
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and change the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass {&quot;paused&quot;:true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+        /// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdatePipelineIncrementallyByAsyncRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyByAsyncResponse
+        /// </returns>
+        public UpdatePipelineIncrementallyByAsyncResponse UpdatePipelineIncrementallyByAsync(UpdatePipelineIncrementallyByAsyncRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdatePipelineIncrementallyByAsyncWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the configuration of a specified task asynchronously and returns an asynchronous operation ID. Use GetPipelineAsyncResult to query the final processing result.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+        /// This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.</description></item>
+        /// <item><description>You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;AsyncId&quot;: 56789
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and change the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass {&quot;paused&quot;:true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+        /// The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdatePipelineIncrementallyByAsyncRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyByAsyncResponse
+        /// </returns>
+        public async Task<UpdatePipelineIncrementallyByAsyncResponse> UpdatePipelineIncrementallyByAsyncAsync(UpdatePipelineIncrementallyByAsyncRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdatePipelineIncrementallyByAsyncWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

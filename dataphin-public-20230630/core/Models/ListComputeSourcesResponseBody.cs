@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListComputeSourcesResponseBodyPageResult PageResult { get; set; }
         public class ListComputeSourcesResponseBodyPageResult : TeaModel {
             /// <summary>
-            /// <para>The paginated list of compute sources.</para>
+            /// <para>The list of compute sources.</para>
             /// </summary>
             [NameInMap("ComputeSourceList")]
             [Validation(Required=false)]
@@ -79,6 +79,35 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 [NameInMap("BindProjectName")]
                 [Validation(Required=false)]
                 public string BindProjectName { get; set; }
+
+                /// <summary>
+                /// <para>The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.</para>
+                /// </summary>
+                [NameInMap("ConfigList")]
+                [Validation(Required=false)]
+                public List<ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList> ConfigList { get; set; }
+                public class ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList : TeaModel {
+                    /// <summary>
+                    /// <para>The name of the configuration item.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>database</para>
+                    /// </summary>
+                    [NameInMap("Key")]
+                    [Validation(Required=false)]
+                    public string Key { get; set; }
+
+                    /// <summary>
+                    /// <para>The value of the configuration item.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>analytics</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
 
                 /// <summary>
                 /// <para>The creator.</para>
@@ -193,7 +222,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>68</para>

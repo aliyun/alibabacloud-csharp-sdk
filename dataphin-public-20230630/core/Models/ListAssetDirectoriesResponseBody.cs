@@ -20,31 +20,31 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The paginated result of asset topic folders.</para>
+        /// <para>The paged results of asset topic directories.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListAssetDirectoriesResponseBodyData Data { get; set; }
         public class ListAssetDirectoriesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The folder list.</para>
+            /// <para>The directory list.</para>
             /// </summary>
             [NameInMap("DirectoryList")]
             [Validation(Required=false)]
             public List<ListAssetDirectoriesResponseBodyDataDirectoryList> DirectoryList { get; set; }
             public class ListAssetDirectoriesResponseBodyDataDirectoryList : TeaModel {
                 /// <summary>
-                /// <para>The folder description.</para>
+                /// <para>The directory description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Core metrics asset folder</para>
+                /// <para>Core metric asset directory</para>
                 /// </summary>
                 [NameInMap("DirectoryDescription")]
                 [Validation(Required=false)]
                 public string DirectoryDescription { get; set; }
 
                 /// <summary>
-                /// <para>The folder ID.</para>
+                /// <para>The directory ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8223183275</para>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? DirectoryId { get; set; }
 
                 /// <summary>
-                /// <para>The folder name.</para>
+                /// <para>The directory name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Core Metrics</para>
+                /// <para>Core metrics</para>
                 /// </summary>
                 [NameInMap("DirectoryName")]
                 [Validation(Required=false)]
@@ -74,28 +74,28 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string FullPath { get; set; }
 
                 /// <summary>
-                /// <para>The ID path from the top level to the current folder.</para>
+                /// <para>The ID path from the top level to the current directory.</para>
                 /// </summary>
                 [NameInMap("FullPathIds")]
                 [Validation(Required=false)]
                 public List<long?> FullPathIds { get; set; }
 
                 /// <summary>
-                /// <para>The name path from the top level to the current folder.</para>
+                /// <para>The name path from the top level to the current directory.</para>
                 /// </summary>
                 [NameInMap("FullPathNames")]
                 [Validation(Required=false)]
                 public List<string> FullPathNames { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether published direct child folders exist.</para>
+                /// <para>Indicates whether published direct child directories exist.</para>
                 /// </summary>
                 [NameInMap("HasChildren")]
                 [Validation(Required=false)]
                 public bool? HasChildren { get; set; }
 
                 /// <summary>
-                /// <para>The absolute level of the folder.</para>
+                /// <para>The absolute level of the directory.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7120213</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The username.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>John</para>
+                    /// <para>Zhang San</para>
                     /// </summary>
                     [NameInMap("UserName")]
                     [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The last modified time.</para>
+                /// <para>The last modification time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-06-30 00:00:00</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The parent folder ID.</para>
+                /// <para>The parent directory ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>-292276281678</para>
@@ -176,7 +176,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string TopicName { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that match the conditions.</para>
+            /// <para>The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>DRAFT</para>
+            /// </summary>
+            [NameInMap("TopicStatus")]
+            [Validation(Required=false)]
+            public string TopicStatus { get; set; }
+
+            /// <summary>
+            /// <para>The total number of records that meet the specified conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>-165955346599</para>
@@ -218,7 +228,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

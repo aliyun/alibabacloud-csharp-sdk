@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public UpdateBatchTaskResponseBodyUpdateResult UpdateResult { get; set; }
         public class UpdateBatchTaskResponseBodyUpdateResult : TeaModel {
             /// <summary>
-            /// <para>The ID of the node in the task directory tree.</para>
+            /// <para>The ID of the task directory tree node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12113111</para>

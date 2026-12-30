@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The code template version number.</para>
+            /// <para>The version number of the code template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? CodeTemplateVersion { get; set; }
 
             /// <summary>
-            /// <para>The comment for the submit operation.</para>
+            /// <para>The comment for the submission operation.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -71,14 +71,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The conditional scheduling configuration. If this parameter is not specified, the current configuration is retained. If Enable is set to false, conditional scheduling is disabled and the original conditions are cleared. This parameter is supported only for periodic tasks.</para>
+            /// <para>The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the existing conditions are cleared. This parameter is supported only for periodic nodes.</para>
             /// </summary>
             [NameInMap("ConditionScheduleConfig")]
             [Validation(Required=false)]
             public SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig ConditionScheduleConfig { get; set; }
             public class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If this parameter is set to false, conditional scheduling is disabled and the previous configuration is cleared.</para>
+                /// <para>Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If you set this parameter to false, conditional scheduling is disabled and the existing configuration is cleared.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -88,14 +88,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the previous conditions.</para>
+                /// <para>The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the existing conditions.</para>
                 /// </summary>
                 [NameInMap("ParamList")]
                 [Validation(Required=false)]
                 public List<SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList> ParamList { get; set; }
                 public class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList : TeaModel {
                     /// <summary>
-                    /// <para>The condition name.</para>
+                    /// <para>The name of the condition.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>workday</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ConditionName { get; set; }
 
                     /// <summary>
-                    /// <para>The cron expression used after a condition is matched.</para>
+                    /// <para>The CRON expression used after a condition is matched.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0 0 5 * * ?</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public bool? FollowScheduleParam { get; set; }
 
                     /// <summary>
-                    /// <para>The scheduling status used after a condition is matched. Valid values:</para>
+                    /// <para>The scheduling status after a condition is matched. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>1: Normal.</description></item>
                     /// <item><description>2: Paused.</description></item>
@@ -204,14 +204,24 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string CronExpression { get; set; }
 
             /// <summary>
-            /// <para>The custom scheduling interval configuration.</para>
+            /// <para>Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when this parameter is explicitly set to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("CustomCronExpression")]
+            [Validation(Required=false)]
+            public bool? CustomCronExpression { get; set; }
+
+            /// <summary>
+            /// <para>The custom schedule interval configuration.</para>
             /// </summary>
             [NameInMap("CustomScheduleConfig")]
             [Validation(Required=false)]
             public SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig CustomScheduleConfig { get; set; }
             public class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig : TeaModel {
                 /// <summary>
-                /// <para>The end time in the HH:mm format.</para>
+                /// <para>The end time. Format: HH:mm.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -235,8 +245,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <summary>
                 /// <para>The interval unit. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>MINUTE: Minutes.</description></item>
-                /// <item><description>HOUR: Hours.</description></item>
+                /// <item><description>MINUTE: Minute.</description></item>
+                /// <item><description>HOUR: Hour.</description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -248,14 +258,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string IntervalUnit { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling period. Valid values:</para>
+                /// <para>The schedule period. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>YEARLY: Yearly.</description></item>
-                /// <item><description>MONTHLY: Monthly.</description></item>
-                /// <item><description>WEEKLY: Weekly.</description></item>
-                /// <item><description>DAILY: Daily.</description></item>
-                /// <item><description>HOURLY: Hourly.</description></item>
-                /// <item><description>MINUTELY: Minutely.</description></item>
+                /// <item><description>YEARLY: Year.</description></item>
+                /// <item><description>MONTHLY: Month.</description></item>
+                /// <item><description>WEEKLY: Week.</description></item>
+                /// <item><description>DAILY: Day.</description></item>
+                /// <item><description>HOURLY: Hour.</description></item>
+                /// <item><description>MINUTELY: Minute.</description></item>
                 /// </list>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -267,7 +277,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string SchedulePeriod { get; set; }
 
                 /// <summary>
-                /// <para>The start time in the HH:mm format.</para>
+                /// <para>The start time. Format: HH:mm.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -280,7 +290,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The task execution engine. For Python tasks, valid values:</para>
+            /// <para>The execution engine of the task. For example, for Python tasks:</para>
             /// <list type="bullet">
             /// <item><description>PYTHON2_7</description></item>
             /// <item><description>PYTHON3_7</description></item>
@@ -302,7 +312,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig ExecuteRerunConfig { get; set; }
             public class SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig : TeaModel {
                 /// <summary>
-                /// <para>The custom retry interval for failures.</para>
+                /// <para>The custom retry interval upon failure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -312,7 +322,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string CustomRerunInterval { get; set; }
 
                 /// <summary>
-                /// <para>The custom number of retries for failures.</para>
+                /// <para>The custom number of retries upon failure.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -363,7 +373,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The ID of the node in the task directory tree.</para>
+            /// <para>The node ID in the task directory tree.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -437,14 +447,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string OfflineCodeTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The list of offline code template parameters.</para>
+            /// <para>The list of parameters for the offline code template.</para>
             /// </summary>
             [NameInMap("OfflineCodeTemplateParams")]
             [Validation(Required=false)]
             public List<SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams> OfflineCodeTemplateParams { get; set; }
             public class SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams : TeaModel {
                 /// <summary>
-                /// <para>The parameter description.</para>
+                /// <para>The description of the parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Parameter description</para>
@@ -454,14 +464,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether encryption is enabled.</para>
+                /// <para>Specifies whether to encrypt the parameter.</para>
                 /// </summary>
                 [NameInMap("EncryptEnabled")]
                 [Validation(Required=false)]
                 public bool? EncryptEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The parameter key.</para>
+                /// <para>The key of the parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>paramKey</para>
@@ -514,7 +524,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.</para>
+            /// <para>The scheduling priority of the task. Valid values: 1 to 9. A larger value indicates a lower priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -524,7 +534,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The ID of the project to which the node belongs.</para>
+            /// <para>The ID of the project to which the task belongs.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -535,21 +545,21 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The list of Python third-party packages on which the node depends.</para>
+            /// <para>The Python third-party packages that the task depends on.</para>
             /// </summary>
             [NameInMap("PythonModuleList")]
             [Validation(Required=false)]
             public List<string> PythonModuleList { get; set; }
 
             /// <summary>
-            /// <para>The list of referenced resources. Each element is a resource name. If this parameter is not specified, the resource references of the original node are used. If a list is specified, the existing references are completely replaced. An empty list clears all references.</para>
+            /// <para>The list of referenced resources. Each element is a resource name. If this parameter is not specified, the existing resource references of the node are used. If a list is passed, the existing references are completely replaced. An empty list clears all references.</para>
             /// </summary>
             [NameInMap("ResourceReferenceList")]
             [Validation(Required=false)]
             public List<string> ResourceReferenceList { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.</para>
+            /// <para>Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -559,14 +569,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public bool? RetryOnTimeoutEnable { get; set; }
 
             /// <summary>
-            /// <para>The scheduling period. Valid values:</para>
+            /// <para>The schedule period. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>YEARLY: yearly</description></item>
-            /// <item><description>MONTHLY: monthly</description></item>
-            /// <item><description>WEEKLY: weekly</description></item>
-            /// <item><description>DAILY: daily</description></item>
-            /// <item><description>HOURLY: hourly</description></item>
-            /// <item><description>MINUTELY: minutely</description></item>
+            /// <item><description>YEARLY: Year.</description></item>
+            /// <item><description>MONTHLY: Month.</description></item>
+            /// <item><description>WEEKLY: Week.</description></item>
+            /// <item><description>DAILY: Day.</description></item>
+            /// <item><description>HOURLY: Hour.</description></item>
+            /// <item><description>MINUTELY: Minute.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -577,7 +587,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string SchedulePeriod { get; set; }
 
             /// <summary>
-            /// <para>The basic scheduling template. If this parameter is not specified, the current template is retained. An empty object unbinds the template. This parameter is supported only for periodic nodes.</para>
+            /// <para>The basic scheduling template. If this parameter is not specified, the current configuration is retained. If an empty object is passed, the binding is removed. This parameter is supported only for periodic tasks.</para>
             /// </summary>
             [NameInMap("ScheduleTemplate")]
             [Validation(Required=false)]
@@ -603,7 +613,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public SubmitBatchTaskRequestSubmitCommandSparkClientInfo SparkClientInfo { get; set; }
             public class SubmitBatchTaskRequestSubmitCommandSparkClientInfo : TeaModel {
                 /// <summary>
-                /// <para>The version name of the Spark client.</para>
+                /// <para>The name of the Spark client version.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -616,7 +626,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to enable dynamic resources for Spark. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.</para>
+            /// <para>The switch for Spark dynamic resources. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -626,7 +636,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public bool? SparkDynamicResourceSwitch { get; set; }
 
             /// <summary>
-            /// <para>The effective scope of the Spark resource configuration. ONLY_PROD indicates the production environment only. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the node is retained.</para>
+            /// <para>The effective scope of the Spark resource configuration. ONLY_PROD indicates only the production environment. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the task is retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ONLY_PROD</para>
@@ -636,7 +646,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string SparkResourceEffectScope { get; set; }
 
             /// <summary>
-            /// <para>The Spark SQL resource configurations. The key is the configuration item name, and the value is a string. If this parameter is not specified, the current configurations of the node are retained. An empty map clears all configurations.</para>
+            /// <para>The Spark SQL resource configuration. The key is the configuration item name and the value is a string. If this parameter is not specified, the existing configuration of the node is retained. If an empty map is passed, the configuration is cleared.</para>
             /// </summary>
             [NameInMap("SparkSqlResourceConfigMap")]
             [Validation(Required=false)]
@@ -669,10 +679,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The dependency period type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>CURRENT_PERIOD: current period</description></item>
-                    /// <item><description>LAST_PERIOD: last period</description></item>
-                    /// <item><description>LAST_N_PERIOD: last N days</description></item>
-                    /// <item><description>LAST_24_HOUR: last 24 hours</description></item>
+                    /// <item><description>CURRENT_PERIOD: Current period.</description></item>
+                    /// <item><description>LAST_PERIOD: Last period.</description></item>
+                    /// <item><description>LAST_N_PERIOD: Last N days.</description></item>
+                    /// <item><description>LAST_24_HOUR: Last 24 hours.</description></item>
                     /// </list>
                     /// <para>This parameter is required.</para>
                     /// 
@@ -688,10 +698,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <summary>
                 /// <para>The dependency strategy. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ALL: all</description></item>
-                /// <item><description>FIRST: first</description></item>
-                /// <item><description>LAST: last</description></item>
-                /// <item><description>NEAR: nearest</description></item>
+                /// <item><description>ALL: All.</description></item>
+                /// <item><description>FIRST: First.</description></item>
+                /// <item><description>LAST: Last.</description></item>
+                /// <item><description>NEAR: Nearest.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -711,8 +721,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <summary>
                 /// <para>The upstream dependency node type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PHYSICAL: physical node</description></item>
-                /// <item><description>LOGICAL: logical table dependency</description></item>
+                /// <item><description>PHYSICAL: Physical node.</description></item>
+                /// <item><description>LOGICAL: Logical table dependency.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -723,7 +733,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string NodeType { get; set; }
 
                 /// <summary>
-                /// <para>The period difference. A value of 0 indicates a dependency on the same period. A positive value indicates a dependency on the previous N periods.</para>
+                /// <para>The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public List<CheckResourcePermissionResponseBodyResourcePermissionList> ResourcePermissionList { get; set; }
         public class CheckResourcePermissionResponseBodyResourcePermissionList : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the user has the specified resource permissions.</para>
+            /// <para>Indicates whether the user has the specified resource permission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

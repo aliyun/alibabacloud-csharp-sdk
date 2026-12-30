@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListAssetTopicsRequestListQuery ListQuery { get; set; }
         public class ListAssetTopicsRequestListQuery : TeaModel {
             /// <summary>
-            /// <para>The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.</para>
+            /// <para>The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The keyword for the topic name. Maximum length: 256 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Core Metrics</para>
+            /// <para>Core metrics</para>
             /// </summary>
             [NameInMap("Keyword")]
             [Validation(Required=false)]
@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("PageSize")]
             [Validation(Required=false)]
             public int? PageSize { get; set; }
+
+            /// <summary>
+            /// <para>The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>DRAFT</para>
+            /// </summary>
+            [NameInMap("Status")]
+            [Validation(Required=false)]
+            public string Status { get; set; }
 
         }
 

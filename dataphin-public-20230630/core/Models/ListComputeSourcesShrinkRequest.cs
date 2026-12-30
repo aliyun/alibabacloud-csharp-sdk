@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListComputeSourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The query conditions.</para>
+        /// <para>The search criteria.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ListQuery")]

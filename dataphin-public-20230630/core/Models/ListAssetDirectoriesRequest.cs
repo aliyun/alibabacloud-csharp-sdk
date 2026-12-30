@@ -18,10 +18,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListAssetDirectoriesRequestListQuery ListQuery { get; set; }
         public class ListAssetDirectoriesRequestListQuery : TeaModel {
             /// <summary>
-            /// <para>The folder name keyword. Maximum length: 128 characters.</para>
+            /// <para>The keyword for the directory name. Maximum length: 128 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Core Metrics</para>
+            /// <para>Core metrics</para>
             /// </summary>
             [NameInMap("Keyword")]
             [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The parent folder ID. This parameter takes effect only in browse mode.</para>
+            /// <para>The ID of the parent directory. This parameter takes effect only in browse mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>466096149777</para>
@@ -66,6 +66,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("ParentDirectoryId")]
             [Validation(Required=false)]
             public long? ParentDirectoryId { get; set; }
+
+            /// <summary>
+            /// <para>The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>NAME</para>
+            /// </summary>
+            [NameInMap("SearchScope")]
+            [Validation(Required=false)]
+            public string SearchScope { get; set; }
 
             /// <summary>
             /// <para>The topic ID.</para>
@@ -92,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operator user.</para>
+        /// <para>The operator user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

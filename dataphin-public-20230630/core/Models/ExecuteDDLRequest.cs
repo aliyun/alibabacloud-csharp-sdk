@@ -18,11 +18,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ExecuteDDLRequestContext Context { get; set; }
         public class ExecuteDDLRequestContext : TeaModel {
             /// <summary>
-            /// <para>The current operating environment. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>DEV: development environment.</description></item>
-            /// <item><description>PROD: production environment.</description></item>
-            /// </list>
+            /// <para>The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -72,14 +68,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Catalog { get; set; }
 
                 /// <summary>
-                /// <para>The data source category. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>DATA_SOURCE: physical data source.</description></item>
-                /// <item><description>PROJECT_COMPUTE_SOURCE: compute source bound to a project.</description></item>
-                /// <item><description>ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).</description></item>
-                /// <item><description>DATA_SET: dataset.</description></item>
-                /// </list>
-                /// <para>This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.</para>
+                /// <para>The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DATA_SOURCE</para>
@@ -89,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DsCategory { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.</para>
+                /// <para>The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -99,11 +88,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DsId { get; set; }
 
                 /// <summary>
-                /// <para>The environment. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>DEV: development environment.</description></item>
-                /// <item><description>PROD: production environment.</description></item>
-                /// </list>
+                /// <para>The environment. Valid values: DEV: development environment. PROD: production environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEV</para>
@@ -113,11 +98,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Env { get; set; }
 
                 /// <summary>
-                /// <para>The catalog type when DsCategory is set to ONE_CATALOG. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>COMPUTE_CLUSTER: compute cluster.</description></item>
-                /// <item><description>DATA_SOURCE: physical data source.</description></item>
-                /// </list>
+                /// <para>The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>COMPUTE_CLUSTER</para>
@@ -168,6 +149,26 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("DropTable")]
             [Validation(Required=false)]
             public bool? DropTable { get; set; }
+
+            /// <summary>
+            /// <para>The execution engine. Valid values: spark and hive.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>spark</para>
+            /// </summary>
+            [NameInMap("Engine")]
+            [Validation(Required=false)]
+            public string Engine { get; set; }
+
+            /// <summary>
+            /// <para>The lakehouse table format. Valid values: hudi, iceberg, and paimon.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>iceberg</para>
+            /// </summary>
+            [NameInMap("TableFormat")]
+            [Validation(Required=false)]
+            public string TableFormat { get; set; }
 
         }
 

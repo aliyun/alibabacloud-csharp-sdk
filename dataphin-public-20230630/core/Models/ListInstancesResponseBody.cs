@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. A value of OK indicates that the request was successful.</para>
+        /// <para>The error code. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The paginated result.</para>
+        /// <para>The pagination result.</para>
         /// </summary>
         [NameInMap("PageResult")]
         [Validation(Required=false)]
@@ -54,7 +54,27 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<ListInstancesResponseBodyPageResultData> Data { get; set; }
             public class ListInstancesResponseBodyPageResultData : TeaModel {
                 /// <summary>
-                /// <para>The business date.</para>
+                /// <para>The number of automatic retries by the system.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("AutoRetryTimes")]
+                [Validation(Required=false)]
+                public int? AutoRetryTimes { get; set; }
+
+                /// <summary>
+                /// <para>The name of the baseline to which the instance belongs.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[&quot;基线A&quot;]</para>
+                /// </summary>
+                [NameInMap("BelongBaselineName")]
+                [Validation(Required=false)]
+                public List<string> BelongBaselineName { get; set; }
+
+                /// <summary>
+                /// <para>The business date. The format is YYYY-MM-DD.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-05-30</para>
@@ -64,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string BizDate { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling time.</para>
+                /// <para>The scheduled time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-05-30 16:47:13</para>
@@ -74,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DueTime { get; set; }
 
                 /// <summary>
-                /// <para>The execution duration. Unit: seconds.</para>
+                /// <para>The execution duration, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60s</para>
@@ -87,21 +107,28 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The execution end time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-05-30 16:47:13</para>
+                /// <para>1767323105000</para>
                 /// </summary>
                 [NameInMap("EndExecuteTime")]
                 [Validation(Required=false)]
                 public long? EndExecuteTime { get; set; }
 
                 /// <summary>
-                /// <para>The extended node information, which contains properties specific to different business system instances, such as the fileId of a pipeline, whether a logical table uses hierarchy dimensions, mid node information, and instance output names.</para>
+                /// <para>The node extension information, which includes specific information for instances of different business systems, such as the file ID of a pipeline, whether a logical table is a hierarchy dimension, mid node information, and the instance output name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xx</para>
+                /// <para>{&quot;originalTaskTag&quot;:&quot;fileId=7879062140670328&quot;,&quot;env&quot;:&quot;prod&quot;,&quot;sop_output_name&quot;:[&quot;yn08zs2l6ak86ie53asam81k82cgm3x3&quot;],&quot;fileId&quot;:&quot;7879062140670328&quot;}</para>
                 /// </summary>
                 [NameInMap("ExtendInfo")]
                 [Validation(Required=false)]
                 public string ExtendInfo { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether a related baseline exists.</para>
+                /// </summary>
+                [NameInMap("HasRelatedBaseline")]
+                [Validation(Required=false)]
+                public bool? HasRelatedBaseline { get; set; }
 
                 /// <summary>
                 /// <para>The instance ID.</para>
@@ -112,6 +139,13 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 [NameInMap("Id")]
                 [Validation(Required=false)]
                 public string Id { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether the instance is a daily instance in a non-scheduling period.</para>
+                /// </summary>
+                [NameInMap("InNonSchedulePeriod")]
+                [Validation(Required=false)]
+                public bool? InNonSchedulePeriod { get; set; }
 
                 /// <summary>
                 /// <para>The sequence number of the hourly or minutely instance.</para>
@@ -131,17 +165,105 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public ListInstancesResponseBodyPageResultDataNodeInfo NodeInfo { get; set; }
                 public class ListInstancesResponseBodyPageResultDataNodeInfo : TeaModel {
                     /// <summary>
+                    /// <para>The business unit ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>123</para>
+                    /// </summary>
+                    [NameInMap("BizUnitId")]
+                    [Validation(Required=false)]
+                    public long? BizUnitId { get; set; }
+
+                    /// <summary>
                     /// <para>The business unit.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xx_test</para>
+                    /// <para>xx test</para>
                     /// </summary>
                     [NameInMap("BizUnitName")]
                     [Validation(Required=false)]
                     public string BizUnitName { get; set; }
 
                     /// <summary>
-                    /// <para>The creation time.</para>
+                    /// <para>The resource group information.</para>
+                    /// </summary>
+                    [NameInMap("BriefResourceGroupDto")]
+                    [Validation(Required=false)]
+                    public ListInstancesResponseBodyPageResultDataNodeInfoBriefResourceGroupDto BriefResourceGroupDto { get; set; }
+                    public class ListInstancesResponseBodyPageResultDataNodeInfoBriefResourceGroupDto : TeaModel {
+                        /// <summary>
+                        /// <para>The resource group ID.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>rg-123456</para>
+                        /// </summary>
+                        [NameInMap("Id")]
+                        [Validation(Required=false)]
+                        public string Id { get; set; }
+
+                        /// <summary>
+                        /// <para>The resource group name.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Default resource group</para>
+                        /// </summary>
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>The resource group status.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>NORMAL</para>
+                        /// </summary>
+                        [NameInMap("Status")]
+                        [Validation(Required=false)]
+                        public string Status { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The configured resource group information.</para>
+                    /// </summary>
+                    [NameInMap("ConfigBriefResourceGroupDto")]
+                    [Validation(Required=false)]
+                    public ListInstancesResponseBodyPageResultDataNodeInfoConfigBriefResourceGroupDto ConfigBriefResourceGroupDto { get; set; }
+                    public class ListInstancesResponseBodyPageResultDataNodeInfoConfigBriefResourceGroupDto : TeaModel {
+                        /// <summary>
+                        /// <para>The resource group ID.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>rg-123456</para>
+                        /// </summary>
+                        [NameInMap("Id")]
+                        [Validation(Required=false)]
+                        public string Id { get; set; }
+
+                        /// <summary>
+                        /// <para>The resource group name.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Default resource group</para>
+                        /// </summary>
+                        [NameInMap("Name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>The resource group status.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>NORMAL</para>
+                        /// </summary>
+                        [NameInMap("Status")]
+                        [Validation(Required=false)]
+                        public string Status { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The creation time in the YYYY-MM-DD HH:mm:ss format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2024-05-30 16:47:13</para>
@@ -171,7 +293,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The username.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx_test</para>
+                        /// <para>xx test</para>
                         /// </summary>
                         [NameInMap("Name")]
                         [Validation(Required=false)]
@@ -190,7 +312,36 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the node is a dry run.</para>
+                    /// <para>The directory configuration.</para>
+                    /// </summary>
+                    [NameInMap("DirectoryConfig")]
+                    [Validation(Required=false)]
+                    public ListInstancesResponseBodyPageResultDataNodeInfoDirectoryConfig DirectoryConfig { get; set; }
+                    public class ListInstancesResponseBodyPageResultDataNodeInfoDirectoryConfig : TeaModel {
+                        /// <summary>
+                        /// <para>The directory path.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>/Default directory</para>
+                        /// </summary>
+                        [NameInMap("Directory")]
+                        [Validation(Required=false)]
+                        public string Directory { get; set; }
+
+                        /// <summary>
+                        /// <para>The menu tree type, which is consistent with the enumeration defined in the resource subdomain.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>3</para>
+                        /// </summary>
+                        [NameInMap("TreeNodeCategory")]
+                        [Validation(Required=false)]
+                        public int? TreeNodeCategory { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>Specifies whether dry-run mode is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -210,7 +361,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string From { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the node has a development environment.</para>
+                    /// <para>Specifies whether the development environment is available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -220,7 +371,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public bool? HasDev { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the node has a production environment.</para>
+                    /// <para>Specifies whether the production environment is available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -228,6 +379,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     [NameInMap("HasProd")]
                     [Validation(Required=false)]
                     public bool? HasProd { get; set; }
+
+                    /// <summary>
+                    /// <para>HTTP path</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>/api/example</para>
+                    /// </summary>
+                    [NameInMap("HttpPath")]
+                    [Validation(Required=false)]
+                    public string HttpPath { get; set; }
 
                     /// <summary>
                     /// <para>The node ID.</para>
@@ -240,7 +401,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The modification time.</para>
+                    /// <para>The last modified time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2024-05-30 16:47:13</para>
@@ -250,7 +411,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string LastModifiedTime { get; set; }
 
                     /// <summary>
-                    /// <para>The modifier of the node.</para>
+                    /// <para>The modifier.</para>
                     /// </summary>
                     [NameInMap("Modifier")]
                     [Validation(Required=false)]
@@ -270,7 +431,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The username.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx_test</para>
+                        /// <para>xx test</para>
                         /// </summary>
                         [NameInMap("Name")]
                         [Validation(Required=false)]
@@ -282,11 +443,50 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The name of the node.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xx_test</para>
+                    /// <para>xx test</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
                     public string Name { get; set; }
+
+                    /// <summary>
+                    /// <para>The task tag list.</para>
+                    /// </summary>
+                    [NameInMap("NodeTaskTagList")]
+                    [Validation(Required=false)]
+                    public List<ListInstancesResponseBodyPageResultDataNodeInfoNodeTaskTagList> NodeTaskTagList { get; set; }
+                    public class ListInstancesResponseBodyPageResultDataNodeInfoNodeTaskTagList : TeaModel {
+                        /// <summary>
+                        /// <para>The tag ID.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>123</para>
+                        /// </summary>
+                        [NameInMap("TagId")]
+                        [Validation(Required=false)]
+                        public long? TagId { get; set; }
+
+                        /// <summary>
+                        /// <para>The task tag name.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Key task</para>
+                        /// </summary>
+                        [NameInMap("TaskTagName")]
+                        [Validation(Required=false)]
+                        public string TaskTagName { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The output table information.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[&quot;project.schema.table&quot;]</para>
+                    /// </summary>
+                    [NameInMap("OutputTables")]
+                    [Validation(Required=false)]
+                    public List<string> OutputTables { get; set; }
 
                     /// <summary>
                     /// <para>The owner.</para>
@@ -309,7 +509,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The username.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx_test</para>
+                        /// <para>xx test</para>
                         /// </summary>
                         [NameInMap("Name")]
                         [Validation(Required=false)]
@@ -318,7 +518,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     }
 
                     /// <summary>
-                    /// <para>The priority. Valid values:</para>
+                    /// <para>The priorities. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>HIGHEST</description></item>
                     /// <item><description>HIGH</description></item>
@@ -332,7 +532,76 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<string> PriorityList { get; set; }
 
                     /// <summary>
-                    /// <para>The schedule resource groups for execution.</para>
+                    /// <para>The processing method.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[&quot;SQL&quot;]</para>
+                    /// </summary>
+                    [NameInMap("ProcessWays")]
+                    [Validation(Required=false)]
+                    public List<string> ProcessWays { get; set; }
+
+                    /// <summary>
+                    /// <para>The project information.</para>
+                    /// </summary>
+                    [NameInMap("ProjectDTO")]
+                    [Validation(Required=false)]
+                    public ListInstancesResponseBodyPageResultDataNodeInfoProjectDTO ProjectDTO { get; set; }
+                    public class ListInstancesResponseBodyPageResultDataNodeInfoProjectDTO : TeaModel {
+                        /// <summary>
+                        /// <para>The project mode.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>DEV</para>
+                        /// </summary>
+                        [NameInMap("ModeEnum")]
+                        [Validation(Required=false)]
+                        public string ModeEnum { get; set; }
+
+                        /// <summary>
+                        /// <para>The project ID.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>123456789</para>
+                        /// </summary>
+                        [NameInMap("ProjectId")]
+                        [Validation(Required=false)]
+                        public long? ProjectId { get; set; }
+
+                        /// <summary>
+                        /// <para>The project name.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Sample project</para>
+                        /// </summary>
+                        [NameInMap("ProjectName")]
+                        [Validation(Required=false)]
+                        public string ProjectName { get; set; }
+
+                        /// <summary>
+                        /// <para>The Chinese project name.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Sample project</para>
+                        /// </summary>
+                        [NameInMap("ProjectNameCn")]
+                        [Validation(Required=false)]
+                        public string ProjectNameCn { get; set; }
+
+                        /// <summary>
+                        /// <para>The project type.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>NORMAL</para>
+                        /// </summary>
+                        [NameInMap("ProjectType")]
+                        [Validation(Required=false)]
+                        public string ProjectType { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The resource groups used for running the node.</para>
                     /// </summary>
                     [NameInMap("ResourceGroupList")]
                     [Validation(Required=false)]
@@ -356,7 +625,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<string> SchedulePeriodList { get; set; }
 
                     /// <summary>
-                    /// <para>The sub-business type. Valid values:</para>
+                    /// <para>The source systems.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[&quot;ODPS&quot;]</para>
+                    /// </summary>
+                    [NameInMap("SourceSystems")]
+                    [Validation(Required=false)]
+                    public List<string> SourceSystems { get; set; }
+
+                    /// <summary>
+                    /// <para>The sub-business types. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>MAX_COMPUTE_SQL</description></item>
                     /// <item><description>HIVE_SQL</description></item>
@@ -374,10 +653,50 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string SubDetailType { get; set; }
 
                     /// <summary>
+                    /// <para>The tag information.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;originalTaskTag&quot;:&quot;mode=NORMAL&quot;}</para>
+                    /// </summary>
+                    [NameInMap("Tag")]
+                    [Validation(Required=false)]
+                    public string Tag { get; set; }
+
+                    /// <summary>
+                    /// <para>The task group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Default task group</para>
+                    /// </summary>
+                    [NameInMap("TaskGroup")]
+                    [Validation(Required=false)]
+                    public string TaskGroup { get; set; }
+
+                    /// <summary>
+                    /// <para>The task tag ID list.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[123]</para>
+                    /// </summary>
+                    [NameInMap("TaskTagIdList")]
+                    [Validation(Required=false)]
+                    public List<long?> TaskTagIdList { get; set; }
+
+                    /// <summary>
+                    /// <para>The tenant ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>30001011</para>
+                    /// </summary>
+                    [NameInMap("Tenant")]
+                    [Validation(Required=false)]
+                    public long? Tenant { get; set; }
+
+                    /// <summary>
                     /// <para>The business type of the node. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>SCRIPT: script.</description></item>
-                    /// <item><description>LOGICAL_TABLE: logical table.</description></item>
+                    /// <item><description>SCRIPT: script</description></item>
+                    /// <item><description>LOGICAL_TABLE: logical table</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -390,10 +709,30 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
+                /// <para>The number of retries, which is equal to the number of runs minus one.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
+                [NameInMap("RetryTimes")]
+                [Validation(Required=false)]
+                public int? RetryTimes { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether the instance is scheduled within a scheduling period. The elements are true or false strings.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[&quot;true&quot;]</para>
+                /// </summary>
+                [NameInMap("ScheduleInPeriod")]
+                [Validation(Required=false)]
+                public List<string> ScheduleInPeriod { get; set; }
+
+                /// <summary>
                 /// <para>The execution start time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-05-30 16:46:13</para>
+                /// <para>1767323045000</para>
                 /// </summary>
                 [NameInMap("StartExecuteTime")]
                 [Validation(Required=false)]
@@ -405,6 +744,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 [NameInMap("StatusList")]
                 [Validation(Required=false)]
                 public List<string> StatusList { get; set; }
+
+                /// <summary>
+                /// <para>The type of the instance, such as data backfill, periodic, or manual.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>NORMAL</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
 
             }
 
@@ -431,7 +780,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

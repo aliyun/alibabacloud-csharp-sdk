@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who performs the operation.</para>
+        /// <para>The user ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -46,6 +46,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public UpdateBizEntityRequestUpdateCommandBizObject BizObject { get; set; }
             public class UpdateBizEntityRequestUpdateCommandBizObject : TeaModel {
                 /// <summary>
+                /// <para>Specifies whether to remove the parent-child relationship. Set this parameter to true only when removing the inheritance of a common business object, and omit ParentId. Specifying both is rejected. If this parameter is omitted or set to false, the inheritance is not actively removed. Inheritance cannot be removed if a logical table is associated.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("ClearParent")]
+                [Validation(Required=false)]
+                public bool? ClearParent { get; set; }
+
+                /// <summary>
                 /// <para>The description of the business object. The description can be up to 128 characters in length.</para>
                 /// 
                 /// <b>Example:</b>
@@ -56,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).</para>
+                /// <para>The name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -67,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The coded name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.</para>
+                /// <para>The code name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -78,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user who is the owner of the business object.</para>
+                /// <para>The user ID of the business object owner.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -89,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string OwnerUserId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the parent entity inherited by the business object. Only common business objects can be configured to inherit entities, and they can only inherit online business objects.</para>
+                /// <para>The inheritance entity information of the business object. Only common business objects can be configured with inheritance entities, and they can only inherit online business objects.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>116306</para>
@@ -99,7 +109,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? ParentId { get; set; }
 
                 /// <summary>
-                /// <para>The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.</para>
+                /// <para>The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.</para>
                 /// </summary>
                 [NameInMap("RefBizEntityIdList")]
                 [Validation(Required=false)]
@@ -115,7 +125,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public UpdateBizEntityRequestUpdateCommandBizProcess BizProcess { get; set; }
             public class UpdateBizEntityRequestUpdateCommandBizProcess : TeaModel {
                 /// <summary>
-                /// <para>The list of IDs of business event activities included in the business process activity. This parameter is valid only when the current activity is a business process activity.</para>
+                /// <para>Valid only when the current entity is a business flow activity. The list of IDs of business event activities included in the business flow activity.</para>
                 /// </summary>
                 [NameInMap("BizEventEntityIdList")]
                 [Validation(Required=false)]
@@ -132,7 +142,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).</para>
+                /// <para>The name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -143,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The coded name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.</para>
+                /// <para>The code name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -154,7 +164,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user who is the owner of the business activity.</para>
+                /// <para>The user ID of the business activity owner.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -165,14 +175,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string OwnerUserId { get; set; }
 
                 /// <summary>
-                /// <para>The preceding business process activities of the business process activity.</para>
+                /// <para>The preceding business flow activities of the business flow activity.</para>
                 /// </summary>
                 [NameInMap("PreBizProcessIdList")]
                 [Validation(Required=false)]
                 public List<long?> PreBizProcessIdList { get; set; }
 
                 /// <summary>
-                /// <para>The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.</para>
+                /// <para>The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.</para>
                 /// </summary>
                 [NameInMap("RefBizEntityIdList")]
                 [Validation(Required=false)]
@@ -192,7 +202,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? BizUnitId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the subject domain to which the business activity belongs.</para>
+            /// <para>The ID of the data domain to which the business activity belongs.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -203,7 +213,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? DataDomainId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the business entity.</para>
+            /// <para>The business entity ID.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -214,7 +224,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The type of the business entity. For more information, see the Create a business entity operation.</para>
+            /// <para>The business entity type. Refer to the Create business entity operation.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

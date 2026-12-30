@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The result of updating asset property values.</para>
+        /// <para>The result of updating the asset attribute values.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public UpdateAssetAttributesResponseBodyData Data { get; set; }
         public class UpdateAssetAttributesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of assets that failed to be updated.</para>
+            /// <para>The number of assets that fail to be updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public int? FailCount { get; set; }
 
             /// <summary>
-            /// <para>The update results for each asset.</para>
+            /// <para>The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.</para>
             /// </summary>
             [NameInMap("ResultList")]
             [Validation(Required=false)]
             public List<UpdateAssetAttributesResponseBodyDataResultList> ResultList { get; set; }
             public class UpdateAssetAttributesResponseBodyDataResultList : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when the update fails. This value is empty when the update succeeds.</para>
+                /// <para>The error code returned when the update fails. This parameter is empty when the update is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AssetNotFound</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the update fails. This value is empty when the update succeeds.</para>
+                /// <para>The error message returned when the update fails. This parameter is empty when the update is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Asset does not exist: odps.project_a.table_not_exist</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The globally unique identifier (GUID) of the asset.</para>
+                /// <para>The GUID of the asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>odps.project_a.table_orders</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Guid { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the asset was updated successfully.</para>
+                /// <para>Indicates whether the asset is successfully updated.</para>
                 /// </summary>
                 [NameInMap("Success")]
                 [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The number of assets that were updated successfully.</para>
+            /// <para>The number of assets that are successfully updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The backend exception details.</para>
+        /// <para>The details of the backend exception.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

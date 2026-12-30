@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operator user.</para>
+        /// <para>The user ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OpUserId { get; set; }
 
         /// <summary>
-        /// <para>The query instruction.</para>
+        /// <para>The query command.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("QueryCommand")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public GetAssetAttributesRequestQueryCommand QueryCommand { get; set; }
         public class GetAssetAttributesRequestQueryCommand : TeaModel {
             /// <summary>
-            /// <para>The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.</para>
+            /// <para>Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.</para>
             /// </summary>
             [NameInMap("AttributeCodeList")]
             [Validation(Required=false)]

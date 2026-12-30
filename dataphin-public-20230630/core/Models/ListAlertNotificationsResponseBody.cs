@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListAlertNotificationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is successful.</para>
+        /// <para>The error code. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<ListAlertNotificationsResponseBodyListResultData> Data { get; set; }
             public class ListAlertNotificationsResponseBodyListResultData : TeaModel {
                 /// <summary>
-                /// <para>The alert event ID.</para>
+                /// <para>The ID of the alert event.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public ListAlertNotificationsResponseBodyListResultDataAlertObject AlertObject { get; set; }
                 public class ListAlertNotificationsResponseBodyListResultDataAlertObject : TeaModel {
                     /// <summary>
-                    /// <para>The object name.</para>
+                    /// <para>The name of the object.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -94,32 +94,33 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The alert object type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>OS_API: API operation.</description></item>
-                    /// <item><description>OS_APPLICATION_SERVICE: Service application.</description></item>
-                    /// <item><description>STREAM_TASK: Real-time computing.</description></item>
-                    /// <item><description>REAL_TIME_PIPELINE_TASK: Real-time integration.</description></item>
-                    /// <item><description>VDM_BATCH_SHELL: SHELL.</description></item>
-                    /// <item><description>VDM_BATCH_PYTHON: PYTHON.</description></item>
-                    /// <item><description>VDM_BATCH_DATAX: DATAX.</description></item>
-                    /// <item><description>VDM_BATCH_DLINK: DLINK.</description></item>
-                    /// <item><description>VDM_BATCH_VIRTUAL: VIRTUAL.</description></item>
-                    /// <item><description>VDM_BATCH_PYTHON37: PYTHON37.</description></item>
-                    /// <item><description>VDM_BATCH_PYTHON311: PYTHON311.</description></item>
-                    /// <item><description>VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL.</description></item>
-                    /// <item><description>VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR.</description></item>
-                    /// <item><description>VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE.</description></item>
-                    /// <item><description>VDM_BATCH_HIVE_SQL: HIVE_SQL.</description></item>
-                    /// <item><description>VDM_BATCH_HADOOP_MR: HADOOP_MR.</description></item>
-                    /// <item><description>VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE.</description></item>
-                    /// <item><description>VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE.</description></item>
-                    /// <item><description>VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL.</description></item>
-                    /// <item><description>DQE_LOGICAL_TABLE: Logical table.</description></item>
-                    /// <item><description>DQE_PHYSICAL_TABLE: Physical table.</description></item>
-                    /// <item><description>DQE_REALTIME_TABLE: Real-time metadata table.</description></item>
-                    /// <item><description>DQE_DATA_SOURCE: Data source.</description></item>
-                    /// <item><description>DQE_INDEX: Metric.</description></item>
-                    /// <item><description>QD_DECISION_INVOKE: QD decision invocation.</description></item>
-                    /// <item><description>BASELINE: Baseline.</description></item>
+                    /// <item><description>OS_API: API operation</description></item>
+                    /// <item><description>OS_APPLICATION_SERVICE: Service application</description></item>
+                    /// <item><description>STREAM_TASK: Real-time computing</description></item>
+                    /// <item><description>REAL_TIME_PIPELINE_TASK: Real-time integration</description></item>
+                    /// <item><description>VDM_BATCH_SHELL: SHELL</description></item>
+                    /// <item><description>VDM_BATCH_PYTHON: PYTHON</description></item>
+                    /// <item><description>VDM_BATCH_DATAX: DATAX</description></item>
+                    /// <item><description>VDM_BATCH_DLINK: DLINK</description></item>
+                    /// <item><description>VDM_BATCH_VIRTUAL: VIRTUAL</description></item>
+                    /// <item><description>VDM_BATCH_PYTHON37: PYTHON37</description></item>
+                    /// <item><description>VDM_BATCH_PYTHON311: PYTHON311</description></item>
+                    /// <item><description>VDM_BATCH_MAX_COMPUTE_SQL: MAXCOMPUTE_SQL</description></item>
+                    /// <item><description>VDM_BATCH_MAX_COMPUTE_MR: MAXCOMPUTE_MR</description></item>
+                    /// <item><description>VDM_BATCH_SPARK_JAR_ON_MAX_COMPUTE: SPARK_JAR_ON_MAX_COMPUTE</description></item>
+                    /// <item><description>VDM_BATCH_HIVE_SQL: HIVE_SQL</description></item>
+                    /// <item><description>VDM_BATCH_HADOOP_MR: HADOOP_MR</description></item>
+                    /// <item><description>VDM_BATCH_SPARK_JAR_ON_HIVE: SPARK_JAR_ON_HIVE</description></item>
+                    /// <item><description>VDM_BATCH_SPARK_SQL_ON_HIVE: SPARK_SQL_ON_HIVE</description></item>
+                    /// <item><description>VDM_BATCH_SPARK_SQL: VDM_BATCH_SPARK_SQL</description></item>
+                    /// <item><description>DQE_LOGICAL_TABLE: Logical table</description></item>
+                    /// <item><description>DQE_PHYSICAL_TABLE: Physical table</description></item>
+                    /// <item><description>DQE_REALTIME_TABLE: Real-time metadata table</description></item>
+                    /// <item><description>DQE_DATA_SOURCE: Data source</description></item>
+                    /// <item><description>DQE_INDEX: Metric</description></item>
+                    /// <item><description>QD_DECISION_INVOKE: QD decision invocation</description></item>
+                    /// <item><description>BASELINE: Baseline
+                    /// etc.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -146,7 +147,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<ListAlertNotificationsResponseBodyListResultDataAlertReasonAlertReasonParamList> AlertReasonParamList { get; set; }
                     public class ListAlertNotificationsResponseBodyListResultDataAlertReasonAlertReasonParamList : TeaModel {
                         /// <summary>
-                        /// <para>The alert parameter name.</para>
+                        /// <para>The name of the alert parameter.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>biz_date</para>
@@ -156,7 +157,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         public string Key { get; set; }
 
                         /// <summary>
-                        /// <para>The alert parameter value.</para>
+                        /// <para>The value of the alert parameter.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2024-11-24 00:00:00</para>
@@ -178,7 +179,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string BizDate { get; set; }
 
                     /// <summary>
-                    /// <para>The alert reason type. Valid values:</para>
+                    /// <para>The alert cause type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>DQE_COLUMN: Field rule exception.</description></item>
                     /// <item><description>DQE_DATA_SOURCE: Data source rule exception.</description></item>
@@ -196,17 +197,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <item><description>STREAM_TPS_OUT_RANGE: TPS out of range.</description></item>
                     /// <item><description>STREAM_CHECKPOINT_FAILURE: Checkpoint failures exceed configuration.</description></item>
                     /// <item><description>STREAM_BACKPRESSURE: Backpressure duration exceeds configuration.</description></item>
-                    /// <item><description>STREAM_JOB_FAILURE: Execution failed.</description></item>
+                    /// <item><description>STREAM_JOB_FAILURE: Job execution failed.</description></item>
                     /// <item><description>VDM_BATCH_ERROR: Error occurred.</description></item>
                     /// <item><description>VDM_BATCH_FINISH: Completed.</description></item>
                     /// <item><description>VDM_BATCH_TIME_OUT: Execution timed out.</description></item>
-                    /// <item><description>VDM_BATCH_UNDONE: Incomplete.</description></item>
+                    /// <item><description>VDM_BATCH_UNDONE: Not completed.</description></item>
                     /// <item><description>VDM_BATCH_LOGIC_DATA_DELAY: Data delay.</description></item>
                     /// <item><description>QD_DECISION_CALL_TIMES: Decision call count exception.</description></item>
                     /// <item><description>QD_DECISION_MAX_RESPONSE: Maximum response time exception.</description></item>
                     /// <item><description>QD_DECISION_ERROR_RATE: Error rate exception.</description></item>
-                    /// <item><description>QD_DECISION_PARAM_COUNT: Decision parameter statistics count exception.</description></item>
-                    /// <item><description>QD_DECISION_PARAM_PERCENTAGE: Decision parameter statistics percentage exception.</description></item>
+                    /// <item><description>QD_DECISION_PARAM_COUNT: Decision parameter count exception.</description></item>
+                    /// <item><description>QD_DECISION_PARAM_PERCENTAGE: Decision parameter percentage exception.</description></item>
                     /// <item><description>QD_DECISION_PARAM_SUM: Decision parameter sum exception.</description></item>
                     /// <item><description>QD_DECISION_PARAM_AVG: Decision parameter average exception.</description></item>
                     /// <item><description>LOGICAL_INSTANCE_GENERATION: Logical instance generation monitoring.</description></item>
@@ -246,10 +247,10 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The push channel type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>VOICE: Voice calls.</description></item>
-                    /// <item><description>SMS: Text messages.</description></item>
+                    /// <item><description>VOICE: Voice call.</description></item>
+                    /// <item><description>SMS: SMS message.</description></item>
                     /// <item><description>MAIL: Email.</description></item>
-                    /// <item><description>DINGTALK_ROBOT: DingTalk robot.</description></item>
+                    /// <item><description>DINGTALK_ROBOT: DingTalk chatbot.</description></item>
                     /// <item><description>DINGDING: DingTalk work notification.</description></item>
                     /// <item><description>CUSTOM: Custom message channel.</description></item>
                     /// <item><description>WECHAT: WeCom.</description></item>
@@ -265,7 +266,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string AlertChannelType { get; set; }
 
                     /// <summary>
-                    /// <para>The custom message channel ID.</para>
+                    /// <para>The ID of the custom message channel.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>123456</para>
@@ -275,7 +276,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string CustomAlertChannelId { get; set; }
 
                     /// <summary>
-                    /// <para>The on-call schedule ID.</para>
+                    /// <para>The ID of the on-call schedule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12345</para>
@@ -285,7 +286,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string OnCallTableId { get; set; }
 
                     /// <summary>
-                    /// <para>The on-call schedule name.</para>
+                    /// <para>The name of the on-call schedule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -295,11 +296,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string OnCallTableName { get; set; }
 
                     /// <summary>
-                    /// <para>The alert recipient type. Valid values:</para>
+                    /// <para>The type of the alert recipient. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>ON_CALL_TABLE: On-call schedule.</description></item>
-                    /// <item><description>USER_DEFINED: Custom user.</description></item>
-                    /// <item><description>OWNER: Owner.</description></item>
+                    /// <item><description>ON_CALL_TABLE: On-call schedule</description></item>
+                    /// <item><description>USER_DEFINED: Custom user</description></item>
+                    /// <item><description>OWNER: Owner</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -317,7 +318,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public ListAlertNotificationsResponseBodyListResultDataAlertReceiverUser User { get; set; }
                     public class ListAlertNotificationsResponseBodyListResultDataAlertReceiverUser : TeaModel {
                         /// <summary>
-                        /// <para>The alert recipient name.</para>
+                        /// <para>The name of the alert recipient.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ADMIN</para>
@@ -348,7 +349,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string FailReason { get; set; }
 
                     /// <summary>
-                    /// <para>The delivery content.</para>
+                    /// <para>The delivered content.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test</para>
@@ -368,11 +369,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string SendTime { get; set; }
 
                     /// <summary>
-                    /// <para>The delivery status. Valid values:</para>
+                    /// <para>The push status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>SUCCESS: Delivered successfully.</description></item>
-                    /// <item><description>FAILE: Delivery failed.</description></item>
-                    /// <item><description>SENDING: Delivering.</description></item>
+                    /// <item><description>SUCCESS: Sent successfully</description></item>
+                    /// <item><description>FAILE: Failed to send</description></item>
+                    /// <item><description>SENDING: Sending</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>

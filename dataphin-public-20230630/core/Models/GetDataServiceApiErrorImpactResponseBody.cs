@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class GetDataServiceApiErrorImpactResponseBody : TeaModel {
         /// <summary>
-        /// <para>The backend status code.</para>
+        /// <para>The backend response code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,19 +20,29 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The summary of invocation error impacts.</para>
+        /// <para>The exception impact summary.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetDataServiceApiErrorImpactResponseBodyData Data { get; set; }
         public class GetDataServiceApiErrorImpactResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The APIs impacted by errors.</para>
+            /// <para>The APIs affected by exceptions.</para>
             /// </summary>
             [NameInMap("ErrorApiList")]
             [Validation(Required=false)]
             public List<GetDataServiceApiErrorImpactResponseBodyDataErrorApiList> ErrorApiList { get; set; }
             public class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList : TeaModel {
+                /// <summary>
+                /// <para>The API code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2012</para>
+                /// </summary>
+                [NameInMap("ApiId")]
+                [Validation(Required=false)]
+                public long? ApiId { get; set; }
+
                 /// <summary>
                 /// <para>The name of the API.</para>
                 /// 
@@ -43,18 +53,21 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 [Validation(Required=false)]
                 public string ApiName { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para>The code of the API.</para>
+                /// <para>The API code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2012</para>
                 /// </summary>
                 [NameInMap("AppId")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? AppId { get; set; }
 
                 /// <summary>
-                /// <para>The number of errors for the API.</para>
+                /// <para>The number of exceptions for the API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -66,7 +79,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The applications impacted by errors.</para>
+            /// <para>The applications affected by exceptions.</para>
             /// </summary>
             [NameInMap("ErrorAppList")]
             [Validation(Required=false)]
@@ -103,7 +116,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The number of errors for the application.</para>
+                /// <para>The number of exceptions for the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -127,7 +140,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The backend error details.</para>
+        /// <para>The backend exception details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>

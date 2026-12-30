@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string PeriodEnd { get; set; }
 
                 /// <summary>
-                /// <para>The type of the permission validity period.</para>
+                /// <para>The permission validity period type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DAYS_30</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string PeriodType { get; set; }
 
                 /// <summary>
-                /// <para>The project ID of the production account. This parameter is required when the account type is PRODUCE.</para>
+                /// <para>The project ID of the production account. Required when the account type is set to PRODUCE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7298904510790528</para>
@@ -80,8 +80,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).</para>
-            /// <para>This parameter is required.</para>
+            /// <para>The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TABLE</para>
@@ -99,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<string> OperateList { get; set; }
 
             /// <summary>
-            /// <para>The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.</para>
+            /// <para>The reason for the application. Required. It cannot be empty or contain only whitespace characters.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -110,6 +109,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Reason { get; set; }
 
             /// <summary>
+            /// <para>The resource environment. Required for function resources. Valid values: DEV and PROD.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PROD</para>
+            /// </summary>
+            [NameInMap("ResourceEnv")]
+            [Validation(Required=false)]
+            public string ResourceEnv { get; set; }
+
+            /// <summary>
             /// <para>The list of resources for which permissions are applied.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
@@ -118,14 +127,33 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<ApplyResourcePermissionRequestApplyCommandResourceList> ResourceList { get; set; }
             public class ApplyResourcePermissionRequestApplyCommandResourceList : TeaModel {
                 /// <summary>
-                /// <para>The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.</para>
+                /// <para>The selected child resources of the rule. Required only for row-level permission applications.</para>
+                /// </summary>
+                [NameInMap("Children")]
+                [Validation(Required=false)]
+                public List<ApplyResourcePermissionRequestApplyCommandResourceListChildren> Children { get; set; }
+                public class ApplyResourcePermissionRequestApplyCommandResourceListChildren : TeaModel {
+                    /// <summary>
+                    /// <para>Required when submitting child resources of a rule.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>101</para>
+                    /// </summary>
+                    [NameInMap("ResourceId")]
+                    [Validation(Required=false)]
+                    public string ResourceId { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.</para>
                 /// </summary>
                 [NameInMap("ColumnList")]
                 [Validation(Required=false)]
                 public List<string> ColumnList { get; set; }
 
                 /// <summary>
-                /// <para>The resource ID, which is the GUID of the table metadata.</para>
+                /// <para>The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class GetComputeSourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is successful.</para>
+        /// <para>The error code of the request. OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -55,6 +55,35 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("BindProjectName")]
             [Validation(Required=false)]
             public string BindProjectName { get; set; }
+
+            /// <summary>
+            /// <para>The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.</para>
+            /// </summary>
+            [NameInMap("ConfigList")]
+            [Validation(Required=false)]
+            public List<GetComputeSourceResponseBodyComputeSourceInfoConfigList> ConfigList { get; set; }
+            public class GetComputeSourceResponseBodyComputeSourceInfoConfigList : TeaModel {
+                /// <summary>
+                /// <para>The name of the configuration item.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>database</para>
+                /// </summary>
+                [NameInMap("Key")]
+                [Validation(Required=false)]
+                public string Key { get; set; }
+
+                /// <summary>
+                /// <para>The value of the configuration item.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>analytics</para>
+                /// </summary>
+                [NameInMap("Value")]
+                [Validation(Required=false)]
+                public string Value { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The ID of the compute source creator.</para>

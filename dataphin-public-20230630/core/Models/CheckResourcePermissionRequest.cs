@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class CheckResourcePermissionRequest : TeaModel {
         /// <summary>
-        /// <para>The user resource permission check command.</para>
+        /// <para>Checks the resource permissions of a user.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("CheckCommand")]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Operate { get; set; }
 
             /// <summary>
-            /// <para>The resources.</para>
+            /// <para>The permission resources.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("ResourceList")]
@@ -52,28 +52,28 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <summary>
             /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>PHYSICAL_TABLE: Physical table.</description></item>
-            /// <item><description>PHYSICAL_FIELD: Physical table field.</description></item>
-            /// <item><description>LOGICAL_TABLE: Logical fact table.</description></item>
-            /// <item><description>LOGICAL_FIELD: Logical fact table field.</description></item>
-            /// <item><description>LABEL_TABLE: Logical label table.</description></item>
-            /// <item><description>LABEL_FIELD: Logical label table field.</description></item>
-            /// <item><description>DATASOURCE: Data source.</description></item>
-            /// <item><description>GLOBAL_PARAM: Global parameter.</description></item>
-            /// <item><description>REALTIME_LOGICAL_TABLE: Real-time metadata table.</description></item>
-            /// <item><description>REALTIME_LOGICAL_FIELD: Real-time metadata table field.</description></item>
-            /// <item><description>REALTIME_MIRROR_TABLE: Mirror table.</description></item>
-            /// <item><description>REALTIME_MIRROR_FIELD: Real-time mirror table field.</description></item>
-            /// <item><description>FUNCTION: Function.</description></item>
-            /// <item><description>FEATURE: Feature permission.</description></item>
-            /// <item><description>PHYSICAL_VIEW: Physical view.</description></item>
-            /// <item><description>LOGICAL_VIEW: Logical view.</description></item>
-            /// <item><description>QD_SERVICE_FEATURE: Service label.</description></item>
-            /// <item><description>QD_ADVANCED_FEATURE: Advanced label.</description></item>
-            /// <item><description>QD_CLUSTER: Group.</description></item>
-            /// <item><description>QD_EVENT: Event.</description></item>
-            /// <item><description>QD_OFFLINE_SERVICE: Offline label service task.</description></item>
-            /// <item><description>PHYSICAL_MATERIALIZED_VIEW: Materialized view.</description></item>
+            /// <item><description>PHYSICAL_TABLE: physical table</description></item>
+            /// <item><description>PHYSICAL_FIELD: physical table field</description></item>
+            /// <item><description>LOGICAL_TABLE: logical fact table</description></item>
+            /// <item><description>LOGICAL_FIELD: logical fact table field</description></item>
+            /// <item><description>LABEL_TABLE: logical label table</description></item>
+            /// <item><description>LABEL_FIELD: logical label table field</description></item>
+            /// <item><description>DATASOURCE: data source</description></item>
+            /// <item><description>GLOBAL_PARAM: global parameter</description></item>
+            /// <item><description>REALTIME_LOGICAL_TABLE: real-time logical table</description></item>
+            /// <item><description>REALTIME_LOGICAL_FIELD: real-time logical table field</description></item>
+            /// <item><description>REALTIME_MIRROR_TABLE: mirror table</description></item>
+            /// <item><description>REALTIME_MIRROR_FIELD: real-time mirror table field</description></item>
+            /// <item><description>FUNCTION: function</description></item>
+            /// <item><description>FEATURE: feature permission</description></item>
+            /// <item><description>PHYSICAL_VIEW: physical view</description></item>
+            /// <item><description>LOGICAL_VIEW: logical view</description></item>
+            /// <item><description>QD_SERVICE_FEATURE: service label</description></item>
+            /// <item><description>QD_ADVANCED_FEATURE: advanced label</description></item>
+            /// <item><description>QD_CLUSTER: group</description></item>
+            /// <item><description>QD_EVENT: event</description></item>
+            /// <item><description>QD_OFFLINE_SERVICE: offline label service task</description></item>
+            /// <item><description>PHYSICAL_MATERIALIZED_VIEW: materialized view</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operator.</para>
+        /// <para>The operator ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>

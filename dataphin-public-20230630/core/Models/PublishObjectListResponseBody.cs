@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public PublishObjectListResponseBodyPublishResult PublishResult { get; set; }
         public class PublishObjectListResponseBodyPublishResult : TeaModel {
             /// <summary>
-            /// <para>The list of pending publish record IDs.</para>
+            /// <para>The list of submit record IDs.</para>
             /// </summary>
             [NameInMap("SubmitIdList")]
             [Validation(Required=false)]
