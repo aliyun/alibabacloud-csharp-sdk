@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>amv-******</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string AccessToken { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the workspace.</para>
+                /// <para>The workspace URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://workspace.example.com">https://workspace.example.com</a></para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo HiveInfo { get; set; }
             public class DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo : TeaModel {
                 /// <summary>
-                /// <para>The ID of the EMR cluster.</para>
+                /// <para>The EMR cluster ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c-b933c5aac8fe****</para>
@@ -122,9 +122,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <para>The Hive metastore URL.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>thrift://metastore.example.com:9083</para>
                 /// </summary>
                 [NameInMap("MetaStoreUri")]
                 [Validation(Required=false)]
@@ -185,7 +183,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>This parameter is no longer supported.</para>
+            /// <para>This field is no longer supported.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -197,51 +195,37 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo PolarDBMysqlInfo { get; set; }
             public class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo : TeaModel {
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>Specifies whether the resource belongs to a different account.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>false</para>
                 /// </summary>
                 [NameInMap("Across")]
                 [Validation(Required=false)]
                 public bool? Across { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The name of the cross-account role.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>example-role</para>
                 /// </summary>
                 [NameInMap("AcrossRole")]
                 [Validation(Required=false)]
                 public string AcrossRole { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The cross-account UID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>1234567890123456</para>
                 /// </summary>
                 [NameInMap("AcrossUid")]
                 [Validation(Required=false)]
                 public string AcrossUid { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The endpoint of the data source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -253,9 +237,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ConnectUrl { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The ID of the data source instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -267,42 +249,30 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The ID of the region where the data source resides.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>cn-hangzhou</para>
                 /// </summary>
                 [NameInMap("RegionId")]
                 [Validation(Required=false)]
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The security group ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>sg-bp1234567890abcde</para>
                 /// </summary>
                 [NameInMap("SecurityGroup")]
                 [Validation(Required=false)]
                 public string SecurityGroup { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The username used to connect to the data source.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>example_user</para>
                 /// </summary>
                 [NameInMap("UserName")]
                 [Validation(Required=false)]
@@ -311,7 +281,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>This parameter is no longer supported.</para>
+            /// <para>This field is no longer supported.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -323,9 +293,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo RdsMysqlInfo { get; set; }
             public class DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo : TeaModel {
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The endpoint of the data source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <list type="bullet">
@@ -337,56 +305,40 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ConnectUrl { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The ID of the data source instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>rm-example1234567890</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The ID of the region where the data source resides.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>cn-hangzhou</para>
                 /// </summary>
                 [NameInMap("RegionId")]
                 [Validation(Required=false)]
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The security group ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>sg-bp1234567890abcde</para>
                 /// </summary>
                 [NameInMap("SecurityGroup")]
                 [Validation(Required=false)]
                 public string SecurityGroup { get; set; }
 
                 /// <summary>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>The username used to connect to the data source.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>example_user</para>
                 /// </summary>
                 [NameInMap("UserName")]
                 [Validation(Required=false)]
@@ -473,7 +425,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>******-<b>D8-5</b><em>-A</em>**-****587</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? Id { get; set; }
 
         /// <summary>
-        /// <para>The total number of nodes at the tree level of the operator.</para>
+        /// <para>The number of nodes at the tree level where the operator is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The left-to-right position of the node at the corresponding level.</para>
+        /// <para>The position of the node from left to right at the corresponding level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -105,6 +105,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 
             /// <summary>
             /// <para>The operator parameters.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Filter isnotnull(id#570)</para>
             /// </summary>
             [NameInMap("parameters")]
             [Validation(Required=false)]

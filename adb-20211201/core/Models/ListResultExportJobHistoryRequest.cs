@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The sorting conditions for SQL statements based on specified fields. The value is in JSON format and is an ordered JSON array that specifies composite sorting based on the sequence of the input array. The array contains the <c>Field</c> and <c>Type</c> fields. Example: <c>[{&quot;Field&quot;:&quot;CreateTimee&quot;, &quot;Type&quot;: &quot;desc&quot; }]</c>. Details:</para>
+        /// <para>The sorting rules for SQL statements based on specified fields. The value is a JSON array that specifies composite sorting in the order of the input array. The array contains the <c>Field</c> and <c>Type</c> fields. Example: <c>[{&quot;Field&quot;:&quot;CreateTimee&quot;, &quot;Type&quot;: &quot;desc&quot; }]</c>.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c>: the name of the field by which to sort the statements. Valid values:</para>
+        /// <item><description><para><c>Field</c>: the name of the field by which to sort. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>CreateTime</c>: the execution start time.</description></item>
+        /// <item><description><c>CreateTime</c>: the start time of the execution.</description></item>
         /// <item><description><c>Status</c>: the execution status.</description></item>
         /// <item><description><c>DatabaseUser</c>: the username.</description></item>
         /// <item><description><c>TimeCost</c>: the execution duration.</description></item>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type.</para>
+        /// <para>The page number. The value must be an integer greater than 0 and less than or equal to the maximum integer value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

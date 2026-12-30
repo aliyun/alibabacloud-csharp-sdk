@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateApsSlsADBJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The operation status code or POP error code.</para>
+        /// <para>The API status or POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidInput</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code. A value of 200 indicates that the request succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned for the call result. Valid values:</para>
+        /// <para>The message about the call result.</para>
         /// <list type="bullet">
         /// <item><description>If the request is normal, <b>Success</b> is returned. </description></item>
-        /// <item><description>If the request is abnormal, the specific error message is returned.</description></item>
+        /// <item><description>If the request is abnormal, specific exception information is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

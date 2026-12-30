@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the webhook to be deleted.</para>
+        /// <para>The ID of the webhook to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

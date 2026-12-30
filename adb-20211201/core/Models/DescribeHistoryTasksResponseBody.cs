@@ -84,10 +84,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The type of the policy that causes the permission denial. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ControlPolicy</b>: Control policy.</description></item>
-            /// <item><description><b>SessionPolicy</b>: Session policy, which is an additional permission policy added to a temporary token.</description></item>
-            /// <item><description><b>AssumeRolePolicy</b>: Assume role policy, which is the trust policy of a RAM role.</description></item>
-            /// <item><description><b>AccountLevelIdentityBasedPolicy</b>: Account-level identity-access policy, which includes custom policies and system policies.</description></item>
-            /// <item><description><b>ResourceGroupLevelIdentityBasedPolicy</b>: Resource group-level identity-access policy, which includes custom policies and system policies.</description></item>
+            /// <item><description><b>SessionPolicy</b>: Session policy that is temporarily added to a token.</description></item>
+            /// <item><description><b>AssumeRolePolicy</b>: Trust policy of a RAM role.</description></item>
+            /// <item><description><b>AccountLevelIdentityBasedPolicy</b>: Identity-access policy at the account level, including custom policies and system policies.</description></item>
+            /// <item><description><b>ResourceGroupLevelIdentityBasedPolicy</b>: Identity-access policy at the resource group level, including custom policies and system policies.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<DescribeHistoryTasksResponseBodyItems> Items { get; set; }
         public class DescribeHistoryTasksResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.</para>
+            /// <para>The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;steps&quot;:[{&quot;action_info&quot;:{&quot;Waiting&quot;:[&quot;modifySwitchTime&quot;]},&quot;step_name&quot;:&quot;exec_task&quot;}]}</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ActionInfo { get; set; }
 
             /// <summary>
-            /// <para>The ID of the requesting user. If callerSource is User, it represents the user UID.</para>
+            /// <para>The ID of the requesting user. If callerSource is User, this field represents the user UID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>141345906006****</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CallerUid { get; set; }
 
             /// <summary>
-            /// <para>The name of the current step. If this parameter is empty, the task has not started.</para>
+            /// <para>The name of the current step. If this field is empty, the task has not started.</para>
             /// 
             /// <b>Example:</b>
             /// <para>exec_task</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DbType { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</para>
+            /// <para>The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-02-03T12:06:17Z</para>
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? RemainTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</para>
+            /// <para>The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-02-03T11:31:03Z</para>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The task status. Valid values:</para>
+            /// <para>The task status.</para>
             /// <list type="bullet">
             /// <item><description><para><b>Scheduled</b>: Pending execution.</para>
             /// </description></item>
@@ -293,11 +293,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// </description></item>
             /// <item><description><para><b>Failed</b>: Failed.</para>
             /// </description></item>
-            /// <item><description><para><b>Cancelling</b>: Being canceled.</para>
+            /// <item><description><para><b>Cancelling</b>: Canceling.</para>
             /// </description></item>
             /// <item><description><para><b>Canceled</b>: Canceled.</para>
             /// </description></item>
-            /// <item><description><para><b>Waiting</b>: Waiting for the scheduled time.</para>
+            /// <item><description><para><b>Waiting</b>: Waiting for the preset time.</para>
             /// </description></item>
             /// </list>
             /// 

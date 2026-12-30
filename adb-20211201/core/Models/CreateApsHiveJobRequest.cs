@@ -10,31 +10,29 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateApsHiveJobRequest : TeaModel {
         /// <summary>
-        /// <para>The advanced configuration.</para>
+        /// <para>The advanced configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>test.adv.config=value</para>
         /// </summary>
         [NameInMap("AdvancedConfig")]
         [Validation(Required=false)]
         public string AdvancedConfig { get; set; }
 
         /// <summary>
-        /// <para>The policy for handling databases and tables with the same name at the destination.</para>
+        /// <para>The policy for handling databases or tables with the same name at the destination.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Intercept：报错拦截，暂停迁移
-        /// Ignore：忽略并继续执行，仍然迁移相关库表
-        /// Skip：跳过相关库表，只迁移其他库表</para>
+        /// <para>Intercept: Reports an error and pauses the migration.
+        /// Ignore: Ignores the conflict and continues to migrate the related databases and tables.
+        /// Skip: Skips the related databases and tables and migrates only the others</para>
         /// </summary>
         [NameInMap("ConflictStrategy")]
         [Validation(Required=false)]
         public string ConflictStrategy { get; set; }
 
         /// <summary>
-        /// <para>The AnalyticDB for MySQL cluster ID.</para>
+        /// <para>The ID of the AnalyticDB for MySQL cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,7 +43,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The data source ID.</para>
+        /// <para>The ID of the data source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40</para>
@@ -55,7 +53,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? DatasourceId { get; set; }
 
         /// <summary>
-        /// <para>The number of AnalyticDB compute units (ACUs) required for the migration.</para>
+        /// <para>The number of ACUs required for the migration.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FullComputeUnit { get; set; }
 
         /// <summary>
-        /// <para>The destination lakehouse address, which is a full OSS path.</para>
+        /// <para>The full OSS path of the destination data lakehouse.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("OssLocation")]
@@ -84,9 +82,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? Parallelism { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the O&amp;M event.</para>
+        /// <para>The ID of the region where the O&amp;M event is located.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -109,19 +107,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ResourceGroup { get; set; }
 
         /// <summary>
-        /// <para>The expression that specifies the objects allowed for synchronization.</para>
+        /// <para>The expression for allowed synchronization objects.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>doctest_1234567_20261201_1200.*</para>
         /// </summary>
         [NameInMap("SyncAllowExpression")]
         [Validation(Required=false)]
         public string SyncAllowExpression { get; set; }
 
         /// <summary>
-        /// <para>The expression that specifies the objects allowed for synchronization.</para>
+        /// <para>The expression for allowed synchronization objects.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abc</para>
@@ -131,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SyncDenyExpression { get; set; }
 
         /// <summary>
-        /// <para>The destination type.</para>
+        /// <para>The type of the destination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -141,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>The workload name.</para>
+        /// <para>The name of the workload.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

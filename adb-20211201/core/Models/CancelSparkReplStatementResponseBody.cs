@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public List<string> Columns { get; set; }
 
             /// <summary>
-            /// <para>The end time of the execution, in milliseconds.</para>
+            /// <para>The end time of the execution. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1730968056000</para>
@@ -106,8 +106,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The serialization format of the execution result. The structure is a JSON object. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>TEXT: The output is text content that complies with the Apache Livy standard.</description></item>
-            /// <item><description>TABLE: The output is table content that complies with the Apache Livy standard.</description></item>
+            /// <item><description>TEXT: The output is text content based on the Apache Livy standard.</description></item>
+            /// <item><description>TABLE: The output is table content based on the Apache Livy standard.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string OutputType { get; set; }
 
             /// <summary>
-            /// <para>The start time of the execution, in milliseconds.</para>
+            /// <para>The start time of the execution. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1730968056000</para>

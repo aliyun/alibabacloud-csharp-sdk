@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The type of the account. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Normal</b>: standard account.</description></item>
+        /// <item><description><b>Normal</b>: regular account.</description></item>
         /// <item><description><b>Super</b>: privileged account.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string PromqlSelectPrivilegesShrink { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.</para>
+        /// <para>The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.</para>
         /// </summary>
         [NameInMap("RamUserList")]
         [Validation(Required=false)]

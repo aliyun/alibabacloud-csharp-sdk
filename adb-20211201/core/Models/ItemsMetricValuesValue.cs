@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ItemsMetricValuesValue : TeaModel {
         /// <summary>
-        /// <para>The primary metric code, which matches the key in <c>MetricValues</c> and the <c>MetricType</c> request parameter. Valid values:</para>
+        /// <para>The primary metric code, which is consistent with the key of MetricValues and the MetricType request parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>QUERY_COUNT</c>: the number of query executions.</description></item>
-        /// <item><description><c>CPU_COST</c>: the CPU consumption.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>: the shuffle data volume.</description></item>
-        /// <item><description><c>PEAK_MEMORY</c>: the peak memory consumption.</description></item>
-        /// <item><description><c>SCAN_SIZE</c>: the scan data volume.</description></item>
+        /// <item><description>QUERY_COUNT: The number of query executions.</description></item>
+        /// <item><description>CPU_COST: The CPU consumption.</description></item>
+        /// <item><description>SHUFFLE_SIZE: The shuffle data volume.</description></item>
+        /// <item><description>PEAK_MEMORY: The peak memory consumption.</description></item>
+        /// <item><description>SCAN_SIZE: The scan data volume.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -27,13 +27,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string MetricCode { get; set; }
 
         /// <summary>
-        /// <para>The primary metric name. The mapping is as follows:</para>
+        /// <para>The primary metric name. The mappings are as follows:</para>
         /// <list type="bullet">
-        /// <item><description><c>QUERY_COUNT</c>: <c>QueryCount</c>.</description></item>
-        /// <item><description><c>CPU_COST</c>: <c>OperatorCost</c>.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>: <c>ShuffleSize</c>.</description></item>
-        /// <item><description><c>PEAK_MEMORY</c>: <c>PeakMemory</c>.</description></item>
-        /// <item><description><c>SCAN_SIZE</c>: <c>ScanSize</c>.</description></item>
+        /// <item><description>QUERY_COUNT: QueryCount.</description></item>
+        /// <item><description>CPU_COST: OperatorCost.</description></item>
+        /// <item><description>SHUFFLE_SIZE: ShuffleSize.</description></item>
+        /// <item><description>PEAK_MEMORY: PeakMemory.</description></item>
+        /// <item><description>SCAN_SIZE: ScanSize.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether this is the primary metric for the current analysis dimension. The current value is true.</para>
+        /// <para>Indicates whether the metric is the primary metric for the current analysis dimension. Currently, true is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? Primary { get; set; }
 
         /// <summary>
-        /// <para>The aggregated result for Time 2 in the NEW report. This field is returned only for NEW reports.</para>
+        /// <para>The Time 2 aggregation result for NEW reports. Returned only in NEW reports.</para>
         /// </summary>
         [NameInMap("Time2")]
         [Validation(Required=false)]
         public ItemsMetricValuesValueTime2 Time2 { get; set; }
         public class ItemsMetricValuesValueTime2 : TeaModel {
             /// <summary>
-            /// <para>The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>180</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? SumValue { get; set; }
 
             /// <summary>
-            /// <para>The display string of the total sum for Time 2, with the unit included.</para>
+            /// <para>The display string for the Time 2 sum, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180s</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string SumDisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The average value across active query minute buckets for Time 2, calculated as the total sum divided by the number of minute buckets that contain queries for this Pattern. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The average value of valid query minute buckets in Time 2, calculated by dividing the sum by the number of minute buckets that contain queries for this pattern. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? AvgValue { get; set; }
 
             /// <summary>
-            /// <para>The display string of the average value across active query minute buckets for Time 2, with the unit included.</para>
+            /// <para>The display string for the average value of valid query minute buckets in Time 2, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3s</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string AvgDisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The maximum metric value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The maximum metric value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? MaxValue { get; set; }
 
             /// <summary>
-            /// <para>The display string of the peak value in a single minute bucket for Time 2, with the unit included.</para>
+            /// <para>The display string for the peak value of a single minute bucket in Time 2, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9s</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string MaxDisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 2 total sum relative to the total sum of all results before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 2 sum for this pattern in the total sum of the unfiltered result set for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? SumRatioPercent { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 2 average value relative to the sum of average values across all Patterns before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 2 average value for this pattern in the sum of the average values of all patterns before filtering for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -143,14 +143,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The dual-window comparison of the average value across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.</para>
+        /// <para>The dual-window comparison of the average value of valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.</para>
         /// </summary>
         [NameInMap("Avg")]
         [Validation(Required=false)]
         public ItemsMetricValuesValueAvg Avg { get; set; }
         public class ItemsMetricValuesValueAvg : TeaModel {
             /// <summary>
-            /// <para>The change rate of the average value across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</para>
+            /// <para>The change rate of the average value of valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? ChangeRatePercent { get; set; }
 
             /// <summary>
-            /// <para>The average value across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The average value of valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time1Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the average value across active query minute buckets for Time 1, with the unit included.</para>
+            /// <para>The display string for the average value of valid query minute buckets in Time 1, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1s</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Time1DisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 1 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 1 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time1RatioPercent { get; set; }
 
             /// <summary>
-            /// <para>The average value across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The average value of valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time2Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the average value across active query minute buckets for Time 2, with the unit included.</para>
+            /// <para>The display string for the average value of valid query minute buckets in Time 2, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3s</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Time2DisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 2 average value across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 2 average value of valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -222,14 +222,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The dual-window comparison of the sum of metric values across active query minute buckets for the CHANGED report. This field is returned only for CHANGED reports.</para>
+        /// <para>The dual-window comparison of the sum of metric values for valid query minute buckets for CHANGED reports. Returned only in CHANGED reports.</para>
         /// </summary>
         [NameInMap("Sum")]
         [Validation(Required=false)]
         public ItemsMetricValuesValueSum Sum { get; set; }
         public class ItemsMetricValuesValueSum : TeaModel {
             /// <summary>
-            /// <para>The change rate of the sum of metric values across active query minute buckets, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</para>
+            /// <para>The change rate of the sum of metric values for valid query minute buckets, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? ChangeRatePercent { get; set; }
 
             /// <summary>
-            /// <para>The sum of metric values across active query minute buckets for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The sum of metric values for valid query minute buckets in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time1Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the sum of metric values across active query minute buckets for Time 1, with the unit included.</para>
+            /// <para>The display string for the sum of metric values for valid query minute buckets in Time 1, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60s</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Time1DisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 1 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 1 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time1RatioPercent { get; set; }
 
             /// <summary>
-            /// <para>The sum of metric values across active query minute buckets for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The sum of metric values for valid query minute buckets in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>180</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time2Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the sum of metric values across active query minute buckets for Time 2, with the unit included.</para>
+            /// <para>The display string for the sum of metric values for valid query minute buckets in Time 2, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180s</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Time2DisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The percentage of this Pattern&quot;s Time 2 sum of metric values across active query minute buckets relative to the sum of the corresponding statistics for all results before dimension filtering in the current report. A value of 10 indicates 10%.</para>
+            /// <para>The percentage of the Time 2 sum of metric values for valid query minute buckets for this pattern in the sum of the corresponding statistical values of all results before filtering for the current report and dimension. A value of 10 indicates 10%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -301,14 +301,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The dual-window comparison of the peak value in a single minute bucket for the CHANGED report. This field is returned only for CHANGED reports.</para>
+        /// <para>The dual-window comparison of the peak value of a single minute bucket for CHANGED reports. Returned only in CHANGED reports.</para>
         /// </summary>
         [NameInMap("Max")]
         [Validation(Required=false)]
         public ItemsMetricValuesValueMax Max { get; set; }
         public class ItemsMetricValuesValueMax : TeaModel {
             /// <summary>
-            /// <para>The change rate of the peak value in a single minute bucket, calculated as (Time 2 value − Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. When the Time 1 value is 0, a finite change rate cannot be calculated. This field may not be returned and must not be treated as 0%.</para>
+            /// <para>The change rate of the peak value of a single minute bucket, calculated as (Time 2 value - Time 1 value) / Time 1 value × 100. A value of 200 indicates a 200% increase. If the Time 1 value is 0, a finite change rate cannot be calculated. In this case, this field may not be returned and should not be considered as 0%.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? ChangeRatePercent { get; set; }
 
             /// <summary>
-            /// <para>The peak value in a single minute bucket for Time 1. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The peak value of a single minute bucket in Time 1. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time1Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the peak value in a single minute bucket for Time 1, with the unit included.</para>
+            /// <para>The display string for the peak value of a single minute bucket in Time 1, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3s</para>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Time1DisplayValue { get; set; }
 
             /// <summary>
-            /// <para>The peak value in a single minute bucket for Time 2. The unit depends on MetricCode: count for QUERY_COUNT, seconds for CPU_COST, and GB (1 GB = 1024³ bytes) for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE.</para>
+            /// <para>The peak value of a single minute bucket in Time 2. The unit is determined by MetricCode: times for QUERY_COUNT, seconds for CPU_COST, and GB for SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE (calculated as 1 GB = 1024³ bytes).</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public double? Time2Value { get; set; }
 
             /// <summary>
-            /// <para>The display string of the peak value in a single minute bucket for Time 2, with the unit included.</para>
+            /// <para>The display string for the peak value of a single minute bucket in Time 2, including the unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9s</para>

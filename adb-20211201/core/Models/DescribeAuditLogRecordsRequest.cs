@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeAuditLogRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>&lt;props=&quot;china&quot;&gt;The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-        /// &lt;props=&quot;intl&quot;&gt;The cluster ID of a Lakehouse Edition cluster.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+        /// &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the IDs of all clusters in a specified region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the IDs of all clusters in a specific region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database on which the target SQL statement is executed.</para>
+        /// <para>The name of the database in which the target SQL statement is executed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>adb_demo</para>
@@ -35,11 +35,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time is displayed in UTC and in the yyyy-MM-ddTHH:mmZ format.</para>
+        /// <para>The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The end time must be later than the start time.</description></item>
-        /// <item><description>The interval between the start time and the end time cannot exceed 24 hours.</description></item>
+        /// <item><description>The time span between the start time and the end time cannot exceed 24 hours.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The engine type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>XIHE: audit logs of the default compute engine.</description></item>
-        /// <item><description>AGENT_SERVERLESS: audit logs of the Serverless analytics feature.</description></item>
+        /// <item><description>XIHE: the audit logs of the default compute engine.</description></item>
+        /// <item><description>AGENT_SERVERLESS: the audit logs of the serverless analytics feature.</description></item>
         /// </list>
         /// <para>If this parameter is not specified, the default value is XIHE.</para>
         /// 
@@ -76,24 +76,24 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string HostAddress { get; set; }
 
         /// <summary>
-        /// <para>The sort configuration in JSON format. The value is an ordered JSON array that specifies composite sorting based on the input array order. Each element contains the <c>Field</c> and <c>Type</c> parameters. Example: <c>[{&quot;Field&quot;:&quot;ExecutionStartTime&quot;,&quot;Type&quot;:&quot;Desc&quot;},{&quot;Field&quot;:&quot;ScanRows&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>. Details:</para>
+        /// <para>The sort field. The value is a JSON array that specifies the fields by which to sort the results. The results are sorted based on the order of the fields in the array. The JSON array contains the Field and Type parameters. Example: <c>[{&quot;Field&quot;:&quot;ExecutionStartTime&quot;,&quot;Type&quot;:&quot;Desc&quot;},{&quot;Field&quot;:&quot;ScanRows&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c> specifies the field name for sorting. Valid values:</para>
+        /// <item><description><para>Field: the name of the field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>HostAddress</b>: the client address used to connect to the database.</description></item>
+        /// <item><description><b>HostAddress</b>: the address of the client that connects to the database.</description></item>
         /// <item><description><b>UserName</b>: the username.</description></item>
-        /// <item><description><b>ExecutionStartTime</b>: the start time of the target SQL statement execution.</description></item>
+        /// <item><description><b>ExecutionStartTime</b>: the start time when the target SQL statement is executed.</description></item>
         /// <item><description><b>QueryTime</b>: the execution duration of the target SQL statement.</description></item>
-        /// <item><description><b>PeakMemoryUsage</b>: the peak memory usage during the execution of the target SQL statement.</description></item>
-        /// <item><description><b>ScanRows</b>: the number of scanned rows for tasks with a data source.</description></item>
-        /// <item><description><b>ScanSize</b>: the volume of scanned data.</description></item>
-        /// <item><description><b>ScanTime</b>: the total time consumed by data scanning.</description></item>
-        /// <item><description><b>PlanningTime</b>: the time consumed by execution plan generation.</description></item>
+        /// <item><description><b>PeakMemoryUsage</b>: the peak memory usage when the target SQL statement is executed.</description></item>
+        /// <item><description><b>ScanRows</b>: the number of scanned data rows for tasks with data sources.</description></item>
+        /// <item><description><b>ScanSize</b>: the amount of scanned data.</description></item>
+        /// <item><description><b>ScanTime</b>: the total time consumed to scan data.</description></item>
+        /// <item><description><b>PlanningTime</b>: the time consumed to generate the execution plan.</description></item>
         /// <item><description><b>WallTime</b>: the cumulative CPU time of all operators in the query across all nodes.</description></item>
         /// <item><description><b>ProcessID</b>: the process ID.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><c>Type</c> specifies the sort order. Valid values:</para>
+        /// <item><description><para>Type: the sort order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Desc</b>: descending order.</description></item>
         /// <item><description><b>Asc</b>: ascending order.</description></item>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The sort order of SQL statements by execution time. Valid values:</para>
+        /// <para>The sort order of the SQL statements by execution time. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>asc</b>: ascending order.</description></item>
         /// <item><description><b>desc</b>: descending order.</description></item>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The process ID of the SQL query, used to filter audit logs of a specified process.</para>
+        /// <para>The process ID of the SQL query, which is used to filter the audit logs of a specific process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20210608175202172016166249034536****</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ProxyUser { get; set; }
 
         /// <summary>
-        /// <para>A string value that is used as a keyword to filter the returned results.</para>
+        /// <para>The keyword used to search the returned results. You can specify a string value as the keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>adb</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The SQL statement type. Valid values:</para>
+        /// <para>The type of the SQL statement. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>DELETE</b></description></item>
         /// <item><description><b>SELECT</b></description></item>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <item><description><b>CREATE</b></description></item>
         /// </list>
         /// <remarks>
-        /// <para>Only one type can be specified at a time. If this parameter is left empty, all types are queried by default.</para>
+        /// <para>You can specify only one SQL statement type for each query. If this parameter is left empty, all types of SQL statements are queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -231,9 +231,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SqlType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time is displayed in UTC and in the yyyy-MM-ddTHH:mmZ format.</para>
+        /// <para>The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried.</para>
+        /// <para>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you disable the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -244,10 +244,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the target SQL statement is executed successfully. Valid values:</para>
+        /// <para>Specifies whether the target SQL statement is successfully executed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The SQL statement is executed successfully.</description></item>
-        /// <item><description><b>false</b>: The SQL statement fails to be executed.</description></item>
+        /// <item><description><b>true</b>: The execution is successful.</description></item>
+        /// <item><description><b>false</b>: The execution fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Succeed { get; set; }
 
         /// <summary>
-        /// <para>The username that executes the target SQL statement.</para>
+        /// <para>The username of the user who executes the target SQL statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

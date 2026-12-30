@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateApsKafkaHudiJobRequest : TeaModel {
         /// <summary>
-        /// <para>The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account. In the RAM role, the Alibaba Cloud account to which AnalyticDB for MySQL belongs is configured as a trusted account for the Alibaba Cloud account to which Kafka belongs.</para>
+        /// <para>The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account.
+        /// The Alibaba Cloud account to which AnalyticDB for MySQL belongs must be configured as a trusted account for the Alibaba Cloud account to which the Kafka instance belongs in the RAM role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aps</para>
@@ -33,9 +34,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The advanced configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>test.adv.config=value</para>
         /// </summary>
         [NameInMap("AdvancedConfig")]
         [Validation(Required=false)]
@@ -50,7 +49,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<CreateApsKafkaHudiJobRequestColumns> Columns { get; set; }
         public class CreateApsKafkaHudiJobRequestColumns : TeaModel {
             /// <summary>
-            /// <para>The name of the target field.</para>
+            /// <para>The name of the destination field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b</para>
@@ -60,7 +59,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string MapName { get; set; }
 
             /// <summary>
-            /// <para>The data type of the target field.</para>
+            /// <para>The data type of the destination field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>string</para>
@@ -94,7 +93,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the target region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -116,11 +115,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DataFormatType { get; set; }
 
         /// <summary>
-        /// <para>The data output format. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Single: the source is a single-line JSON record.</description></item>
-        /// <item><description>Multi: the source is a JSON array. A single JSON record must be output.</description></item>
-        /// </list>
+        /// <para>The data output format. Valid values:
+        /// Single: The source data is a single-line JSON record.
+        /// Multi: The source data is a JSON array. A single JSON record must be output.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Single</para>
@@ -151,7 +148,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The full data synchronization configurations.</para>
+        /// <para>The full synchronization configurations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2ACU</para>
@@ -161,7 +158,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FullComputeUnit { get; set; }
 
         /// <summary>
-        /// <para>The advanced HUDI configurations for the target.</para>
+        /// <para>The advanced Hudi configurations for the destination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hoodie.keep.min.commits=20</para>
@@ -171,7 +168,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string HudiAdvancedConfig { get; set; }
 
         /// <summary>
-        /// <para>The incremental data synchronization configurations.</para>
+        /// <para>The incremental synchronization configurations.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -182,15 +179,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string IncrementalComputeUnit { get; set; }
 
         /// <summary>
-        /// <para>Specifies the JSON nesting parse level. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>0: does not parse JSON.</description></item>
-        /// <item><description>1: parses one level.</description></item>
-        /// <item><description>2: parses two levels.</description></item>
-        /// <item><description>3: parses three levels.</description></item>
-        /// <item><description>4: parses four levels.
-        /// Default value: 1. For more information about the JSON nesting parse strategy, see JSON parsing levels and schema field inference examples.</description></item>
-        /// </list>
+        /// <para>The JSON nesting parse level. Valid values:
+        /// 0: does not parse the JSON data.
+        /// 1: parses one level.
+        /// 2: parses two levels.
+        /// 3: parses three levels.
+        /// 4: parses four levels.
+        /// Default value: 1. For more information about the JSON nesting parse strategy, see JSON parse levels and schema field inference examples.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -230,7 +225,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? LakehouseId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of messages to consume per trigger.</para>
+        /// <para>The maximum number of messages consumed per trigger.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50000</para>
@@ -240,7 +235,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? MaxOffsetsPerTrigger { get; set; }
 
         /// <summary>
-        /// <para>The destination data lakehouse address, which is the complete OSS path.</para>
+        /// <para>The destination data lakehouse address, which is a complete OSS path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test-xx-zzz/yyy/</para>
@@ -270,7 +265,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<Dictionary<string, object>> PartitionSpecs { get; set; }
 
         /// <summary>
-        /// <para>The primary key settings, including the UUID strategy and the mapping strategy. Details:
+        /// <para>The primary key settings, including the UUID strategy and the mapping strategy.
         /// UUID strategy: &quot;Strategy&quot;: &quot;uuid&quot;.
         /// Mapping strategy:
         /// &quot;Strategy&quot;: &quot;mapping&quot;,
@@ -278,8 +273,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         ///  &quot;f1&quot;,
         ///  &quot;f2&quot;
         /// ],
-        /// &quot;RecordVersionField&quot;:&quot;xxx&quot;
-        /// RecordVersionField specifies the HUDI record version.</para>
+        /// &quot;RecordVersionField&quot;: &quot;xxx&quot;
+        /// RecordVersionField specifies the Hudi record version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;Strategy&quot;: &quot;mapping&quot;</para>
@@ -321,12 +316,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SourceRegionId { get; set; }
 
         /// <summary>
-        /// <para>The starting consumption offset for Kafka. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>begin_cursor: the earliest offset.</description></item>
-        /// <item><description>end_cursor: the latest offset.</description></item>
-        /// <item><description>timestamp: a specified timestamp.</description></item>
-        /// </list>
+        /// <para>The starting consumption offset for Kafka. Valid values:
+        /// begin_cursor: the earliest offset.
+        /// end_cursor: the latest offset.
+        /// timestamp: a specified timestamp.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -348,17 +341,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The target generation rule.</para>
+        /// <para>The destination generation rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>NEW</para>
         /// </summary>
         [NameInMap("TargetGenerateRule")]
         [Validation(Required=false)]
         public string TargetGenerateRule { get; set; }
 
         /// <summary>
-        /// <para>The target type.</para>
+        /// <para>The destination type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>

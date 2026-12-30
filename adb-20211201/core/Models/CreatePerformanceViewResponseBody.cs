@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The creation result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SUCCESS</b>: succeeded.</description></item>
-        /// <item><description><b>FAILED</b>: failed.</description></item>
+        /// <item><description><b>SUCCESS</b>: success</description></item>
+        /// <item><description><b>FAILED</b>: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

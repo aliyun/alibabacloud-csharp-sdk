@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The array of data sources.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;CreateTime&quot;:&quot;2024-01-10 14:44:33&quot;,&quot;DatasourceDescription&quot;:&quot;Sample data source&quot;,&quot;DatasourceId&quot;:1,&quot;DatasourceName&quot;:&quot;example-source&quot;,&quot;DatasourceType&quot;:&quot;SLS&quot;,&quot;HasJob&quot;:false}]</para>
+        /// <para>[{&quot;CreateTime&quot;:&quot;2024-01-10 14:44:33&quot;,&quot;DatasourceDescription&quot;:&quot;Example data source&quot;,&quot;DatasourceId&quot;:1,&quot;DatasourceName&quot;:&quot;example-source&quot;,&quot;DatasourceType&quot;:&quot;SLS&quot;,&quot;HasJob&quot;:false}]</para>
         /// </summary>
         [NameInMap("ApsDatasources")]
         [Validation(Required=false)]

@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DestinationEndpointRegion { get; set; }
 
             /// <summary>
-            /// <para>The partition list.</para>
+            /// <para>The list of partitions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>

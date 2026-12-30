@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The cluster status list.</para>
+        /// <para>The list of cluster statuses.</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]

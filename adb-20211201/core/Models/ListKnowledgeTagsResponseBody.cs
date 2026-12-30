@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public ListKnowledgeTagsResponseBodyData Data { get; set; }
         public class ListKnowledgeTagsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The location of the knowledge base file.</para>
+            /// <para>The address of the knowledge base file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket/doc.pdf</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the request is successful. Valid values:</para>
+            /// <para>Indicates whether the request was successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Successful.</description></item>
-            /// <item><description><b>false</b>: Failed.</description></item>
+            /// <item><description><b>true</b>: The request was successful.</description></item>
+            /// <item><description><b>false</b>: The request failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The details of the list.</para>
+            /// <para>The list details.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]

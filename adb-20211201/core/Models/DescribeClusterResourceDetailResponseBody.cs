@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeClusterResourceDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The operation status or POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The queried resource usage.</para>
+        /// <para>The detailed usage of cluster resources.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeClusterResourceDetailResponseBodyData Data { get; set; }
         public class DescribeClusterResourceDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</para>
+            /// <para>The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</para>
+            /// <para>The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0ACU</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string FreeComputeResource { get; set; }
 
             /// <summary>
-            /// <para>The resource groups.</para>
+            /// <para>The list of resource groups.</para>
             /// </summary>
             [NameInMap("ResourceGroupList")]
             [Validation(Required=false)]
             public List<DescribeClusterResourceDetailResponseBodyDataResourceGroupList> ResourceGroupList { get; set; }
             public class DescribeClusterResourceDetailResponseBodyDataResourceGroupList : TeaModel {
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter. This parameter is not applicable.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ClusterMode { get; set; }
 
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter. This parameter is not applicable.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -85,12 +85,12 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ClusterSizeResource { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:</para>
+                /// <para>Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b></description></item>
-                /// <item><description><b>false</b></description></item>
+                /// <item><description><b>True</b>: The spot instance feature is enabled.</description></item>
+                /// <item><description><b>False</b>: The spot instance feature is disabled.</description></item>
                 /// </list>
-                /// <para>The True value is returned only for job resource groups.</para>
+                /// <para>This parameter can be set to True only for job resource groups.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public bool? EnableSpot { get; set; }
 
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter. This parameter is not applicable.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public int? MaxClusterCount { get; set; }
 
                 /// <summary>
-                /// <para>The maximum amount of reserved computing resources.</para>
+                /// <para>The maximum reserved compute resources, in ACUs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>128ACU</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string MaxComputeResource { get; set; }
 
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter. This parameter is not applicable.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public int? MinClusterCount { get; set; }
 
                 /// <summary>
-                /// <para>The minimum amount of reserved computing resources.</para>
+                /// <para>The minimum reserved compute resources, in ACUs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16ACU</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public long? PoolId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the resource group.</para>
+                /// <para>The resource group name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testadb</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string PoolName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the resource group.</para>
+                /// <para>The resource group type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>interactive</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string PoolType { get; set; }
 
                 /// <summary>
-                /// <para>The user of the resource group.</para>
+                /// <para>The users in the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user1</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string PoolUsers { get; set; }
 
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter. This parameter is not applicable.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -190,11 +190,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public int? RunningClusterCount { get; set; }
 
                 /// <summary>
-                /// <para>The status of the resource group. Valid values:</para>
+                /// <para>The resource group status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>running</b></description></item>
-                /// <item><description><b>deleting</b></description></item>
-                /// <item><description><b>scaling</b></description></item>
+                /// <item><description><b>running</b>: The resource group is running.</description></item>
+                /// <item><description><b>deleting</b>: The resource group is being deleted.</description></item>
+                /// <item><description><b>scaling</b>: The resource group is undergoing a specification change.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</para>
+            /// <para>The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>24ACU</para>

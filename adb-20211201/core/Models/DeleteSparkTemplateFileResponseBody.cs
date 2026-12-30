@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>Indicates whether the template file is deleted. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: The deletion succeeded.</description></item>
+            /// <item><description><b>false</b>: The deletion failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

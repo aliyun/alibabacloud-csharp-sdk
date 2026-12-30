@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class GenerateSqlBySemanticSqlRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ADB cluster.</para>
+        /// <para>The ADB cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The SQL statement that queries the semantic view.</para>
+        /// <para>The SQL statement for querying semantic views.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

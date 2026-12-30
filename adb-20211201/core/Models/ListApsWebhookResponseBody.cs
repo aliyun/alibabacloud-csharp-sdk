@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The webhook array.</para>
+        /// <para>The array of webhooks.</para>
         /// </summary>
         [NameInMap("Webhook")]
         [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Url { get; set; }
 
             /// <summary>
-            /// <para>The webhook ID.</para>
+            /// <para>The ID of the webhook to be deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para><b>35</b>*</para>

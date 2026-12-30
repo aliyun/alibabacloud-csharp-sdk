@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string CrawlerInfo { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ADB instance. This parameter specifies the resource-level scope of the operation.</para>
+        /// <para>The ID of the AnalyticDB for MySQL instance. This parameter specifies the resource-level scope of the operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

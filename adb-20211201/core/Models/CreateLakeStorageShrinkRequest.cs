@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateLakeStorageShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure request idempotence. If you use the same token for requests with different parameters, the IdempotentParameterMismatch error is returned.</para>
+        /// <para>The client token for idempotency. If the same token is used for requests with different parameters, the IdempotentParameterMismatch error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b2cd****3efg</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>When you create a lake storage, permissions are automatically granted to the Resource Access Management (RAM) users and the primary account used for the operation. You can increase additional authorizations for the primary account here.</para>
+        /// <para>When you create a lake storage, permissions are automatically granted to the Resource Access Management (RAM) users and the Alibaba Cloud account that perform the operation. You can use this parameter to increase additional authorizations for the Alibaba Cloud account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Account&quot;:&quot;1234567890123456&quot;,&quot;Read&quot;:true,&quot;Type&quot;:&quot;CUSTOMER&quot;,&quot;Write&quot;:true}]</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeDBClusterSSLResponseBody : TeaModel {
         /// <summary>
-        /// <para>The endpoint that is protected by SSL encryption.</para>
+        /// <para>The SSL-protected connection endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>amv-*********.ads.aliyuncs.com</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).</para>
+        /// <para>The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-10-11T08:16:43Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>348303D8-6F42-5141-9B00-A6EECA1E37B6</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether SSL encryption is enabled. Default value: true. Valid values:</para>
+        /// <para>Specifies whether SSL is enabled. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>true: enabled</description></item>
-        /// <item><description>false: disabled</description></item>
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

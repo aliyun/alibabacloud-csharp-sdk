@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string AINodeSpec { get; set; }
 
         /// <summary>
-        /// <para>The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
+        /// <para>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter.</para>
+        /// <para>Specify the unit when you set this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:</para>
+        /// <para>Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true (default): Yes.</description></item>
         /// <item><description>false: No.</description></item>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ProductForm { get; set; }
 
         /// <summary>
-        /// <para>The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</para>
+        /// <para>The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enterprise_version</para>
@@ -110,9 +110,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The number of reserved nodes. </para>
         /// <list type="bullet">
-        /// <item><description>For Enterprise Edition, the default value is 3 and the step is 3.</description></item>
+        /// <item><description>For Enterprise Edition, the default value is 3, and the step size is 3.</description></item>
         /// <item><description>For Basic Edition, the default value is 1.<remarks>
-        /// <para>Specify this parameter only when ProductForm is set to IntegrationForm.</para>
+        /// <para>This parameter is required only when ProductForm is set to IntegrationForm.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.</para>
+        /// <para>Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -138,9 +138,29 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ReservedNodeSize { get; set; }
 
         /// <summary>
-        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
+        /// <para>The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("RoutingControllerNodeCountPaid")]
+        [Validation(Required=false)]
+        public int? RoutingControllerNodeCountPaid { get; set; }
+
+        /// <summary>
+        /// <para>The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, <c>4</c> indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>4</para>
+        /// </summary>
+        [NameInMap("RoutingControllerNodeSize")]
+        [Validation(Required=false)]
+        public string RoutingControllerNodeSize { get; set; }
+
+        /// <summary>
+        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter.</para>
+        /// <para>Specify the unit when you set this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

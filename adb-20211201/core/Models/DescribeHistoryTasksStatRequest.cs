@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeHistoryTasksStatRequest : TeaModel {
         /// <summary>
-        /// <para>The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than the specified value. Default value: 0, which indicates no limit.</para>
+        /// <para>The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than this value. Default value: 0, which indicates no limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// </description></item>
         /// <item><description><para><b>Failed</b>: Failed.</para>
         /// </description></item>
-        /// <item><description><para><b>Cancelling</b>: Cancelling.</para>
+        /// <item><description><para><b>Cancelling</b>: Canceling.</para>
         /// </description></item>
         /// <item><description><para><b>Canceled</b>: Canceled.</para>
         /// </description></item>
         /// <item><description><para><b>Waiting</b>: Waiting for the scheduled time.</para>
         /// </description></item>
         /// </list>
-        /// <para>Separate multiple values with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.</para>
+        /// <para>Separate multiple values with commas (,). If this parameter is left empty, all statuses are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Scheduled</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to the specified value. Default value: 0, which indicates no limit.</para>
+        /// <para>The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to this value. Default value: 0, which indicates no limit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? ToExecTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Only tasks whose start time is earlier than the specified end time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time of the query. Only tasks whose start time is earlier than this time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeAuditLogRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>&lt;props=&quot;china&quot;&gt;The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-        /// &lt;props=&quot;intl&quot;&gt;The cluster ID of a Lakehouse Edition cluster.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+        /// &lt;props=&quot;intl&quot;&gt;The ID of the Data Lakehouse Edition cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>amv-t4nj8619bz2w3****</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ConnId { get; set; }
 
             /// <summary>
-            /// <para>The name of the database on which the target SQL statement is executed.</para>
+            /// <para>The name of the database in which the target SQL statement is executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>adb_demo</para>
@@ -48,7 +48,33 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DBName { get; set; }
 
             /// <summary>
-            /// <para>The start time of the target SQL statement execution. The time is displayed in local time and in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <list type="bullet">
+            /// <item><description>For Serverless SQL execution, this field is returned and indicates the error code if an exception occurs.</description></item>
+            /// <item><description>For data warehouse instance SQL execution, this field is not returned if an exception occurs.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>XX_ERROR</para>
+            /// </summary>
+            [NameInMap("ErrorCode")]
+            [Validation(Required=false)]
+            public string ErrorCode { get; set; }
+
+            /// <summary>
+            /// <list type="bullet">
+            /// <item><description>For Serverless SQL execution, this field is returned and indicates the error message if an exception occurs.</description></item>
+            /// <item><description>For data warehouse instance SQL execution, this field is not returned if an exception occurs.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>line 1:8: Column &quot;xxx&quot; cannot be resolved. Did you mean &quot;xxx&quot; or &quot;xxxx&quot;?</para>
+            /// </summary>
+            [NameInMap("ErrorMessage")]
+            [Validation(Required=false)]
+            public string ErrorMessage { get; set; }
+
+            /// <summary>
+            /// <para>The start time when the target SQL statement is executed. The time is displayed in the local time zone and in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-12 10:10:00</para>
@@ -58,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ExecuteTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the target SQL statement execution, represented as a millisecond timestamp.</para>
+            /// <para>The start time when the target SQL statement is executed. The value is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1774600396584</para>
@@ -121,10 +147,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string SQLType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the target SQL statement is executed successfully. Valid values:</para>
+            /// <para>Indicates whether the target SQL statement is successfully executed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The SQL statement is executed successfully.</description></item>
-            /// <item><description><b>false</b>: The SQL statement fails to be executed.</description></item>
+            /// <item><description><b>true</b>: The execution is successful.</description></item>
+            /// <item><description><b>false</b>: The execution fails.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +161,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Succeed { get; set; }
 
             /// <summary>
-            /// <para>The execution duration of the target SQL statement. Unit: milliseconds (ms).</para>
+            /// <para>The execution duration of the target SQL statement. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>216</para>
@@ -145,7 +171,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TotalTime { get; set; }
 
             /// <summary>
-            /// <para>The username that executes the target SQL statement.</para>
+            /// <para>The username of the user who executes the target SQL statement.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -187,7 +213,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6974</para>

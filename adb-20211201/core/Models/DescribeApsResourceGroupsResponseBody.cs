@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeApsResourceGroupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the resource groups.</para>
+        /// <para>The list of resource group information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeApsResourceGroupsResponseBodyData Data { get; set; }
         public class DescribeApsResourceGroupsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The resource groups.</para>
+            /// <para>The list of resource groups.</para>
             /// </summary>
             [NameInMap("ResourceGroups")]
             [Validation(Required=false)]
@@ -26,10 +26,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <summary>
                 /// <para>Indicates whether the resource group is available. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>True</b></para>
-                /// </description></item>
-                /// <item><description><para><b>False</b></para>
-                /// </description></item>
+                /// <item><description><b>True</b>: Available.</description></item>
+                /// <item><description><b>False</b>: Unavailable.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -40,7 +38,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public bool? Available { get; set; }
 
                 /// <summary>
-                /// <para>The resource gradient values.</para>
+                /// <para>The list of resource gradient values.</para>
                 /// </summary>
                 [NameInMap("CuOptions")]
                 [Validation(Required=false)]
@@ -59,14 +57,12 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <summary>
                 /// <para>The type of the resource group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Interactive</b></para>
-                /// </description></item>
-                /// <item><description><para><b>Job</b></para>
+                /// <item><description><b>Interactive</b></description></item>
+                /// <item><description><b>Job</b><remarks>
+                /// <para>For more information about Data Lakehouse Edition resource groups, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource group overview</a>.</para>
+                /// </remarks>
                 /// </description></item>
                 /// </list>
-                /// <remarks>
-                /// <para>For more information about resource groups in Data Lakehouse Edition, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource groups</a>.</para>
-                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Job</para>
@@ -76,7 +72,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string GroupType { get; set; }
 
                 /// <summary>
-                /// <para>The remaining computing resources, in ACU.</para>
+                /// <para>The remaining compute resource. Unit: ACU.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>512</para>
@@ -86,12 +82,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public int? LeftComputeResource { get; set; }
 
                 /// <summary>
-                /// <para>The maximum reserved computing resources, in ACU.</para>
+                /// <para>The maximum reserved compute resource. Unit: ACU.</para>
                 /// <list type="bullet">
-                /// <item><description><para>If GroupType is <b>Interactive</b>, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.</para>
-                /// </description></item>
-                /// <item><description><para>If GroupType is <b>Job</b>, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.</para>
-                /// </description></item>
+                /// <item><description>When GroupType is <b>Interactive</b>, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.</description></item>
+                /// <item><description>When GroupType is <b>Job</b>, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -102,12 +96,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public int? MaxComputeResource { get; set; }
 
                 /// <summary>
-                /// <para>The minimum reserved computing resources, in ACU.</para>
+                /// <para>The minimum reserved compute resource. Unit: ACU.</para>
                 /// <list type="bullet">
-                /// <item><description><para>If GroupType is <b>Interactive</b>, the minimum reserved computing resources are 16 ACU.</para>
-                /// </description></item>
-                /// <item><description><para>If GroupType is <b>Job</b>, the minimum reserved computing resources are 0 ACU.</para>
-                /// </description></item>
+                /// <item><description>When GroupType is <b>Interactive</b>, the minimum reserved compute resource is 16 ACU.</description></item>
+                /// <item><description>When GroupType is <b>Job</b>, the minimum reserved compute resource is 0 ACU.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -120,12 +112,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The step size of the resource group, in ACU.</para>
+            /// <para>The step size of the resource group. Unit: ACU.</para>
             /// <list type="bullet">
-            /// <item><description><para>If GroupType is <b>Interactive</b>, the step size is 16 ACU.</para>
-            /// </description></item>
-            /// <item><description><para>If GroupType is <b>Job</b>, the step size is 8 ACU.</para>
-            /// </description></item>
+            /// <item><description>When GroupType is <b>Interactive</b>, the step size is 16 ACU.</description></item>
+            /// <item><description>When GroupType is <b>Job</b>, the step size is 8 ACU.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -148,12 +138,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>Additional information about the call. Valid values:</para>
+        /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Success is returned if the request is successful.</para>
-        /// </description></item>
-        /// <item><description><para>An error code is returned if the request fails.</para>
-        /// </description></item>
+        /// <item><description>Success: The request is successful.</description></item>
+        /// <item><description>Specific error code: An exception occurred during the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -174,12 +162,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>True</b></para>
-        /// </description></item>
-        /// <item><description><para><b>False</b></para>
-        /// </description></item>
+        /// <item><description><b>True</b>: Successful.</description></item>
+        /// <item><description><b>False</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

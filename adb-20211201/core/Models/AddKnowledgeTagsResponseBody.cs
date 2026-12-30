@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The number of tags that are successfully modified.</para>
+            /// <para>The number of tags that are successfully updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>Indicates whether the request is successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The request is successful.</description></item>
-            /// <item><description><b>false</b>: The request fails.</description></item>
+            /// <item><description><b>true</b>: Successful.</description></item>
+            /// <item><description><b>false</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

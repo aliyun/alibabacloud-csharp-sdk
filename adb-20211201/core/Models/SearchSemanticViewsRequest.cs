@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The text content to search.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sales revenue</para>
+        /// <para>Sales</para>
         /// </summary>
         [NameInMap("QueryText")]
         [Validation(Required=false)]

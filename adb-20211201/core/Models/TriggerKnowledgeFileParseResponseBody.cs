@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The description of the operation result. If the operation fails, this parameter indicates the cause or the security error code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Submitted for reparsing</para>
+            /// <para>Reparse task submitted</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The status before the submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, and DUPLICATED. This parameter is returned only when the operation is successful.</para>
+            /// <para>The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, or DUPLICATED. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string PreviousStatus { get; set; }
 
             /// <summary>
-            /// <para>The status after the submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.</para>
+            /// <para>The status after submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PENDING</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ProcessStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the operation is successful. If the operation fails, the Data parameter contains only the Success and Message parameters.</para>
+            /// <para>Indicates whether the operation was successful. If the operation fails, Data contains only Success and Message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

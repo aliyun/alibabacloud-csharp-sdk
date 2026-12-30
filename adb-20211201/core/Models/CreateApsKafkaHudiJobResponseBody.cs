@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateApsKafkaHudiJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The code, which is the same as the HTTP status code.</para>
+        /// <para>The status code. The value is the same as the HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -60,11 +60,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>True: successful.</description></item>
-        /// <item><description>False: unsuccessful.</description></item>
-        /// </list>
+        /// <para>Indicates whether the request is successful. Valid values:
+        /// true: The request is successful.
+        /// false: The request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

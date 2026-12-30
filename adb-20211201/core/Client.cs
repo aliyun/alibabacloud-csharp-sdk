@@ -545,12 +545,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for a cluster.</para>
+        /// <para>Applies for a public network connection endpoint for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -604,12 +604,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for a cluster.</para>
+        /// <para>Applies for a public network connection endpoint for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -663,12 +663,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for a cluster.</para>
+        /// <para>Applies for a public network connection endpoint for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -686,12 +686,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for a cluster.</para>
+        /// <para>Applies for a public network connection endpoint for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -714,7 +714,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -781,7 +781,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -848,7 +848,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -871,7 +871,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -889,7 +889,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</para>
+        /// <para>Creates a VPC elastic network interface (ENI) for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -936,7 +936,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</para>
+        /// <para>Creates a VPC elastic network interface (ENI) for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -983,7 +983,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</para>
+        /// <para>Creates a VPC elastic network interface (ENI) for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1006,7 +1006,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a VPC and an elastic network interface controller (NIC) for a cluster.</para>
+        /// <para>Creates a VPC elastic network interface (ENI) for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1214,7 +1214,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1279,7 +1279,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1344,7 +1344,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1367,7 +1367,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1385,12 +1385,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a resource group.</para>
+        /// <para>Binds a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1440,12 +1440,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a resource group.</para>
+        /// <para>Binds a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1495,12 +1495,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a resource group.</para>
+        /// <para>Binds a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1518,12 +1518,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a resource group.</para>
+        /// <para>Binds a resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1537,6 +1537,142 @@ namespace AlibabaCloud.SDK.Adb20211201
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await BindDBResourceGroupWithUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelOperatorTaskResponse
+        /// </returns>
+        public CancelOperatorTaskResponse CancelOperatorTaskWithOptions(CancelOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemIds))
+            {
+                query["ItemIds"] = request.ItemIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelOperatorTaskResponse
+        /// </returns>
+        public async Task<CancelOperatorTaskResponse> CancelOperatorTaskWithOptionsAsync(CancelOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemIds))
+            {
+                query["ItemIds"] = request.ItemIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelOperatorTaskResponse
+        /// </returns>
+        public CancelOperatorTaskResponse CancelOperatorTask(CancelOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CancelOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\&quot;s OSS, and items that have already acquired publishing rights are not forcibly interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelOperatorTaskResponse
+        /// </returns>
+        public async Task<CancelOperatorTaskResponse> CancelOperatorTaskAsync(CancelOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CancelOperatorTaskWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1677,7 +1813,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels the execution of Spark SQL.</para>
+        /// <para>Cancels the execution of a Spark SQL statement.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1685,7 +1821,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>The public endpoint for the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// <item><description>The VPC endpoint for the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1738,7 +1874,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels the execution of Spark SQL.</para>
+        /// <para>Cancels the execution of a Spark SQL statement.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1746,7 +1882,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>The public endpoint for the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// <item><description>The VPC endpoint for the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1799,7 +1935,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels the execution of Spark SQL.</para>
+        /// <para>Cancels the execution of a Spark SQL statement.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1807,7 +1943,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>The public endpoint for the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// <item><description>The VPC endpoint for the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1828,7 +1964,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels the execution of Spark SQL.</para>
+        /// <para>Cancels the execution of a Spark SQL statement.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1836,7 +1972,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>The public endpoint for the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// <item><description>The VPC endpoint for the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -1869,7 +2005,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>Only reports with <c>CancelAvailable</c> set to <c>true</c> can be canceled.</description></item>
         /// <item><description>Completed, failed, or expired reports cannot be canceled.</description></item>
-        /// <item><description>If you repeatedly cancel an already canceled report, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
+        /// <item><description>If you cancel an already canceled report again, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -1936,7 +2072,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>Only reports with <c>CancelAvailable</c> set to <c>true</c> can be canceled.</description></item>
         /// <item><description>Completed, failed, or expired reports cannot be canceled.</description></item>
-        /// <item><description>If you repeatedly cancel an already canceled report, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
+        /// <item><description>If you cancel an already canceled report again, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -2003,7 +2139,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>Only reports with <c>CancelAvailable</c> set to <c>true</c> can be canceled.</description></item>
         /// <item><description>Completed, failed, or expired reports cannot be canceled.</description></item>
-        /// <item><description>If you repeatedly cancel an already canceled report, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
+        /// <item><description>If you cancel an already canceled report again, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -2038,7 +2174,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <list type="bullet">
         /// <item><description>Only reports with <c>CancelAvailable</c> set to <c>true</c> can be canceled.</description></item>
         /// <item><description>Completed, failed, or expired reports cannot be canceled.</description></item>
-        /// <item><description>If you repeatedly cancel an already canceled report, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
+        /// <item><description>If you cancel an already canceled report again, <c>Canceled</c> still returns <c>true</c>, and <c>CancelTime</c> remains the time of the first cancellation.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -2358,7 +2494,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2405,7 +2541,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2452,7 +2588,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2475,7 +2611,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2493,15 +2629,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log synchronization to Simple Log Service.</para>
+        /// <para>Disables log synchronization to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2552,15 +2688,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log synchronization to Simple Log Service.</para>
+        /// <para>Disables log synchronization to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2611,15 +2747,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log synchronization to Simple Log Service.</para>
+        /// <para>Disables log synchronization to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2638,15 +2774,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables log synchronization to Simple Log Service.</para>
+        /// <para>Disables log synchronization to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2665,7 +2801,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</para>
+        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2733,7 +2869,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</para>
+        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2801,7 +2937,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</para>
+        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2819,7 +2955,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.</para>
+        /// <para>Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3070,7 +3206,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
+        /// <para>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3171,7 +3307,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
+        /// <para>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3272,7 +3408,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
+        /// <para>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3295,7 +3431,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
+        /// <para>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3486,7 +3622,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3611,7 +3747,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3736,7 +3872,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3759,7 +3895,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3782,7 +3918,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3877,7 +4013,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3972,7 +4108,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3995,7 +4131,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4377,7 +4513,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an APS pipeline from SLS to an ADB data warehouse.</para>
+        /// <para>Creates an APS link from SLS to an ADB data warehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4557,7 +4693,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an APS pipeline from SLS to an ADB data warehouse.</para>
+        /// <para>Creates an APS link from SLS to an ADB data warehouse.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4737,7 +4873,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an APS pipeline from SLS to an ADB data warehouse.</para>
+        /// <para>Creates an APS link from SLS to an ADB data warehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4755,7 +4891,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an APS pipeline from SLS to an ADB data warehouse.</para>
+        /// <para>Creates an APS link from SLS to an ADB data warehouse.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4934,9 +5070,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
         /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-        /// Temporary backups and regular backups have the same pricing and backup set retention period.</para>
+        /// Temporary backups and regular backups have the same pricing and backup set retention periods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5003,9 +5139,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
         /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-        /// Temporary backups and regular backups have the same pricing and backup set retention period.</para>
+        /// Temporary backups and regular backups have the same pricing and backup set retention periods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5072,9 +5208,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
         /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-        /// Temporary backups and regular backups have the same pricing and backup set retention period.</para>
+        /// Temporary backups and regular backups have the same pricing and backup set retention periods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5097,9 +5233,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
         /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-        /// Temporary backups and regular backups have the same pricing and backup set retention period.</para>
+        /// Temporary backups and regular backups have the same pricing and backup set retention periods.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5122,7 +5258,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5227,6 +5363,14 @@ namespace AlibabaCloud.SDK.Adb20211201
             {
                 query["RestoreType"] = request.RestoreType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeCountPaid))
+            {
+                query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeSize))
+            {
+                query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryVSwitchId))
             {
                 query["SecondaryVSwitchId"] = request.SecondaryVSwitchId;
@@ -5289,7 +5433,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5394,6 +5538,14 @@ namespace AlibabaCloud.SDK.Adb20211201
             {
                 query["RestoreType"] = request.RestoreType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeCountPaid))
+            {
+                query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeSize))
+            {
+                query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryVSwitchId))
             {
                 query["SecondaryVSwitchId"] = request.SecondaryVSwitchId;
@@ -5456,7 +5608,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5479,7 +5631,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5502,7 +5654,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5663,7 +5815,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5824,7 +5976,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5847,7 +5999,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5865,12 +6017,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scaling plan for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Creates an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5948,12 +6100,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scaling plan for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Creates an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6031,12 +6183,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scaling plan for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Creates an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6054,12 +6206,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scaling plan for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Creates an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6077,22 +6229,22 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Formation Crawler metadata discovery task in an ADB instance.</para>
+        /// <para>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</description></item>
-        /// <item><description>The created task configuration is not executed immediately. You must call <c>StartFormationCrawler</c> to start the task.</description></item>
-        /// <item><description>The <c>CrawlerInfo</c> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</description></item>
-        /// <item><description>Note that some parameters, such as <c>classifiers</c> and <c>frequency</c>, require double JSON encoding.</description></item>
-        /// <item><description>The database name <c>dbName</c> is automatically converted to lowercase by the server.</description></item>
-        /// <item><description><c>schemaChangePolicy</c> is required. You must provide both <c>updateRule</c> and <c>deleteRule</c>.</description></item>
-        /// <item><description>Use the <c>RUN_ON_DEMAND</c> scheduling mode to avoid unnecessary repeated scans.</description></item>
-        /// <item><description>Make sure that the product name is <c>adb</c> and the domain name format is <c>adb.{regionId}.aliyuncs.com</c>.</description></item>
-        /// <item><description>After the task is created, you must manually call <c>StartFormationCrawler</c> to trigger the first metadata discovery.</description></item>
+        /// <item><description>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</description></item>
+        /// <item><description>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</description></item>
+        /// <item><description>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</description></item>
+        /// <item><description>The database name specified by dbName is automatically converted to lowercase by the server.</description></item>
+        /// <item><description>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</description></item>
+        /// <item><description>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</description></item>
+        /// <item><description>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</description></item>
+        /// <item><description>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6143,22 +6295,22 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Formation Crawler metadata discovery task in an ADB instance.</para>
+        /// <para>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</description></item>
-        /// <item><description>The created task configuration is not executed immediately. You must call <c>StartFormationCrawler</c> to start the task.</description></item>
-        /// <item><description>The <c>CrawlerInfo</c> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</description></item>
-        /// <item><description>Note that some parameters, such as <c>classifiers</c> and <c>frequency</c>, require double JSON encoding.</description></item>
-        /// <item><description>The database name <c>dbName</c> is automatically converted to lowercase by the server.</description></item>
-        /// <item><description><c>schemaChangePolicy</c> is required. You must provide both <c>updateRule</c> and <c>deleteRule</c>.</description></item>
-        /// <item><description>Use the <c>RUN_ON_DEMAND</c> scheduling mode to avoid unnecessary repeated scans.</description></item>
-        /// <item><description>Make sure that the product name is <c>adb</c> and the domain name format is <c>adb.{regionId}.aliyuncs.com</c>.</description></item>
-        /// <item><description>After the task is created, you must manually call <c>StartFormationCrawler</c> to trigger the first metadata discovery.</description></item>
+        /// <item><description>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</description></item>
+        /// <item><description>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</description></item>
+        /// <item><description>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</description></item>
+        /// <item><description>The database name specified by dbName is automatically converted to lowercase by the server.</description></item>
+        /// <item><description>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</description></item>
+        /// <item><description>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</description></item>
+        /// <item><description>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</description></item>
+        /// <item><description>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6209,22 +6361,22 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Formation Crawler metadata discovery task in an ADB instance.</para>
+        /// <para>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</description></item>
-        /// <item><description>The created task configuration is not executed immediately. You must call <c>StartFormationCrawler</c> to start the task.</description></item>
-        /// <item><description>The <c>CrawlerInfo</c> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</description></item>
-        /// <item><description>Note that some parameters, such as <c>classifiers</c> and <c>frequency</c>, require double JSON encoding.</description></item>
-        /// <item><description>The database name <c>dbName</c> is automatically converted to lowercase by the server.</description></item>
-        /// <item><description><c>schemaChangePolicy</c> is required. You must provide both <c>updateRule</c> and <c>deleteRule</c>.</description></item>
-        /// <item><description>Use the <c>RUN_ON_DEMAND</c> scheduling mode to avoid unnecessary repeated scans.</description></item>
-        /// <item><description>Make sure that the product name is <c>adb</c> and the domain name format is <c>adb.{regionId}.aliyuncs.com</c>.</description></item>
-        /// <item><description>After the task is created, you must manually call <c>StartFormationCrawler</c> to trigger the first metadata discovery.</description></item>
+        /// <item><description>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</description></item>
+        /// <item><description>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</description></item>
+        /// <item><description>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</description></item>
+        /// <item><description>The database name specified by dbName is automatically converted to lowercase by the server.</description></item>
+        /// <item><description>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</description></item>
+        /// <item><description>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</description></item>
+        /// <item><description>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</description></item>
+        /// <item><description>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6243,22 +6395,22 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Formation Crawler metadata discovery task in an ADB instance.</para>
+        /// <para>Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
         /// <item><description>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</description></item>
-        /// <item><description>The created task configuration is not executed immediately. You must call <c>StartFormationCrawler</c> to start the task.</description></item>
-        /// <item><description>The <c>CrawlerInfo</c> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</description></item>
-        /// <item><description>Note that some parameters, such as <c>classifiers</c> and <c>frequency</c>, require double JSON encoding.</description></item>
-        /// <item><description>The database name <c>dbName</c> is automatically converted to lowercase by the server.</description></item>
-        /// <item><description><c>schemaChangePolicy</c> is required. You must provide both <c>updateRule</c> and <c>deleteRule</c>.</description></item>
-        /// <item><description>Use the <c>RUN_ON_DEMAND</c> scheduling mode to avoid unnecessary repeated scans.</description></item>
-        /// <item><description>Make sure that the product name is <c>adb</c> and the domain name format is <c>adb.{regionId}.aliyuncs.com</c>.</description></item>
-        /// <item><description>After the task is created, you must manually call <c>StartFormationCrawler</c> to trigger the first metadata discovery.</description></item>
+        /// <item><description>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</description></item>
+        /// <item><description>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</description></item>
+        /// <item><description>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</description></item>
+        /// <item><description>The database name specified by dbName is automatically converted to lowercase by the server.</description></item>
+        /// <item><description>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</description></item>
+        /// <item><description>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</description></item>
+        /// <item><description>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</description></item>
+        /// <item><description>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6445,7 +6597,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an automatic materialized view recommendation task.</para>
+        /// <para>Creates an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6543,7 +6695,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an automatic materialized view recommendation task.</para>
+        /// <para>Creates an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6641,7 +6793,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an automatic materialized view recommendation task.</para>
+        /// <para>Creates an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6659,7 +6811,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an automatic materialized view recommendation task.</para>
+        /// <para>Creates an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6677,15 +6829,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subdirectory in Object Storage Service (OSS).</para>
+        /// <para>Creates a subdirectory in OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6732,15 +6884,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subdirectory in Object Storage Service (OSS).</para>
+        /// <para>Creates a subdirectory in OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6787,15 +6939,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subdirectory in Object Storage Service (OSS).</para>
+        /// <para>Creates a subdirectory in OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6814,15 +6966,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subdirectory in Object Storage Service (OSS).</para>
+        /// <para>Creates a subdirectory in OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for the center: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6841,7 +6993,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom monitoring dashboard.</para>
+        /// <para>Creates a custom monitoring view.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6925,7 +7077,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom monitoring dashboard.</para>
+        /// <para>Creates a custom monitoring view.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7009,7 +7161,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom monitoring dashboard.</para>
+        /// <para>Creates a custom monitoring view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7027,7 +7179,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom monitoring dashboard.</para>
+        /// <para>Creates a custom monitoring view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7050,12 +7202,12 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</para>
+        /// <para>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</para>
         /// <ol>
-        /// <item><description>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</description></item>
-        /// <item><description>A Super database account exists in the cluster. You can call CreateAccount to create one.</description></item>
-        /// <item><description>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</description></item>
-        /// <item><description>The database specified by SchemaName already exists.</description></item>
+        /// <item><description>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</description></item>
+        /// <item><description>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</description></item>
+        /// <item><description>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</description></item>
+        /// <item><description>The database specified by SchemaName exists.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7115,12 +7267,12 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</para>
+        /// <para>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</para>
         /// <ol>
-        /// <item><description>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</description></item>
-        /// <item><description>A Super database account exists in the cluster. You can call CreateAccount to create one.</description></item>
-        /// <item><description>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</description></item>
-        /// <item><description>The database specified by SchemaName already exists.</description></item>
+        /// <item><description>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</description></item>
+        /// <item><description>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</description></item>
+        /// <item><description>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</description></item>
+        /// <item><description>The database specified by SchemaName exists.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7180,12 +7332,12 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</para>
+        /// <para>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</para>
         /// <ol>
-        /// <item><description>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</description></item>
-        /// <item><description>A Super database account exists in the cluster. You can call CreateAccount to create one.</description></item>
-        /// <item><description>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</description></item>
-        /// <item><description>The database specified by SchemaName already exists.</description></item>
+        /// <item><description>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</description></item>
+        /// <item><description>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</description></item>
+        /// <item><description>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</description></item>
+        /// <item><description>The database specified by SchemaName exists.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7209,12 +7361,12 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</para>
+        /// <para>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</para>
         /// <ol>
-        /// <item><description>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</description></item>
-        /// <item><description>A Super database account exists in the cluster. You can call CreateAccount to create one.</description></item>
-        /// <item><description>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</description></item>
-        /// <item><description>The database specified by SchemaName already exists.</description></item>
+        /// <item><description>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</description></item>
+        /// <item><description>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</description></item>
+        /// <item><description>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</description></item>
+        /// <item><description>The database specified by SchemaName exists.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7239,9 +7391,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Public endpoint of a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>VPC endpoint of a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -7308,9 +7460,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Public endpoint of a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>VPC endpoint of a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -7377,9 +7529,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Public endpoint of a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>VPC endpoint of a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -7406,9 +7558,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Public endpoint of a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.ap-southeast-1.aliyuncs.com</c>.</description></item>
-        /// <item><description>VPC endpoint of a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.ap-southeast-1.aliyuncs.com</c>.<remarks>
-        /// <para>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -7429,17 +7581,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an SQL pattern comparison report.</para>
+        /// <para>Creates a SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares two time windows and asynchronously generates an SQL pattern comparison report.</para>
+        /// <para>Compares two time windows and asynchronously generates a SQL pattern comparison report.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</description></item>
         /// <item><description>The returned <c>ReportId</c> only indicates that the request is accepted. Call <c>DescribeSqlPatternCompareReports</c> to query the report status, and query the details when <c>DetailEnabled</c> is <c>true</c>.</description></item>
-        /// <item><description>Only one report can be generated for the same instance at a time.</description></item>
+        /// <item><description>Only one report can be generated for an instance at a time.</description></item>
         /// <item><description>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -7508,17 +7660,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an SQL pattern comparison report.</para>
+        /// <para>Creates a SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares two time windows and asynchronously generates an SQL pattern comparison report.</para>
+        /// <para>Compares two time windows and asynchronously generates a SQL pattern comparison report.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</description></item>
         /// <item><description>The returned <c>ReportId</c> only indicates that the request is accepted. Call <c>DescribeSqlPatternCompareReports</c> to query the report status, and query the details when <c>DetailEnabled</c> is <c>true</c>.</description></item>
-        /// <item><description>Only one report can be generated for the same instance at a time.</description></item>
+        /// <item><description>Only one report can be generated for an instance at a time.</description></item>
         /// <item><description>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -7587,17 +7739,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an SQL pattern comparison report.</para>
+        /// <para>Creates a SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares two time windows and asynchronously generates an SQL pattern comparison report.</para>
+        /// <para>Compares two time windows and asynchronously generates a SQL pattern comparison report.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</description></item>
         /// <item><description>The returned <c>ReportId</c> only indicates that the request is accepted. Call <c>DescribeSqlPatternCompareReports</c> to query the report status, and query the details when <c>DetailEnabled</c> is <c>true</c>.</description></item>
-        /// <item><description>Only one report can be generated for the same instance at a time.</description></item>
+        /// <item><description>Only one report can be generated for an instance at a time.</description></item>
         /// <item><description>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -7618,17 +7770,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an SQL pattern comparison report.</para>
+        /// <para>Creates a SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compares two time windows and asynchronously generates an SQL pattern comparison report.</para>
+        /// <para>Compares two time windows and asynchronously generates a SQL pattern comparison report.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</description></item>
         /// <item><description>The returned <c>ReportId</c> only indicates that the request is accepted. Call <c>DescribeSqlPatternCompareReports</c> to query the report status, and query the details when <c>DetailEnabled</c> is <c>true</c>.</description></item>
-        /// <item><description>Only one report can be generated for the same instance at a time.</description></item>
+        /// <item><description>Only one report can be generated for an instance at a time.</description></item>
         /// <item><description>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -7654,7 +7806,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7713,7 +7865,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7772,7 +7924,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7795,7 +7947,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7813,12 +7965,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) data source.</para>
+        /// <para>Deletes an APS data source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7868,12 +8020,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) data source.</para>
+        /// <para>Deletes an APS data source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7923,12 +8075,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) data source.</para>
+        /// <para>Deletes an APS data source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7946,12 +8098,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) data source.</para>
+        /// <para>Deletes an APS data source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7969,15 +8121,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) job.</para>
+        /// <para>Deletes an APS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</description></item>
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</description></item>
+        /// <item><description>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8024,15 +8176,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) job.</para>
+        /// <para>Deletes an APS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</description></item>
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</description></item>
+        /// <item><description>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8079,15 +8231,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) job.</para>
+        /// <para>Deletes an APS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</description></item>
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</description></item>
+        /// <item><description>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8106,15 +8258,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB Pipeline Service (APS) job.</para>
+        /// <para>Deletes an APS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</description></item>
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</description></item>
+        /// <item><description>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8133,12 +8285,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specific webhook in a specified cluster.</para>
+        /// <para>Deletes a specific webhook in a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API allows users to delete an existing webhook configuration by providing <c>RegionId</c>, <c>DBClusterId</c>, and <c>WebhookId</c>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</para>
+        /// <para>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8188,12 +8340,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specific webhook in a specified cluster.</para>
+        /// <para>Deletes a specific webhook in a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API allows users to delete an existing webhook configuration by providing <c>RegionId</c>, <c>DBClusterId</c>, and <c>WebhookId</c>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</para>
+        /// <para>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8243,12 +8395,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specific webhook in a specified cluster.</para>
+        /// <para>Deletes a specific webhook in a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API allows users to delete an existing webhook configuration by providing <c>RegionId</c>, <c>DBClusterId</c>, and <c>WebhookId</c>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</para>
+        /// <para>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8266,12 +8418,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specific webhook in a specified cluster.</para>
+        /// <para>Deletes a specific webhook in a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API allows users to delete an existing webhook configuration by providing <c>RegionId</c>, <c>DBClusterId</c>, and <c>WebhookId</c>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</para>
+        /// <para>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8289,14 +8441,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manually deletes backup sets.</para>
+        /// <para>Deletes backup sets manually.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</para>
         /// <list type="bullet">
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8363,14 +8515,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manually deletes backup sets.</para>
+        /// <para>Deletes backup sets manually.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</para>
         /// <list type="bullet">
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8437,14 +8589,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manually deletes backup sets.</para>
+        /// <para>Deletes backup sets manually.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</para>
         /// <list type="bullet">
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8463,14 +8615,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manually deletes backup sets.</para>
+        /// <para>Deletes backup sets manually.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</para>
         /// <list type="bullet">
-        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</description></item>
+        /// <item><description>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</description></item>
+        /// <item><description>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8489,16 +8641,16 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>You can delete only pay-as-you-go clusters.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
-        /// <item><description>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// <item><description>Only pay-as-you-go clusters can be deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
+        /// <item><description>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8541,16 +8693,16 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>You can delete only pay-as-you-go clusters.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
-        /// <item><description>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// <item><description>Only pay-as-you-go clusters can be deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
+        /// <item><description>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8593,16 +8745,16 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>You can delete only pay-as-you-go clusters.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
-        /// <item><description>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// <item><description>Only pay-as-you-go clusters can be deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
+        /// <item><description>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8621,16 +8773,16 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>You can delete only pay-as-you-go clusters.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
-        /// <item><description>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// <item><description>Only pay-as-you-go clusters can be deleted.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
+        /// <item><description>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8649,12 +8801,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a resource group from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a resource group in a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8700,12 +8852,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a resource group from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a resource group in a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8751,12 +8903,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a resource group from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a resource group in a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8774,12 +8926,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a resource group from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a resource group in a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8797,12 +8949,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes the elastic plan of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Before you delete an elastic plan, disable it.</description></item>
+        /// <item><description>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -8848,12 +9003,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes the elastic plan of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Before you delete an elastic plan, disable it.</description></item>
+        /// <item><description>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -8899,12 +9057,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes the elastic plan of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Before you delete an elastic plan, disable it.</description></item>
+        /// <item><description>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -8922,12 +9083,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a scaling plan from an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes the elastic plan of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Before you delete an elastic plan, disable it.</description></item>
+        /// <item><description>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -9230,7 +9394,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9287,7 +9451,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9344,7 +9508,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9367,7 +9531,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9385,7 +9549,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a materialized view recommendation task.</para>
+        /// <para>Deletes an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9451,7 +9615,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a materialized view recommendation task.</para>
+        /// <para>Deletes an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9517,7 +9681,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a materialized view recommendation task.</para>
+        /// <para>Deletes an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9535,7 +9699,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a materialized view recommendation task.</para>
+        /// <para>Deletes an automatic recommendation task for materialized views.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9857,15 +10021,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -9914,15 +10078,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -9971,15 +10135,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10000,15 +10164,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>Public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10029,15 +10193,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10086,15 +10250,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10143,15 +10307,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10172,15 +10336,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes Spark template files.</para>
+        /// <para>Deletes a Spark template file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
-        /// <para> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -10201,12 +10365,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</para>
+        /// <para>Retrieves the list of AnalyticDB instances for APS federated analytics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</para>
+        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10244,12 +10408,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</para>
+        /// <para>Retrieves the list of AnalyticDB instances for APS federated analytics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</para>
+        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10287,12 +10451,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</para>
+        /// <para>Retrieves the list of AnalyticDB instances for APS federated analytics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</para>
+        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10310,12 +10474,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.</para>
+        /// <para>Retrieves the list of AnalyticDB instances for APS federated analytics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</para>
+        /// <para>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13437,7 +13601,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries APS tasks.</para>
+        /// <para>Queries the list of APS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13499,7 +13663,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries APS tasks.</para>
+        /// <para>Queries the list of APS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13561,7 +13725,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries APS tasks.</para>
+        /// <para>Queries the list of APS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13579,7 +13743,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries APS tasks.</para>
+        /// <para>Queries the list of APS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13597,7 +13761,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of workloads for an APS migration task.</para>
+        /// <para>Queries the list of workloads for APS migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13663,7 +13827,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of workloads for an APS migration task.</para>
+        /// <para>Queries the list of workloads for APS migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13729,7 +13893,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of workloads for an APS migration task.</para>
+        /// <para>Queries the list of workloads for APS migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13747,7 +13911,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of workloads for an APS migration task.</para>
+        /// <para>Queries the list of workloads for APS migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13901,7 +14065,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves details about the resource groups used for data synchronization.</para>
+        /// <para>Queries the details of the resource groups used for data synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -13959,7 +14123,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves details about the resource groups used for data synchronization.</para>
+        /// <para>Queries the details of the resource groups used for data synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14017,7 +14181,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves details about the resource groups used for data synchronization.</para>
+        /// <para>Queries the details of the resource groups used for data synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14043,7 +14207,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves details about the resource groups used for data synchronization.</para>
+        /// <para>Queries the details of the resource groups used for data synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14075,8 +14239,8 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</description></item>
-        /// <item><description>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</description></item>
+        /// <item><description>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</description></item>
+        /// <item><description>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14205,8 +14369,8 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</description></item>
-        /// <item><description>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</description></item>
+        /// <item><description>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</description></item>
+        /// <item><description>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14335,8 +14499,8 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</description></item>
-        /// <item><description>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</description></item>
+        /// <item><description>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</description></item>
+        /// <item><description>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14361,8 +14525,8 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</description></item>
-        /// <item><description>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</description></item>
+        /// <item><description>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</description></item>
+        /// <item><description>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14774,7 +14938,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14837,7 +15001,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14900,7 +15064,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14923,7 +15087,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14946,7 +15110,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15033,7 +15197,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15120,7 +15284,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15143,7 +15307,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15657,12 +15821,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the detailed usage of cluster resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15704,12 +15868,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the detailed usage of cluster resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15751,12 +15915,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the detailed usage of cluster resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15774,12 +15938,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the detailed usage of cluster resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15797,12 +15961,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource usage of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15840,12 +16004,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource usage of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15883,12 +16047,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource usage of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15906,12 +16070,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resource usage of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource usage of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15929,14 +16093,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table.</para>
+        /// <para>Queries the list of columns for a specified table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint of the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint of the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15991,14 +16155,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table.</para>
+        /// <para>Queries the list of columns for a specified table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint of the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint of the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16053,14 +16217,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table.</para>
+        /// <para>Queries the list of columns for a specified table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint of the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint of the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16079,14 +16243,14 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table.</para>
+        /// <para>Queries the list of columns for a specified table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</para>
         /// <list type="bullet">
-        /// <item><description>Regional Virtual Private Cloud (VPC) endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint of the region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint of the region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16233,12 +16397,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the compute resource usage of a cluster resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16292,12 +16456,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the compute resource usage of a cluster resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16351,12 +16515,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the compute resource usage of a cluster resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16374,12 +16538,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the compute resource usage of a cluster resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16586,7 +16750,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
+        /// <para>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16633,7 +16797,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
+        /// <para>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16680,7 +16844,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
+        /// <para>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16703,7 +16867,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</para>
+        /// <para>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17049,13 +17213,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL configurations of a cluster.</para>
+        /// <para>Queries the SSL configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</para>
+        /// <para>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17102,13 +17266,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL configurations of a cluster.</para>
+        /// <para>Queries the SSL configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</para>
+        /// <para>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17155,13 +17319,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL configurations of a cluster.</para>
+        /// <para>Queries the SSL configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</para>
+        /// <para>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17180,13 +17344,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SSL configurations of a cluster.</para>
+        /// <para>Queries the SSL configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</para>
+        /// <para>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17390,7 +17554,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17437,7 +17601,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17484,7 +17648,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17507,7 +17671,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18561,12 +18725,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</para>
+        /// <para>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18616,12 +18780,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</para>
+        /// <para>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18671,12 +18835,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</para>
+        /// <para>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18694,12 +18858,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.</para>
+        /// <para>Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18717,12 +18881,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the elastic plan for a cluster.</para>
+        /// <para>Queries the details of an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18768,12 +18932,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the elastic plan for a cluster.</para>
+        /// <para>Queries the details of an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18819,12 +18983,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the elastic plan for a cluster.</para>
+        /// <para>Queries the details of an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18842,12 +19006,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the elastic plan for a cluster.</para>
+        /// <para>Queries the details of an elastic plan for a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18865,12 +19029,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plan jobs of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18936,12 +19100,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plan jobs of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19007,12 +19171,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plan jobs of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19030,12 +19194,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plan jobs of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19058,7 +19222,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19113,7 +19277,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19168,7 +19332,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19191,7 +19355,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19209,12 +19373,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plans of a cluster by using a conditional query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19280,12 +19444,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plans of a cluster by using a conditional query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19351,12 +19515,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plans of a cluster by using a conditional query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19374,12 +19538,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the elastic plans of a cluster by using a conditional query.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20065,12 +20229,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical task records.</para>
+        /// <para>Queries historical task records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can view only tasks from the last 30 days.</para>
+        /// <para>Only tasks from the last 30 days can be viewed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20160,12 +20324,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical task records.</para>
+        /// <para>Queries historical task records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can view only tasks from the last 30 days.</para>
+        /// <para>Only tasks from the last 30 days can be viewed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20255,12 +20419,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical task records.</para>
+        /// <para>Queries historical task records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can view only tasks from the last 30 days.</para>
+        /// <para>Only tasks from the last 30 days can be viewed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20278,12 +20442,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical task records.</para>
+        /// <para>Queries historical task records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can view only tasks from the last 30 days.</para>
+        /// <para>Only tasks from the last 30 days can be viewed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21037,7 +21201,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the kernel version information of a specified cluster.</para>
+        /// <para>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21099,7 +21263,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the kernel version information of a specified cluster.</para>
+        /// <para>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21161,7 +21325,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the kernel version information of a specified cluster.</para>
+        /// <para>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21179,7 +21343,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the kernel version information of a specified cluster.</para>
+        /// <para>Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23142,8 +23306,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23198,8 +23361,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23254,8 +23416,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23278,8 +23439,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3><a href="#"></a></h3>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25585,26 +25745,26 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL Pattern comparison report.</para>
+        /// <para>Queries the details of an SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of SQL Pattern comparison report details based on <c>MetricType</c> by using paging. Report type descriptions:</para>
+        /// <para>Queries the details of an SQL pattern comparison report by using paging based on <c>MetricType</c>. Report types:</para>
         /// <list type="bullet">
-        /// <item><description>NEW: Returns Patterns that are new in time window 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
-        /// <item><description>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
+        /// <item><description>NEW: Returns patterns added at Time 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
+        /// <item><description>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
         /// Metric calculation methods:</description></item>
-        /// <item><description><c>Sum</c>: The sum of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Avg</c>: The average of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Max</c>: The peak metric value within a single minute bucket.
+        /// <item><description><c>Sum</c>: The sum of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Avg</c>: The average of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Max</c>: The peak metric value in a single minute bucket.
         /// Metric units:</description></item>
-        /// <item><description><c>QUERY_COUNT</c>: count.</description></item>
-        /// <item><description><c>CPU_COST</c>: seconds.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, <c>SCAN_SIZE</c>: GB.<remarks>
+        /// <item><description><c>QUERY_COUNT</c>: Count.</description></item>
+        /// <item><description><c>CPU_COST</c>: Seconds.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, and <c>SCAN_SIZE</c>: GB.<remarks>
         /// <list type="bullet">
-        /// <item><description>Only reports with <c>DetailEnabled</c> set to <c>true</c> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</description></item>
-        /// <item><description>Fields ending with <c>Percent</c> are already expressed as percentages. When the time window 1 metric value is 0, <c>ChangeRatePercent</c> may not be returned and should not be treated as 0%.</description></item>
+        /// <item><description>You can query the details of only reports whose <c>DetailEnabled</c> is set to <c>true</c>. You cannot query reports that are incomplete, canceled, or expired.</description></item>
+        /// <item><description>Fields ending with <c>Percent</c> are already percentages. If the metric value at Time 1 is 0, <c>ChangeRatePercent</c> may not be returned and should not be considered as 0%.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -25683,26 +25843,26 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL Pattern comparison report.</para>
+        /// <para>Queries the details of an SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of SQL Pattern comparison report details based on <c>MetricType</c> by using paging. Report type descriptions:</para>
+        /// <para>Queries the details of an SQL pattern comparison report by using paging based on <c>MetricType</c>. Report types:</para>
         /// <list type="bullet">
-        /// <item><description>NEW: Returns Patterns that are new in time window 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
-        /// <item><description>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
+        /// <item><description>NEW: Returns patterns added at Time 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
+        /// <item><description>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
         /// Metric calculation methods:</description></item>
-        /// <item><description><c>Sum</c>: The sum of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Avg</c>: The average of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Max</c>: The peak metric value within a single minute bucket.
+        /// <item><description><c>Sum</c>: The sum of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Avg</c>: The average of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Max</c>: The peak metric value in a single minute bucket.
         /// Metric units:</description></item>
-        /// <item><description><c>QUERY_COUNT</c>: count.</description></item>
-        /// <item><description><c>CPU_COST</c>: seconds.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, <c>SCAN_SIZE</c>: GB.<remarks>
+        /// <item><description><c>QUERY_COUNT</c>: Count.</description></item>
+        /// <item><description><c>CPU_COST</c>: Seconds.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, and <c>SCAN_SIZE</c>: GB.<remarks>
         /// <list type="bullet">
-        /// <item><description>Only reports with <c>DetailEnabled</c> set to <c>true</c> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</description></item>
-        /// <item><description>Fields ending with <c>Percent</c> are already expressed as percentages. When the time window 1 metric value is 0, <c>ChangeRatePercent</c> may not be returned and should not be treated as 0%.</description></item>
+        /// <item><description>You can query the details of only reports whose <c>DetailEnabled</c> is set to <c>true</c>. You cannot query reports that are incomplete, canceled, or expired.</description></item>
+        /// <item><description>Fields ending with <c>Percent</c> are already percentages. If the metric value at Time 1 is 0, <c>ChangeRatePercent</c> may not be returned and should not be considered as 0%.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -25781,26 +25941,26 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL Pattern comparison report.</para>
+        /// <para>Queries the details of an SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of SQL Pattern comparison report details based on <c>MetricType</c> by using paging. Report type descriptions:</para>
+        /// <para>Queries the details of an SQL pattern comparison report by using paging based on <c>MetricType</c>. Report types:</para>
         /// <list type="bullet">
-        /// <item><description>NEW: Returns Patterns that are new in time window 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
-        /// <item><description>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
+        /// <item><description>NEW: Returns patterns added at Time 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
+        /// <item><description>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
         /// Metric calculation methods:</description></item>
-        /// <item><description><c>Sum</c>: The sum of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Avg</c>: The average of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Max</c>: The peak metric value within a single minute bucket.
+        /// <item><description><c>Sum</c>: The sum of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Avg</c>: The average of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Max</c>: The peak metric value in a single minute bucket.
         /// Metric units:</description></item>
-        /// <item><description><c>QUERY_COUNT</c>: count.</description></item>
-        /// <item><description><c>CPU_COST</c>: seconds.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, <c>SCAN_SIZE</c>: GB.<remarks>
+        /// <item><description><c>QUERY_COUNT</c>: Count.</description></item>
+        /// <item><description><c>CPU_COST</c>: Seconds.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, and <c>SCAN_SIZE</c>: GB.<remarks>
         /// <list type="bullet">
-        /// <item><description>Only reports with <c>DetailEnabled</c> set to <c>true</c> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</description></item>
-        /// <item><description>Fields ending with <c>Percent</c> are already expressed as percentages. When the time window 1 metric value is 0, <c>ChangeRatePercent</c> may not be returned and should not be treated as 0%.</description></item>
+        /// <item><description>You can query the details of only reports whose <c>DetailEnabled</c> is set to <c>true</c>. You cannot query reports that are incomplete, canceled, or expired.</description></item>
+        /// <item><description>Fields ending with <c>Percent</c> are already percentages. If the metric value at Time 1 is 0, <c>ChangeRatePercent</c> may not be returned and should not be considered as 0%.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -25823,26 +25983,26 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an SQL Pattern comparison report.</para>
+        /// <para>Queries the details of an SQL pattern comparison report.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of SQL Pattern comparison report details based on <c>MetricType</c> by using paging. Report type descriptions:</para>
+        /// <para>Queries the details of an SQL pattern comparison report by using paging based on <c>MetricType</c>. Report types:</para>
         /// <list type="bullet">
-        /// <item><description>NEW: Returns Patterns that are new in time window 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
-        /// <item><description>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
+        /// <item><description>NEW: Returns patterns added at Time 2. <c>MetricValues</c> returns <c>Time2</c>.</description></item>
+        /// <item><description>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <c>MetricValues</c> returns <c>Avg</c>, <c>Sum</c>, and <c>Max</c>.
         /// Metric calculation methods:</description></item>
-        /// <item><description><c>Sum</c>: The sum of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Avg</c>: The average of metric values across valid query minute buckets.</description></item>
-        /// <item><description><c>Max</c>: The peak metric value within a single minute bucket.
+        /// <item><description><c>Sum</c>: The sum of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Avg</c>: The average of metric values in valid query minute buckets.</description></item>
+        /// <item><description><c>Max</c>: The peak metric value in a single minute bucket.
         /// Metric units:</description></item>
-        /// <item><description><c>QUERY_COUNT</c>: count.</description></item>
-        /// <item><description><c>CPU_COST</c>: seconds.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, <c>SCAN_SIZE</c>: GB.<remarks>
+        /// <item><description><c>QUERY_COUNT</c>: Count.</description></item>
+        /// <item><description><c>CPU_COST</c>: Seconds.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>, and <c>SCAN_SIZE</c>: GB.<remarks>
         /// <list type="bullet">
-        /// <item><description>Only reports with <c>DetailEnabled</c> set to <c>true</c> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</description></item>
-        /// <item><description>Fields ending with <c>Percent</c> are already expressed as percentages. When the time window 1 metric value is 0, <c>ChangeRatePercent</c> may not be returned and should not be treated as 0%.</description></item>
+        /// <item><description>You can query the details of only reports whose <c>DetailEnabled</c> is set to <c>true</c>. You cannot query reports that are incomplete, canceled, or expired.</description></item>
+        /// <item><description>Fields ending with <c>Percent</c> are already percentages. If the metric value at Time 1 is 0, <c>ChangeRatePercent</c> may not be returned and should not be considered as 0%.</description></item>
         /// <item><description>Reports are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -25865,20 +26025,20 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SQL Pattern comparison reports.</para>
+        /// <para>Queries SQL pattern comparison reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+        /// <para>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
         /// The following pagination methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>Page number-based pagination (recommended): Use <c>PageNumber</c> and <c>PageSize</c>.</description></item>
-        /// <item><description>Token-based pagination: Use <c>MaxResults</c> and <c>NextToken</c>.<remarks>
+        /// <item><description>Page number pagination (recommended): Use PageNumber and PageSize.</description></item>
+        /// <item><description>Token pagination: Use MaxResults and NextToken.<remarks>
         /// <list type="bullet">
-        /// <item><description>The two pagination methods cannot be used together. When you use page number-based pagination, the <c>MaxResults</c> parameter that is automatically included by the platform does not take effect.</description></item>
-        /// <item><description>The list returns only unexpired reports in the <c>PENDING</c>, <c>RUNNING</c>, or <c>SUCCESS</c> state.</description></item>
-        /// <item><description>Use <c>DetailEnabled</c> to determine whether report details can be queried. Use <c>CancelAvailable</c> to determine whether a report can be canceled.</description></item>
+        /// <item><description>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</description></item>
+        /// <item><description>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</description></item>
+        /// <item><description>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</description></item>
         /// <item><description>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -25949,20 +26109,20 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SQL Pattern comparison reports.</para>
+        /// <para>Queries SQL pattern comparison reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+        /// <para>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
         /// The following pagination methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>Page number-based pagination (recommended): Use <c>PageNumber</c> and <c>PageSize</c>.</description></item>
-        /// <item><description>Token-based pagination: Use <c>MaxResults</c> and <c>NextToken</c>.<remarks>
+        /// <item><description>Page number pagination (recommended): Use PageNumber and PageSize.</description></item>
+        /// <item><description>Token pagination: Use MaxResults and NextToken.<remarks>
         /// <list type="bullet">
-        /// <item><description>The two pagination methods cannot be used together. When you use page number-based pagination, the <c>MaxResults</c> parameter that is automatically included by the platform does not take effect.</description></item>
-        /// <item><description>The list returns only unexpired reports in the <c>PENDING</c>, <c>RUNNING</c>, or <c>SUCCESS</c> state.</description></item>
-        /// <item><description>Use <c>DetailEnabled</c> to determine whether report details can be queried. Use <c>CancelAvailable</c> to determine whether a report can be canceled.</description></item>
+        /// <item><description>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</description></item>
+        /// <item><description>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</description></item>
+        /// <item><description>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</description></item>
         /// <item><description>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -26033,20 +26193,20 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SQL Pattern comparison reports.</para>
+        /// <para>Queries SQL pattern comparison reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+        /// <para>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
         /// The following pagination methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>Page number-based pagination (recommended): Use <c>PageNumber</c> and <c>PageSize</c>.</description></item>
-        /// <item><description>Token-based pagination: Use <c>MaxResults</c> and <c>NextToken</c>.<remarks>
+        /// <item><description>Page number pagination (recommended): Use PageNumber and PageSize.</description></item>
+        /// <item><description>Token pagination: Use MaxResults and NextToken.<remarks>
         /// <list type="bullet">
-        /// <item><description>The two pagination methods cannot be used together. When you use page number-based pagination, the <c>MaxResults</c> parameter that is automatically included by the platform does not take effect.</description></item>
-        /// <item><description>The list returns only unexpired reports in the <c>PENDING</c>, <c>RUNNING</c>, or <c>SUCCESS</c> state.</description></item>
-        /// <item><description>Use <c>DetailEnabled</c> to determine whether report details can be queried. Use <c>CancelAvailable</c> to determine whether a report can be canceled.</description></item>
+        /// <item><description>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</description></item>
+        /// <item><description>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</description></item>
+        /// <item><description>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</description></item>
         /// <item><description>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -26069,20 +26229,20 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SQL Pattern comparison reports.</para>
+        /// <para>Queries SQL pattern comparison reports.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+        /// <para>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
         /// The following pagination methods are supported:</para>
         /// <list type="bullet">
-        /// <item><description>Page number-based pagination (recommended): Use <c>PageNumber</c> and <c>PageSize</c>.</description></item>
-        /// <item><description>Token-based pagination: Use <c>MaxResults</c> and <c>NextToken</c>.<remarks>
+        /// <item><description>Page number pagination (recommended): Use PageNumber and PageSize.</description></item>
+        /// <item><description>Token pagination: Use MaxResults and NextToken.<remarks>
         /// <list type="bullet">
-        /// <item><description>The two pagination methods cannot be used together. When you use page number-based pagination, the <c>MaxResults</c> parameter that is automatically included by the platform does not take effect.</description></item>
-        /// <item><description>The list returns only unexpired reports in the <c>PENDING</c>, <c>RUNNING</c>, or <c>SUCCESS</c> state.</description></item>
-        /// <item><description>Use <c>DetailEnabled</c> to determine whether report details can be queried. Use <c>CancelAvailable</c> to determine whether a report can be canceled.</description></item>
+        /// <item><description>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</description></item>
+        /// <item><description>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</description></item>
+        /// <item><description>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</description></item>
         /// <item><description>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</description></item>
         /// </list>
         /// </remarks>
@@ -27094,7 +27254,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27137,7 +27297,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27180,7 +27340,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27203,7 +27363,7 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27221,7 +27381,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves view tasks.</para>
+        /// <para>Queries view tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27295,7 +27455,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves view tasks.</para>
+        /// <para>Queries view tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27369,7 +27529,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves view tasks.</para>
+        /// <para>Queries view tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27387,7 +27547,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves view tasks.</para>
+        /// <para>Queries view tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28827,9 +28987,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>地域的公网接入地址：<c>adb.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb.cn-hangzhou.aliyuncs.com</c>。</description></item>
-        /// <item><description>地域的VPC接入地址：<c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb-vpc.cn-hangzhou.aliyuncs.com</c>。<remarks>
-        /// <para>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28908,9 +29068,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>地域的公网接入地址：<c>adb.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb.cn-hangzhou.aliyuncs.com</c>。</description></item>
-        /// <item><description>地域的VPC接入地址：<c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb-vpc.cn-hangzhou.aliyuncs.com</c>。<remarks>
-        /// <para>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -28989,9 +29149,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>地域的公网接入地址：<c>adb.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb.cn-hangzhou.aliyuncs.com</c>。</description></item>
-        /// <item><description>地域的VPC接入地址：<c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb-vpc.cn-hangzhou.aliyuncs.com</c>。<remarks>
-        /// <para>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -29018,9 +29178,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>地域的公网接入地址：<c>adb.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb.cn-hangzhou.aliyuncs.com</c>。</description></item>
-        /// <item><description>地域的VPC接入地址：<c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>。示例：<c>adb-vpc.cn-hangzhou.aliyuncs.com</c>。<remarks>
-        /// <para>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</para>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.<remarks>
+        /// <para>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -29237,12 +29397,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference record for a knowledge base file.</para>
+        /// <para>Creates a knowledge base file reference record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</para>
+        /// <para>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29300,12 +29460,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference record for a knowledge base file.</para>
+        /// <para>Creates a knowledge base file reference record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</para>
+        /// <para>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29363,12 +29523,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference record for a knowledge base file.</para>
+        /// <para>Creates a knowledge base file reference record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</para>
+        /// <para>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29386,12 +29546,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference record for a knowledge base file.</para>
+        /// <para>Creates a knowledge base file reference record.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</para>
+        /// <para>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29409,7 +29569,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an executable SQL statement from a semantic SQL statement.</para>
+        /// <para>Generates executable SQL from semantic SQL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29459,7 +29619,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an executable SQL statement from a semantic SQL statement.</para>
+        /// <para>Generates executable SQL from semantic SQL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29509,7 +29669,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an executable SQL statement from a semantic SQL statement.</para>
+        /// <para>Generates executable SQL from semantic SQL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29527,7 +29687,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an executable SQL statement from a semantic SQL statement.</para>
+        /// <para>Generates executable SQL from semantic SQL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30205,7 +30365,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a document to the knowledge base.</para>
+        /// <para>Adds a document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30222,6 +30382,10 @@ namespace AlibabaCloud.SDK.Adb20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                query["Config"] = request.Config;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -30277,7 +30441,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a document to the knowledge base.</para>
+        /// <para>Adds a document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30294,6 +30458,10 @@ namespace AlibabaCloud.SDK.Adb20211201
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                query["Config"] = request.Config;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
             {
                 query["DBClusterId"] = request.DBClusterId;
@@ -30349,7 +30517,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a document to the knowledge base.</para>
+        /// <para>Adds a document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30367,7 +30535,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a document to the knowledge base.</para>
+        /// <para>Adds a document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30525,15 +30693,599 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEdgesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEdgesResponse
+        /// </returns>
+        public GetLineageEdgesResponse GetLineageEdgesWithOptions(GetLineageEdgesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectName))
+            {
+                query["ObjectName"] = request.ObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecentSeconds))
+            {
+                query["RecentSeconds"] = request.RecentSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageEdges",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageEdgesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEdgesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEdgesResponse
+        /// </returns>
+        public async Task<GetLineageEdgesResponse> GetLineageEdgesWithOptionsAsync(GetLineageEdgesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectName))
+            {
+                query["ObjectName"] = request.ObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecentSeconds))
+            {
+                query["RecentSeconds"] = request.RecentSeconds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageEdges",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageEdgesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEdgesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEdgesResponse
+        /// </returns>
+        public GetLineageEdgesResponse GetLineageEdges(GetLineageEdgesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetLineageEdgesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEdgesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEdgesResponse
+        /// </returns>
+        public async Task<GetLineageEdgesResponse> GetLineageEdgesAsync(GetLineageEdgesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetLineageEdgesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEvidenceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEvidenceResponse
+        /// </returns>
+        public GetLineageEvidenceResponse GetLineageEvidenceWithOptions(GetLineageEvidenceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProcessId))
+            {
+                query["ProcessId"] = request.ProcessId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageEvidence",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageEvidenceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEvidenceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEvidenceResponse
+        /// </returns>
+        public async Task<GetLineageEvidenceResponse> GetLineageEvidenceWithOptionsAsync(GetLineageEvidenceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProcessId))
+            {
+                query["ProcessId"] = request.ProcessId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageEvidence",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageEvidenceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEvidenceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEvidenceResponse
+        /// </returns>
+        public GetLineageEvidenceResponse GetLineageEvidence(GetLineageEvidenceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetLineageEvidenceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageEvidenceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageEvidenceResponse
+        /// </returns>
+        public async Task<GetLineageEvidenceResponse> GetLineageEvidenceAsync(GetLineageEvidenceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetLineageEvidenceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageLogicalObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageLogicalObjectResponse
+        /// </returns>
+        public GetLineageLogicalObjectResponse GetLineageLogicalObjectWithOptions(GetLineageLogicalObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectName))
+            {
+                query["ObjectName"] = request.ObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageLogicalObject",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageLogicalObjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageLogicalObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageLogicalObjectResponse
+        /// </returns>
+        public async Task<GetLineageLogicalObjectResponse> GetLineageLogicalObjectWithOptionsAsync(GetLineageLogicalObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectName))
+            {
+                query["ObjectName"] = request.ObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageLogicalObject",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageLogicalObjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageLogicalObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageLogicalObjectResponse
+        /// </returns>
+        public GetLineageLogicalObjectResponse GetLineageLogicalObject(GetLineageLogicalObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetLineageLogicalObjectWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageLogicalObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageLogicalObjectResponse
+        /// </returns>
+        public async Task<GetLineageLogicalObjectResponse> GetLineageLogicalObjectAsync(GetLineageLogicalObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetLineageLogicalObjectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageObjectNameRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageObjectNameResponse
+        /// </returns>
+        public GetLineageObjectNameResponse GetLineageObjectNameWithOptions(GetLineageObjectNameRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Catalog))
+            {
+                query["Catalog"] = request.Catalog;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Column))
+            {
+                query["Column"] = request.Column;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schema))
+            {
+                query["Schema"] = request.Schema;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageObjectName",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageObjectNameResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageObjectNameRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageObjectNameResponse
+        /// </returns>
+        public async Task<GetLineageObjectNameResponse> GetLineageObjectNameWithOptionsAsync(GetLineageObjectNameRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Catalog))
+            {
+                query["Catalog"] = request.Catalog;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Column))
+            {
+                query["Column"] = request.Column;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schema))
+            {
+                query["Schema"] = request.Schema;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                query["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetLineageObjectName",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetLineageObjectNameResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageObjectNameRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageObjectNameResponse
+        /// </returns>
+        public GetLineageObjectNameResponse GetLineageObjectName(GetLineageObjectNameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetLineageObjectNameWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetLineageObjectNameRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetLineageObjectNameResponse
+        /// </returns>
+        public async Task<GetLineageObjectNameResponse> GetLineageObjectNameAsync(GetLineageObjectNameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetLineageObjectNameWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the log synchronization configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30590,9 +31342,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30649,9 +31401,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30676,9 +31428,9 @@ namespace AlibabaCloud.SDK.Adb20211201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30697,7 +31449,151 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a semantic view.</para>
+        /// <para>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOperatorTaskResponse
+        /// </returns>
+        public GetOperatorTaskResponse GetOperatorTaskWithOptions(GetOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeData))
+            {
+                query["IncludeData"] = request.IncludeData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemIds))
+            {
+                query["ItemIds"] = request.ItemIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOperatorTaskResponse
+        /// </returns>
+        public async Task<GetOperatorTaskResponse> GetOperatorTaskWithOptionsAsync(GetOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeData))
+            {
+                query["IncludeData"] = request.IncludeData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ItemIds))
+            {
+                query["ItemIds"] = request.ItemIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOperatorTaskResponse
+        /// </returns>
+        public GetOperatorTaskResponse GetOperatorTask(GetOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOperatorTaskResponse
+        /// </returns>
+        public async Task<GetOperatorTaskResponse> GetOperatorTaskAsync(GetOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetOperatorTaskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a semantic view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30747,7 +31643,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a semantic view.</para>
+        /// <para>Queries a semantic view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30797,7 +31693,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a semantic view.</para>
+        /// <para>Queries a semantic view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30815,7 +31711,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a semantic view.</para>
+        /// <para>Queries a semantic view.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35385,13 +36281,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the webhook configurations for a specified database cluster.</para>
+        /// <para>Queries the webhook configuration information for a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-        /// Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</para>
+        /// <para>Retrieves a list of configured webhooks based on <c>RegionId</c>, <c>DBClusterId</c>, and the optional <c>JobType</c>. The <c>JobType</c> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+        /// Note: Ensure that the <c>RegionId</c> and <c>DBClusterId</c> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35441,13 +36337,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the webhook configurations for a specified database cluster.</para>
+        /// <para>Queries the webhook configuration information for a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-        /// Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</para>
+        /// <para>Retrieves a list of configured webhooks based on <c>RegionId</c>, <c>DBClusterId</c>, and the optional <c>JobType</c>. The <c>JobType</c> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+        /// Note: Ensure that the <c>RegionId</c> and <c>DBClusterId</c> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35497,13 +36393,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the webhook configurations for a specified database cluster.</para>
+        /// <para>Queries the webhook configuration information for a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-        /// Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</para>
+        /// <para>Retrieves a list of configured webhooks based on <c>RegionId</c>, <c>DBClusterId</c>, and the optional <c>JobType</c>. The <c>JobType</c> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+        /// Note: Ensure that the <c>RegionId</c> and <c>DBClusterId</c> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35521,13 +36417,13 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the webhook configurations for a specified database cluster.</para>
+        /// <para>Queries the webhook configuration information for a specified database cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-        /// Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</para>
+        /// <para>Retrieves a list of configured webhooks based on <c>RegionId</c>, <c>DBClusterId</c>, and the optional <c>JobType</c>. The <c>JobType</c> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+        /// Note: Ensure that the <c>RegionId</c> and <c>DBClusterId</c> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35541,6 +36437,166 @@ namespace AlibabaCloud.SDK.Adb20211201
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListApsWebhookWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListEdgeEvidenceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEdgeEvidenceResponse
+        /// </returns>
+        public ListEdgeEvidenceResponse ListEdgeEvidenceWithOptions(ListEdgeEvidenceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AfterProcessId))
+            {
+                query["AfterProcessId"] = request.AfterProcessId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceObjectName))
+            {
+                query["SourceObjectName"] = request.SourceObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetObjectName))
+            {
+                query["TargetObjectName"] = request.TargetObjectName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEdgeEvidence",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEdgeEvidenceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListEdgeEvidenceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEdgeEvidenceResponse
+        /// </returns>
+        public async Task<ListEdgeEvidenceResponse> ListEdgeEvidenceWithOptionsAsync(ListEdgeEvidenceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AfterProcessId))
+            {
+                query["AfterProcessId"] = request.AfterProcessId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceObjectName))
+            {
+                query["SourceObjectName"] = request.SourceObjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetObjectName))
+            {
+                query["TargetObjectName"] = request.TargetObjectName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEdgeEvidence",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEdgeEvidenceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListEdgeEvidenceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEdgeEvidenceResponse
+        /// </returns>
+        public ListEdgeEvidenceResponse ListEdgeEvidence(ListEdgeEvidenceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListEdgeEvidenceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListEdgeEvidenceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEdgeEvidenceResponse
+        /// </returns>
+        public async Task<ListEdgeEvidenceResponse> ListEdgeEvidenceAsync(ListEdgeEvidenceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListEdgeEvidenceWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -35985,7 +37041,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of lake storages.</para>
+        /// <para>Lists lake storage instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36023,7 +37079,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of lake storages.</para>
+        /// <para>Lists lake storage instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36061,7 +37117,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of lake storages.</para>
+        /// <para>Lists lake storage instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36079,7 +37135,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of lake storages.</para>
+        /// <para>Lists lake storage instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36097,7 +37153,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</para>
+        /// <para>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -36185,7 +37241,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</para>
+        /// <para>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -36273,7 +37329,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</para>
+        /// <para>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36291,7 +37347,7 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.</para>
+        /// <para>Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36309,12 +37365,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the list of semantic views</para>
+        /// <para>Queries a list of semantic views.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -36360,12 +37416,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the list of semantic views</para>
+        /// <para>Queries a list of semantic views.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -36411,12 +37467,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the list of semantic views</para>
+        /// <para>Queries a list of semantic views.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -36434,12 +37490,12 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the list of semantic views</para>
+        /// <para>Queries a list of semantic views.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39997,17 +41053,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</para>
+        /// <para>Upgrades or downgrades a Data Lakehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>During scaling, the <c>submit job</c> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
-        /// <item><description>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</description></item>
-        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</description></item>
-        /// <item><description>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
+        /// <item><description>During scale-out or scale-in, the <c>submit job</c> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
+        /// <item><description>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</description></item>
+        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</description></item>
+        /// <item><description>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
         /// <item><description>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</description></item>
         /// <item><description>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
@@ -40067,6 +41123,14 @@ namespace AlibabaCloud.SDK.Adb20211201
             {
                 query["ReservedNodeSize"] = request.ReservedNodeSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeCountPaid))
+            {
+                query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeSize))
+            {
+                query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageResource))
             {
                 query["StorageResource"] = request.StorageResource;
@@ -40092,17 +41156,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</para>
+        /// <para>Upgrades or downgrades a Data Lakehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>During scaling, the <c>submit job</c> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
-        /// <item><description>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</description></item>
-        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</description></item>
-        /// <item><description>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
+        /// <item><description>During scale-out or scale-in, the <c>submit job</c> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
+        /// <item><description>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</description></item>
+        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</description></item>
+        /// <item><description>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
         /// <item><description>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</description></item>
         /// <item><description>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
@@ -40162,6 +41226,14 @@ namespace AlibabaCloud.SDK.Adb20211201
             {
                 query["ReservedNodeSize"] = request.ReservedNodeSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeCountPaid))
+            {
+                query["RoutingControllerNodeCountPaid"] = request.RoutingControllerNodeCountPaid;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoutingControllerNodeSize))
+            {
+                query["RoutingControllerNodeSize"] = request.RoutingControllerNodeSize;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageResource))
             {
                 query["StorageResource"] = request.StorageResource;
@@ -40187,17 +41259,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</para>
+        /// <para>Upgrades or downgrades a Data Lakehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>During scaling, the <c>submit job</c> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
-        /// <item><description>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</description></item>
-        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</description></item>
-        /// <item><description>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
+        /// <item><description>During scale-out or scale-in, the <c>submit job</c> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
+        /// <item><description>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</description></item>
+        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</description></item>
+        /// <item><description>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
         /// <item><description>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</description></item>
         /// <item><description>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
@@ -40218,17 +41290,17 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.</para>
+        /// <para>Upgrades or downgrades a Data Lakehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>During scaling, the <c>submit job</c> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
-        /// <item><description>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</description></item>
-        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</description></item>
-        /// <item><description>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
+        /// <item><description>During scale-out or scale-in, the <c>submit job</c> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</description></item>
+        /// <item><description>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</description></item>
+        /// <item><description>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</description></item>
+        /// <item><description>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</description></item>
         /// <item><description>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</description></item>
         /// <item><description>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</description></item>
         /// </list>
@@ -42777,15 +43849,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables log synchronization to Simple Log Service (SLS).</para>
+        /// <para>Enables log synchronization to Simple Log Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -42844,15 +43916,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables log synchronization to Simple Log Service (SLS).</para>
+        /// <para>Enables log synchronization to Simple Log Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -42911,15 +43983,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables log synchronization to Simple Log Service (SLS).</para>
+        /// <para>Enables log synchronization to Simple Log Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -42938,15 +44010,15 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables log synchronization to Simple Log Service (SLS).</para>
+        /// <para>Enables log synchronization to Simple Log Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The central public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The public endpoint for a region: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The VPC endpoint for a region: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -45945,6 +47017,174 @@ namespace AlibabaCloud.SDK.Adb20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitOperatorTaskResponse
+        /// </returns>
+        public SubmitOperatorTaskResponse SubmitOperatorTaskWithOptions(SubmitOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdempotencyKey))
+            {
+                query["IdempotencyKey"] = request.IdempotencyKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Inputs))
+            {
+                query["Inputs"] = request.Inputs;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operator))
+            {
+                query["Operator"] = request.Operator;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Output))
+            {
+                query["Output"] = request.Output;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Parameters))
+            {
+                query["Parameters"] = request.Parameters;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Version))
+            {
+                query["Version"] = request.Version;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitOperatorTaskResponse
+        /// </returns>
+        public async Task<SubmitOperatorTaskResponse> SubmitOperatorTaskWithOptionsAsync(SubmitOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdempotencyKey))
+            {
+                query["IdempotencyKey"] = request.IdempotencyKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Inputs))
+            {
+                query["Inputs"] = request.Inputs;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operator))
+            {
+                query["Operator"] = request.Operator;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Output))
+            {
+                query["Output"] = request.Output;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Parameters))
+            {
+                query["Parameters"] = request.Parameters;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Version))
+            {
+                query["Version"] = request.Version;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitOperatorTask",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitOperatorTaskResponse
+        /// </returns>
+        public SubmitOperatorTaskResponse SubmitOperatorTask(SubmitOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitOperatorTaskResponse
+        /// </returns>
+        public async Task<SubmitOperatorTaskResponse> SubmitOperatorTaskAsync(SubmitOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitOperatorTaskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Submits an SQL query and exports a result set.</para>
         /// </summary>
         /// 
@@ -47525,6 +48765,150 @@ namespace AlibabaCloud.SDK.Adb20211201
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateFormationCrawlerScheduleStateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies or restores the title of a knowledge base document.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateKnowledgeFileTitleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateKnowledgeFileTitleResponse
+        /// </returns>
+        public UpdateKnowledgeFileTitleResponse UpdateKnowledgeFileTitleWithOptions(UpdateKnowledgeFileTitleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileId))
+            {
+                query["FileId"] = request.FileId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileLocation))
+            {
+                query["FileLocation"] = request.FileLocation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                query["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateKnowledgeFileTitle",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateKnowledgeFileTitleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies or restores the title of a knowledge base document.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateKnowledgeFileTitleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateKnowledgeFileTitleResponse
+        /// </returns>
+        public async Task<UpdateKnowledgeFileTitleResponse> UpdateKnowledgeFileTitleWithOptionsAsync(UpdateKnowledgeFileTitleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBClusterId))
+            {
+                query["DBClusterId"] = request.DBClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileId))
+            {
+                query["FileId"] = request.FileId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileLocation))
+            {
+                query["FileLocation"] = request.FileLocation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                query["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateKnowledgeFileTitle",
+                Version = "2021-12-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateKnowledgeFileTitleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies or restores the title of a knowledge base document.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateKnowledgeFileTitleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateKnowledgeFileTitleResponse
+        /// </returns>
+        public UpdateKnowledgeFileTitleResponse UpdateKnowledgeFileTitle(UpdateKnowledgeFileTitleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateKnowledgeFileTitleWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies or restores the title of a knowledge base document.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateKnowledgeFileTitleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateKnowledgeFileTitleResponse
+        /// </returns>
+        public async Task<UpdateKnowledgeFileTitleResponse> UpdateKnowledgeFileTitleAsync(UpdateKnowledgeFileTitleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateKnowledgeFileTitleWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

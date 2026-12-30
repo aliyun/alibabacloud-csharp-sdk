@@ -21,13 +21,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page for token-based pagination. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page for token pagination. Valid values: 1 to 100.</para>
         /// <para>Default value: 50.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When you use <c>NextToken</c> for pagination, keep this parameter unchanged.</description></item>
-        /// <item><description>This parameter does not take effect when you use <c>PageNumber</c> and <c>PageSize</c> for pagination.</description></item>
-        /// <item><description>We recommend that you use <c>PageNumber</c> and <c>PageSize</c> for pagination.</description></item>
+        /// <item><description>When you use NextToken to turn pages, this parameter must remain unchanged.</description></item>
+        /// <item><description>When you use PageNumber and PageSize for pagination, this parameter does not take effect.</description></item>
+        /// <item><description>Use PageNumber and PageSize for pagination.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -42,9 +42,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The token for the next page.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Do not specify this parameter for the first query. For subsequent queries, pass in the <c>NextToken</c> value returned by the previous query.</description></item>
-        /// <item><description>Do not use this parameter together with <c>PageNumber</c> or <c>PageSize</c>.</description></item>
-        /// <item><description>Use <c>PageNumber</c> and <c>PageSize</c> for pagination.</description></item>
+        /// <item><description>Do not specify this parameter for the first query. For subsequent queries, pass the NextToken value returned in the previous response.</description></item>
+        /// <item><description>Do not use this parameter together with PageNumber or PageSize.</description></item>
+        /// <item><description>Use PageNumber and PageSize for pagination.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -56,22 +56,22 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Sorts the query results by a specified field. The value is a JSON array string, for example, <c>[{&quot;Field&quot;:&quot;CreatedAt&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</c>. The array can contain only one object. Fields:</para>
+        /// <para>Sorts the query results by a specified field. The value is a JSON array string, such as <c>[{&quot;Field&quot;:&quot;CreatedAt&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</c>. The array can contain only one object. Parameters:</para>
         /// <list type="bullet">
-        /// <item><description><c>Field</c>: the field by which to sort. Valid values:<list type="bullet">
-        /// <item><description><c>CreatedAt</c>: the time when the report was created.</description></item>
-        /// <item><description><c>StartTime</c>: the start time of time range 1.</description></item>
-        /// <item><description><c>CompareStartTime</c>: the start time of time range 2.</description></item>
+        /// <item><description>Field: the field by which to sort. Valid values:<list type="bullet">
+        /// <item><description>CreatedAt: the time when the report was created.</description></item>
+        /// <item><description>StartTime: the start time of Time 1.</description></item>
+        /// <item><description>CompareStartTime: the start time of Time 2.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>Type</c>: the sort order. This value is case-insensitive. Valid values:<list type="bullet">
-        /// <item><description><c>Asc</c>: ascending order.</description></item>
-        /// <item><description><c>Desc</c>: descending order.</description></item>
+        /// <item><description>Type: the sort order. The value is not case-sensitive. Valid values:<list type="bullet">
+        /// <item><description>Asc: ascending order.</description></item>
+        /// <item><description>Desc: descending order.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the results are sorted by <c>CreatedAt</c> in descending order by default.</para>
+        /// <para>If you do not specify this parameter, the results are sorted in descending order of the CreatedAt field by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The page number. Pages start from 1.</para>
         /// <para>Default value: 1.</para>
         /// <remarks>
-        /// <para>Use this parameter together with <c>PageSize</c>. If you specify this parameter, <c>NextToken</c> must be empty.</para>
+        /// <para>This parameter is used together with PageSize. When you specify this parameter, NextToken must be empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -96,10 +96,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 100.</para>
         /// <para>Default value: 50.</para>
         /// <remarks>
-        /// <para>Use this parameter together with <c>PageNumber</c>. If you specify this parameter, <c>NextToken</c> must be empty.</para>
+        /// <para>This parameter is used together with PageNumber. When you specify this parameter, NextToken must be empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

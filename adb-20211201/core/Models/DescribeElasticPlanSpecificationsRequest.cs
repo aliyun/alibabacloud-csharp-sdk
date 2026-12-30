@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The name of the resource group.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of the storage acceleration service (EIU), you do not need to specify the resource group name.</description></item>
+        /// <item><description>To query the specifications supported by the elastic plan of an Interactive resource group (compute resource type), you must specify the resource group name. To query the specifications supported by the elastic plan of a storage acceleration service (EIU), you do not need to specify the resource group name.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The type of the elastic plan. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>EXECUTOR: Interactive resource group, which is the compute resource type.</description></item>
-        /// <item><description>WORKER: storage acceleration service (EIU).</description></item>
+        /// <item><description>WORKER: Storage acceleration service (EIU).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

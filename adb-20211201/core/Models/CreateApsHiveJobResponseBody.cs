@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateApsHiveJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The API status code or POP error code.</para>
+        /// <para>The operation status code or POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidInput</para>
@@ -23,16 +23,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The data returned for the workload.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -42,10 +40,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The additional information about the result. Valid values:</para>
+        /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request was successful, <b>Success</b> is returned.</description></item>
-        /// <item><description>If the request failed, the specific error code is returned.</description></item>
+        /// <item><description>If the request is successful, Success is returned.</description></item>
+        /// <item><description>If an exception occurs, a specific error code is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2895BB82-B2C1-408E-AA73-DB8D59******</para>

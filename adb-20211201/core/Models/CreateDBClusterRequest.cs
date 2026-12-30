@@ -30,10 +30,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string AINodeSpec { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup set used for restoration.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612318.html">DescribeBackups</a> operation to query the backup sets of the cluster.</para>
-        /// </remarks>
+        /// <para>The ID of the backup set used for restoration.
+        /// You can call the <a href="https://help.aliyun.com/document_detail/612318.html">DescribeBackups</a> operation to query the backup sets of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1880808684</para>
@@ -43,10 +41,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string BackupSetId { get; set; }
 
         /// <summary>
-        /// <para>The region of the source cluster.</para>
-        /// <remarks>
-        /// <para>This parameter is required for cross-region cloning.</para>
-        /// </remarks>
+        /// <para>The region of the source cluster.
+        /// This parameter is required for cross-region cloning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -56,10 +52,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string CloneSourceRegionId { get; set; }
 
         /// <summary>
-        /// <para>The reserved compute resources. Valid values: 0 ACU to 4096 ACU, in steps of 16 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
-        /// <remarks>
-        /// <para>You must include the unit when you specify this parameter.</para>
-        /// </remarks>
+        /// <para>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16ACU</para>
@@ -114,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? DiskEncryption { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:</para>
+        /// <para>Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b> (default): yes.</description></item>
         /// <item><description><b>false</b>: no.</description></item>
@@ -142,10 +135,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? EnableSSL { get; set; }
 
         /// <summary>
-        /// <para>The ID of the key used to encrypt cloud disk data.</para>
-        /// <remarks>
-        /// <para>This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.</para>
-        /// </remarks>
+        /// <para>The ID of the key used to encrypt cloud disk data.
+        /// This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e1935511-cf88-1123-a0f8-1be8d251****</para>
@@ -173,10 +164,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The subscription period of the subscription cluster. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Year</b>: yearly subscription.</description></item>
-        /// <item><description><b>Month</b>: monthly subscription.<remarks>
-        /// <para>This parameter is required when PayType is set to <b>Prepaid</b>.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description><b>Month</b>: monthly subscription.
+        /// This parameter is required when PayType is set to <b>Prepaid</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -204,10 +193,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The product edition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>BasicVersion</b>: Basic Edition.</description></item>
-        /// <item><description><b>EnterpriseVersion</b>: Enterprise Edition.<remarks>
-        /// <para>This parameter is required only when ProductForm is set to IntegrationForm.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description><b>EnterpriseVersion</b>: Enterprise Edition.
+        /// This parameter is required only when ProductForm is set to IntegrationForm.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -218,10 +205,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ProductVersion { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of a specified Data Lakehouse Edition cluster.</para>
-        /// </remarks>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of a specified Data Lakehouse Edition cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -234,11 +218,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The number of reserved nodes. </para>
         /// <list type="bullet">
-        /// <item><description>For Enterprise Edition, the default value is 3, and the step size is 3.</description></item>
-        /// <item><description>For Basic Edition, the default value is 1.<remarks>
-        /// <para>This parameter is required only when ProductForm is set to IntegrationForm.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description>For Enterprise Edition, the default value is 3 and the step is 3.</description></item>
+        /// <item><description>For Basic Edition, the default value is 1.
+        /// This parameter is required only when ProductForm is set to IntegrationForm.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -293,10 +275,28 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RestoreType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the secondary vSwitch.</para>
-        /// <remarks>
-        /// <para>The value of this parameter cannot be the same as the value of the VSwitchId parameter.</para>
-        /// </remarks>
+        /// <para>The number of purchased routing controller (RC) nodes. Pass an integer string with a value from 1 to 128. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeSize.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2</para>
+        /// </summary>
+        [NameInMap("RoutingControllerNodeCountPaid")]
+        [Validation(Required=false)]
+        public string RoutingControllerNodeCountPaid { get; set; }
+
+        /// <summary>
+        /// <para>The specifications of a single routing controller (RC) node. Unit: ACU. Pass a pure numeric string, such as 4 for 4 ACUs. The available specifications are subject to the sales configurations in the target region. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeCountPaid.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>4</para>
+        /// </summary>
+        [NameInMap("RoutingControllerNodeSize")]
+        [Validation(Required=false)]
+        public string RoutingControllerNodeSize { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the secondary vSwitch.
+        /// The value of this parameter cannot be the same as the value of the VSwitchId parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-bp1aadw9k19x451gx****</para>
@@ -306,10 +306,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SecondaryVSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the secondary zone.</para>
-        /// <remarks>
-        /// <para>The value of this parameter cannot be the same as the value of the ZoneId parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the secondary zone.
+        /// The value of this parameter cannot be the same as the value of the ZoneId parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing-h</para>
@@ -319,7 +317,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, you can recover the Data Lakehouse Edition cluster from the Data Warehouse Edition cluster.</para>
+        /// <para>The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, a Data Lakehouse Edition cluster is recovered from the Data Warehouse Edition cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>amv-bp1r053byu48p****</para>
@@ -329,10 +327,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SourceDbClusterId { get; set; }
 
         /// <summary>
-        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU, in steps of 24 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
-        /// <remarks>
-        /// <para>You must include the unit when you specify this parameter.</para>
-        /// </remarks>
+        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24ACU</para>
@@ -349,10 +344,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<CreateDBClusterRequestTag> Tag { get; set; }
         public class CreateDBClusterRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of <c>Tag.N.Key</c> corresponds to <c>Tag.N.Value</c>.</para>
-            /// <remarks>
-            /// <para>The tag key can be up to 64 characters in length and cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</para>
-            /// </remarks>
+            /// <para>The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+            /// The tag key can be up to 64 characters in length and cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testkey1</para>
@@ -362,10 +355,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of <c>Tag.N.Key</c> corresponds to <c>Tag.N.Value</c>.</para>
-            /// <remarks>
-            /// <para>The tag value can be up to 64 characters in length and cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</para>
-            /// </remarks>
+            /// <para>The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+            /// The tag value can be up to 64 characters in length and cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test1</para>
@@ -379,11 +370,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The subscription duration of the subscription cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>When <b>Period</b> is set to Year, valid values are 1 to 3.</description></item>
-        /// <item><description>When <b>Period</b> is set to Month, valid values are 1 to 9.<remarks>
-        /// <para>This parameter is required when PayType is set to <b>Prepaid</b>.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description>If <b>Period</b> is set to Year, valid values are 1 to 3.</description></item>
+        /// <item><description>If <b>Period</b> is set to Month, valid values are 1 to 9.
+        /// This parameter is required when PayType is set to <b>Prepaid</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -416,10 +405,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the zone ID of a specified Data Lakehouse Edition cluster.</para>
-        /// </remarks>
+        /// <para>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the zone ID of a specified Data Lakehouse Edition cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

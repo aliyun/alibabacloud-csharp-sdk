@@ -23,9 +23,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>adb-lake-cn-hangzhou-1a1aaaa11a</para>
         /// </summary>
         [NameInMap("LakeStorageId")]
         [Validation(Required=false)]

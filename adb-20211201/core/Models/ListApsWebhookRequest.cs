@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para><b>JobType</b><br>The task type. Set this parameter to ResultExport for SLS or OSS export tasks.</para>
+        /// <para><b>JobType</b><br>The task type. Valid value for SLS or OSS export tasks: ResultExport.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ResultExport</para>

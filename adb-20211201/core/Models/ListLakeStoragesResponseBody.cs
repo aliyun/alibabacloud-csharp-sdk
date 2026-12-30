@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ListLakeStoragesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code or the error code.</para>
+        /// <para>The API status code or POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response code. The status code 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,19 +30,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The queried lake storages.</para>
+        /// <para>The array of returned example directories.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[{&quot;Description&quot;:&quot;Sample lake storage&quot;}]</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<ListLakeStoragesResponseBodyItems> Items { get; set; }
         public class ListLakeStoragesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The time when the lake storage was created.</para>
+            /// <para>The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-04-01T09:50:18Z</para>
@@ -62,7 +60,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CreatorUid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the AnalyticDB for MySQL cluster.</para>
+            /// <para>The ADB instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>amv-*******</para>
@@ -72,7 +70,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The description of the lake storage.</para>
+            /// <para>The lake storage description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Create a role to run ROS StackGroups.</para>
@@ -82,7 +80,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The size of data files.</para>
+            /// <para>The size of the data file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>651</para>
@@ -95,9 +93,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The unique identifier of the lake storage.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>adb-lake-cn-shanghai-11aa11a111</para>
             /// </summary>
             [NameInMap("LakeStorageId")]
             [Validation(Required=false)]
@@ -114,7 +110,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string OperatorUid { get; set; }
 
             /// <summary>
-            /// <para>The queried lake storage.</para>
+            /// <para>The owner UID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -124,31 +120,27 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string OwnerUid { get; set; }
 
             /// <summary>
-            /// <para>The permissions on the lake storage.</para>
+            /// <para>The lake storage permissions.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>[{&quot;Account&quot;:&quot;1234567890123456&quot;,&quot;Read&quot;:true,&quot;Write&quot;:true}]</para>
             /// </summary>
             [NameInMap("Permissions")]
             [Validation(Required=false)]
             public List<ListLakeStoragesResponseBodyItemsPermissions> Permissions { get; set; }
             public class ListLakeStoragesResponseBodyItemsPermissions : TeaModel {
                 /// <summary>
-                /// <para>The database account ID.</para>
+                /// <para>The account ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>1234567890123456</para>
                 /// </summary>
                 [NameInMap("Account")]
                 [Validation(Required=false)]
                 public string Account { get; set; }
 
                 /// <summary>
-                /// <para>The read permissions.</para>
+                /// <para>The read permission.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -158,19 +150,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public bool? Read { get; set; }
 
                 /// <summary>
-                /// <para>The type of the database account.</para>
+                /// <para>The account type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>CUSTOMER</para>
                 /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The write permissions.</para>
+                /// <para>The write permission.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -192,7 +182,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The number of tables.</para>
+            /// <para>The number of databases and tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -202,7 +192,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? TableCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of data rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -212,7 +202,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public long? TotalRows { get; set; }
 
             /// <summary>
-            /// <para>The total storage size.</para>
+            /// <para>The total storage capacity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111333</para>
@@ -222,7 +212,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TotalStorage { get; set; }
 
             /// <summary>
-            /// <para>The time when the lake storage was last updated.</para>
+            /// <para>The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-03-15T02:24:32</para>
@@ -234,10 +224,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The returned message. Valid values:</para>
+        /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request was successful, a success message is returned.****</description></item>
-        /// <item><description>If the request failed, an error message is returned.</description></item>
+        /// <item><description><b>Ok</b>: The request was successful.                                </description></item>
+        /// <item><description>Specific error code: An exception occurred during the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -248,7 +238,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token that is used for paging when the number of results is greater than the value of MaxResults.</para>
+        /// <para>The pagination token used when the total number of results exceeds MaxResults.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -278,10 +268,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the dry run succeeds. Valid values:</para>
+        /// <para>The precheck result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>success</b>: The check passed.</description></item>
+        /// <item><description><b>false</b>: The check failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -292,7 +282,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

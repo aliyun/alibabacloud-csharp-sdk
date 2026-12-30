@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public DescribeLakeCacheSizeResponseBodyData Data { get; set; }
         public class DescribeLakeCacheSizeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The size of the lake storage acceleration cache space, in GB.</para>
+            /// <para>The size of the lake storage acceleration cache space. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The used capacity of the lake storage cache space, in GB.</para>
+            /// <para>The used capacity of the lake storage cache space. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

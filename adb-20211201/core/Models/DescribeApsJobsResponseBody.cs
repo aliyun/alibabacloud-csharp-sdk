@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeApsJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of tasks.</para>
+        /// <para>The list of APS tasks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;ApsJobId&quot;:&quot;aps-example&quot;,&quot;ApsJobName&quot;:&quot;example-job&quot;,&quot;CreateTime&quot;:&quot;2022-06-28 15:00:04&quot;}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<DescribeApsJobsResponseBodyAPSJobs> APSJobs { get; set; }
         public class DescribeApsJobsResponseBodyAPSJobs : TeaModel {
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The ID of the APS task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aps-******</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ApsJobId { get; set; }
 
             /// <summary>
-            /// <para>The name of the task.</para>
+            /// <para>The name of the APS task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data-sync-******</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ApsJobName { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The creation time. The format is yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-06-28 15:00:04</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The HTTP status code. A status code of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ok</para>
+        /// <para>200</para>
         /// </summary>
         [NameInMap("HttpStatusCode")]
         [Validation(Required=false)]
@@ -144,8 +144,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request is normal, <b>Success</b> is returned. </description></item>
-        /// <item><description>If the request is abnormal, a specific error code is returned.</description></item>
+        /// <item><description>If the request is successful, <b>Success</b> is returned. </description></item>
+        /// <item><description>If the request fails, a specific error code is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

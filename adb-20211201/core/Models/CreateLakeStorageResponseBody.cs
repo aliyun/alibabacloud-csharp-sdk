@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code returned. 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The explicit job ID returned if the creation operation is asynchronous.</para>
+        /// <para>The job ID returned if the creation operation is implemented asynchronously.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

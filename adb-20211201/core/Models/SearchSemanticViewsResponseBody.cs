@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class SearchSemanticViewsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data body.</para>
+        /// <para>The response body.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

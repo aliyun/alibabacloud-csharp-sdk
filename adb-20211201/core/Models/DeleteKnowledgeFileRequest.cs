@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FileId { get; set; }
 
         /// <summary>
-        /// <para>The location of the knowledge base document.</para>
+        /// <para>The path of the knowledge base document.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://bucket/doc.pdf</para>

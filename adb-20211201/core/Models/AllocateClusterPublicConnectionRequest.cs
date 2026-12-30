@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class AllocateClusterPublicConnectionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the prefix of the public endpoint. The prefix must meet the following requirements:</para>
+        /// <para>The prefix of the public network connection endpoint. The prefix must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>It must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-).</description></item>
         /// <item><description>It can be up to 30 characters in length.</description></item>

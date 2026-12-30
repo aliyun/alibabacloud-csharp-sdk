@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public AddKnowledgeUploadUserResponseBodyData Data { get; set; }
         public class AddKnowledgeUploadUserResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The address of the knowledge base file.</para>
+            /// <para>The path of the knowledge base file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucketName/path/to/file.pfg</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string FileLocation { get; set; }
 
             /// <summary>
-            /// <para>The prompt message.</para>
+            /// <para>The message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Successful</para>
@@ -68,8 +68,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>Indicates whether the request is successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Successful.</description></item>
-            /// <item><description><b>false</b>: Failed.</description></item>
+            /// <item><description><b>true</b>: The request is successful.</description></item>
+            /// <item><description><b>false</b>: The request fails.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The number of successfully added users.</para>
+            /// <para>The number of users that are successfully added.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

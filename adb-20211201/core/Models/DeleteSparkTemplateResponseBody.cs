@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DeleteSparkTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The deletion result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DeleteSparkTemplateResponseBodyData Data { get; set; }
         public class DeleteSparkTemplateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the request was successful. Valid values:</para>
+            /// <para>Indicates whether the deletion is successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>True</b></description></item>
-            /// <item><description><b>False</b></description></item>
+            /// <item><description><b>True</b>: The deletion is successful.</description></item>
+            /// <item><description><b>False</b>: The deletion failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ListSemanticViewNamesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListSemanticViewNamesResponseBodyData> Data { get; set; }
         public class ListSemanticViewNamesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The annotation of the semantic view.</para>
+            /// <para>The comment of the semantic view.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>这是一个定义销售额相关指标的视图</para>
+            /// <para>This is a view that defines metrics related to sales</para>
             /// </summary>
             [NameInMap("Comment")]
             [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ViewName { get; set; }
 
             /// <summary>
-            /// <para>The schema in which the semantic view resides.</para>
+            /// <para>The schema where the semantic view is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sales_db</para>

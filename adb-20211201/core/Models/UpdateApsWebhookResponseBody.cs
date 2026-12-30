@@ -33,9 +33,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The returned data.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[]</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

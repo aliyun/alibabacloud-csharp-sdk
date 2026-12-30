@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public CreateOssSubDirectoryResponseBodyData Data { get; set; }
         public class CreateOssSubDirectoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The client CRC check value.</para>
+            /// <para>The client CRC checksum.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public long? ClientCRC { get; set; }
 
             /// <summary>
-            /// <para>The ETag of the OSS path.</para>
+            /// <para>The tag of the OSS path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned. A value of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request was successful, <b>Success</b> is returned.                                </description></item>
-        /// <item><description>If the request failed, a specific error code is returned.</description></item>
+        /// <item><description><b>Success</b>: The request is successful.                                </description></item>
+        /// <item><description>Specific error code: Returned when an exception occurs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the call is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The call is successful.</description></item>
+        /// <item><description><b>false</b>: The call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

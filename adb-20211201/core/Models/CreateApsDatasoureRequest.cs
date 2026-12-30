@@ -24,9 +24,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The Databricks data source information.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>{&quot;WorkspaceURL&quot;:&quot;<a href="https://workspace.example.com%22%7D">https://workspace.example.com&quot;}</a></para>
         /// </summary>
         [NameInMap("DatabricksInfo")]
         [Validation(Required=false)]
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The access token.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>example****token</para>
             /// </summary>
             [NameInMap("AccessToken")]
             [Validation(Required=false)]
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The workspace URL.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxx</para>
+            /// <para><a href="https://workspace.example.com">https://workspace.example.com</a></para>
             /// </summary>
             [NameInMap("WorkspaceURL")]
             [Validation(Required=false)]
@@ -100,17 +98,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>c-1234567890abcdef</para>
             /// </summary>
             [NameInMap("ClusterId")]
             [Validation(Required=false)]
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The host configuration.</para>
+            /// <para>The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>192.0.2.10 hive-master.example.com,192.0.2.11 hive-worker.example.com</para>
             /// </summary>
             [NameInMap("HostConfig")]
             [Validation(Required=false)]
@@ -120,7 +118,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The metastore endpoint.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>thrift://metastore.example.com:9083</para>
             /// </summary>
             [NameInMap("MetaStoreUri")]
             [Validation(Required=false)]
@@ -235,10 +233,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string AcrossUid { get; set; }
 
             /// <summary>
-            /// <para>The private custom RDS endpoint.</para>
+            /// <para>The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>jdbc:polar://polardb-mysql.example.com:3306</para>
             /// </summary>
             [NameInMap("ConnectUrl")]
             [Validation(Required=false)]
@@ -297,19 +295,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The PolarDB-X data source information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para><b>[Deprecated]</b> The PolarDB-X data source information. This parameter is not required.</para>
         /// </summary>
         [NameInMap("PolarDBXInfo")]
         [Validation(Required=false)]
         public CreateApsDatasoureRequestPolarDBXInfo PolarDBXInfo { get; set; }
         public class CreateApsDatasoureRequestPolarDBXInfo : TeaModel {
             /// <summary>
-            /// <para>The OceanBase cluster ID.</para>
+            /// <para><b>[Deprecated]</b> The PolarDB-X instance ID. This parameter is not required.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -333,10 +326,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public CreateApsDatasoureRequestRdsMysqlInfo RdsMysqlInfo { get; set; }
         public class CreateApsDatasoureRequestRdsMysqlInfo : TeaModel {
             /// <summary>
-            /// <para>The endpoint of the read-only instance.</para>
+            /// <para>The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>jdbc:mysql://rds-mysql.example.com:3306</para>
             /// </summary>
             [NameInMap("ConnectUrl")]
             [Validation(Required=false)]
@@ -439,7 +432,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The cross-account UID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>1234567890123456</para>
             /// </summary>
             [NameInMap("AcrossUid")]
             [Validation(Required=false)]
@@ -466,7 +459,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string SourceRegionId { get; set; }
 
             /// <summary>
-            /// <para>The Simple Log Service (SLS) Logstore.</para>
+            /// <para>The SLS Logstore name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-store</para>

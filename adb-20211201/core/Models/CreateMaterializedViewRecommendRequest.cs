@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? MinRewriteQueryCount { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of patterns that can be accelerated.</para>
+        /// <para>The minimum number of accelerable patterns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The scan time range. Unit: days. Default value: 3.</para>
+        /// <para>The time range to scan, in days. Default value: 3.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? ScanQueriesRange { get; set; }
 
         /// <summary>
-        /// <para>Valid only when SchedulingPolicy is set to weekly. Valid values:</para>
+        /// <para>The days of the week when the task is scheduled. This parameter takes effect only when SchedulingPolicy is set to weekly. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Monday</description></item>
         /// <item><description>Tuesday</description></item>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <item><description>Saturday</description></item>
         /// <item><description>Sunday</description></item>
         /// </list>
-        /// <para>Separate multiple days with commas.</para>
+        /// <para>Separate multiple days with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Monday;Wednesday</para>
@@ -107,9 +107,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SchedulingDay { get; set; }
 
         /// <summary>
-        /// <para>The recommendation policy. Valid values:</para>
-        /// <para>daily: scheduled on a daily basis.</para>
-        /// <para>weekly: scheduled on a weekly basis.</para>
+        /// <para>The scheduling policy. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>daily: Scheduled daily.</description></item>
+        /// <item><description>weekly: Scheduled weekly.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -130,7 +132,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? SlowQueryThreshold { get; set; }
 
         /// <summary>
-        /// <para>The execution time of the task. Format: HH:MM:SS.</para>
+        /// <para>The execution time of the task. Specify the time in the HH:MM:SS format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

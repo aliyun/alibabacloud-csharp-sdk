@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeBackupsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The free quota for backup sets. Unit: bytes.</para>
+        /// <para>The free storage size of the backup set. Unit: bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total size of backup sets. Unit: bytes.</para>
+        /// <para>The total size of the backup sets. Unit: bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>64953700</para>

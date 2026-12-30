@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ApsJobId { get; set; }
 
         /// <summary>
-        /// <para>The API status code or POP error code.</para>
+        /// <para>The status code of the operation or the POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidInput</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned for the request. A value of 200 indicates that the request was sent successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>If the request is normal, <b>OK</b> is returned.                                </description></item>
-        /// <item><description>If the request is abnormal, a specific error code is returned.</description></item>
+        /// <item><description>If an exception occurs, a specific error code is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

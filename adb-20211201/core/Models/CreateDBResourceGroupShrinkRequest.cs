@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Classification { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AutoScale</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ClusterMode { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24ACU</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string GroupType { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? MaxGpuQuantity { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -244,18 +244,18 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The job routing rules.</para>
+        /// <para>The job delivery rules.</para>
         /// </summary>
         [NameInMap("Rules")]
         [Validation(Required=false)]
         public string RulesShrink { get; set; }
 
         /// <summary>
-        /// <para>The scale-out policy for the resource group. Valid values:</para>
+        /// <para>The scale-out policy of the resource group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>AutoScaling: enables the AutoScaling policy for auto scaling.</description></item>
-        /// <item><description>Disable: disables auto scaling.</description></item>
-        /// <item><description>MultiCluster: enables the MultiCluster policy for auto scaling.</description></item>
+        /// <item><description>AutoScaling: enables the AutoScaling auto-elastic policy.</description></item>
+        /// <item><description>Disable: disables auto-elasticity.</description></item>
+        /// <item><description>MultiCluster: enables the MultiCluster auto-elastic policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SpecName { get; set; }
 
         /// <summary>
-        /// <para>The name of the target resource group.</para>
+        /// <para>The name of the destination resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

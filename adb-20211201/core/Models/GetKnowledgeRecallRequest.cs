@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class GetKnowledgeRecallRequest : TeaModel {
         /// <summary>
+        /// <para>The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>max_chunks_per_file=2;max_bytes_per_file=4096</para>
+        /// </summary>
+        [NameInMap("Config")]
+        [Validation(Required=false)]
+        public string Config { get; set; }
+
+        /// <summary>
         /// <para>The ID of the AnalyticDB for MySQL cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
@@ -21,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.</para>
+        /// <para>The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;base64&quot;: &quot;/9j/4AAQSkZJRgABAQ...&quot;, &quot;mime_type&quot;: &quot;image/jpeg&quot;}]</para>

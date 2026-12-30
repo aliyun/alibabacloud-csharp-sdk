@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/612397.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612397.html">DescribeDBClusters</a> operation to view the cluster ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the scaling plan.</para>
+        /// <para>The name of the elastic plan.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, all scaling plans are queried.</para>
+        /// <para>If you leave this parameter empty, all elastic plans are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ElasticPlanName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the scaling plans that are immediately enabled after the plans are created. Valid values:</para>
+        /// <para>Specifies whether to enable the elastic plan after it is created. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Not enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,8 +76,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The name of the resource group.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the scaling plans of all resource groups are queried, covering the interactive resource group type and the elastic I/O unit (EIU) type.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the name of a resource group within a cluster.</description></item>
+        /// <item><description>If you leave this parameter empty, elastic plans of all resource groups are queried, including Interactive resource groups and storage acceleration services (EIUs).</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group name of the cluster.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -89,10 +89,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The type of the scaling plan. Valid values:</para>
+        /// <para>The type of the elastic plan. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>EXECUTOR</b>: the interactive resource group type, which specifies the computing resource type.</description></item>
-        /// <item><description><b>WORKER</b>: the EIU type.</description></item>
+        /// <item><description><b>EXECUTOR</b>: Interactive resource group, which is a compute resource type.</description></item>
+        /// <item><description><b>WORKER</b>: Storage acceleration service (EIU).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

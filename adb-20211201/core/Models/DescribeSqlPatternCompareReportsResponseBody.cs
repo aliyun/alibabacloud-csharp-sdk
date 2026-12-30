@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeSqlPatternCompareReportsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of reports on the current page. An empty array is returned if no reports match the conditions.</para>
+        /// <para>The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeSqlPatternCompareReportsResponseBodyItems> Items { get; set; }
         public class DescribeSqlPatternCompareReportsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.</para>
+            /// <para>Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? CancelAvailable { get; set; }
 
             /// <summary>
-            /// <para>The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</para>
+            /// <para>The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-08T01:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CompareEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</para>
+            /// <para>The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-08T00:00Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CompareStartTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</para>
+            /// <para>The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-08T01:05Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.</para>
+            /// <para>Indicates whether details can be queried. The value is true when the status is SUCCESS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? DetailEnabled { get; set; }
 
             /// <summary>
-            /// <para>The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</para>
+            /// <para>The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-07T01:00Z</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the SQL Pattern comparison report.</para>
+            /// <para>The ID of the SQL pattern comparison report.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1001</para>
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The report type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>NEW</c>: new patterns.</description></item>
-            /// <item><description><c>CHANGED</c>: patterns with increased metrics.</description></item>
+            /// <item><description>NEW: new pattern.</description></item>
+            /// <item><description>CHANGED: pattern with metric growth.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The name of the report type.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Changed Pattern Comparison Report</para>
+            /// <para>Changed pattern comparison report</para>
             /// </summary>
             [NameInMap("ReportTypeName")]
             [Validation(Required=false)]
             public string ReportTypeName { get; set; }
 
             /// <summary>
-            /// <para>The sequence number in the current sorted result. The value starts from 1.</para>
+            /// <para>The sequence number in the current sorted result. Sequence numbers start from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? RowNumber { get; set; }
 
             /// <summary>
-            /// <para>The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</para>
+            /// <para>The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-07T00:00Z</para>
@@ -133,15 +133,15 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The report status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>PENDING</c>: waiting to be generated.</description></item>
-            /// <item><description><c>RUNNING</c>: being generated.</description></item>
-            /// <item><description><c>SUCCESS</c>: generated.</description></item>
-            /// <item><description><c>FAILED</c>: failed to be generated.</description></item>
-            /// <item><description><c>CANCELED</c>: canceled.</description></item>
-            /// <item><description><c>EXPIRED</c>: expired.</description></item>
+            /// <item><description>PENDING: waiting to be generated.</description></item>
+            /// <item><description>RUNNING: being generated.</description></item>
+            /// <item><description>SUCCESS: generated.</description></item>
+            /// <item><description>FAILED: generation failed.</description></item>
+            /// <item><description>CANCELED: canceled.</description></item>
+            /// <item><description>EXPIRED: expired.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>The current list returns only reports in the <c>PENDING</c>, <c>RUNNING</c>, or <c>SUCCESS</c> state.</para>
+            /// <para>The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The number of rows per page used in this query.</para>
+        /// <para>The number of entries per page used for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page. An empty value indicates that no more pages are available.</para>
+        /// <para>The token for the next page. An empty value indicates that no more pages exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>djE6Mjo1MA</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number used in this query. Pages start from 1.</para>
+        /// <para>The page number used for the current query. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page used in this query.</para>
+        /// <para>The number of entries per page used for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of reports that match the conditions.</para>
+        /// <para>The total number of reports that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>51</para>

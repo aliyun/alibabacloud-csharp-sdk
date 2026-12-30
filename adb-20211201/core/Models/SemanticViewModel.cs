@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class SemanticViewModel : TeaModel {
         /// <summary>
-        /// <para>The annotation for the semantic view</para>
+        /// <para>The comment for the semantic view.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>这是一个定义销售额相关指标的视图</para>
+        /// <para>This is a view that defines sales-related metrics</para>
         /// </summary>
         [NameInMap("Comment")]
         [Validation(Required=false)]
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The YAML definition of the semantic view</para>
+        /// <para>The YAML definition of the semantic view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name: revenue_analysis
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Definition { get; set; }
 
         /// <summary>
-        /// <para>The vector retrieval match score (defaults to 1; during retrieval queries, it is a decimal between 0 and 1 representing vector similarity)</para>
+        /// <para>The AISearch match score. The default value is 1. When you retrieve, the value is a decimal between 0 and 1 indicating the vector match score.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.81</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public double? Score { get; set; }
 
         /// <summary>
-        /// <para>The name of the semantic view</para>
+        /// <para>The name of the semantic view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>revenue_analysis</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ViewName { get; set; }
 
         /// <summary>
-        /// <para>The schema where the semantic view resides</para>
+        /// <para>The schema that contains the semantic view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sales_db</para>

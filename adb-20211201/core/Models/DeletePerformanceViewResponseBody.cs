@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DeletePerformanceViewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The access denial details.</para>
         /// <remarks>
         /// <para>This field is returned only when RAM authentication fails.</para>
         /// </remarks>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The deletion result. Valid values:</para>
+        /// <para>Indicates whether the deletion was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SUCCESS</b>: Succeeded.</description></item>
-        /// <item><description><b>FAILED</b>: Failed.</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

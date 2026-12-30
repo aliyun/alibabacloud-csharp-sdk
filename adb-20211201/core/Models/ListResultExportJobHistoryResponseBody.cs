@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code returned. A status code of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code. A status code of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public List<ListResultExportJobHistoryResponseBodyItems> Items { get; set; }
         public class ListResultExportJobHistoryResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The ID of the Resource Access Management (RAM) user.</para>
+            /// <para>The ID of the Resource Access Management (RAM) users.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120010511678****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string AliUid { get; set; }
 
             /// <summary>
-            /// <para>The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.</para>
+            /// <para>The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-04-01T09:50:18Z</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the result set export task.</para>
+            /// <para>The unique identifier of the result set export node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>export_2024051319271219802100800401300****</para>
@@ -110,14 +110,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ExportJobId { get; set; }
 
             /// <summary>
-            /// <para>The complete address of the result set.</para>
+            /// <para>The full path of the result set.</para>
             /// </summary>
             [NameInMap("ExportPath")]
             [Validation(Required=false)]
             public string ExportPath { get; set; }
 
             /// <summary>
-            /// <para>The number of exported rows. This parameter is returned only when the operation call is successful.</para>
+            /// <para>The number of exported rows. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -137,10 +137,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ExportType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the task has expired. Valid values:</para>
+            /// <para>Indicates whether the job has expired. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>false</b>: The task has not expired.</description></item>
-            /// <item><description><b>true</b>: The task has expired.</description></item>
+            /// <item><description><b>false</b>: The job has not expired.</description></item>
+            /// <item><description><b>true</b>: The job has expired.</description></item>
             /// </list>
             /// </summary>
             [NameInMap("IsExpired")]
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? IsExpired { get; set; }
 
             /// <summary>
-            /// <para>The error message of the SQL execution for the result set export. This message is returned only when the task fails.</para>
+            /// <para>The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to execute SQL</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The SQL query ID returned for diagnostics.</para>
+            /// <para>The ID of the SQL query, which is returned for diagnostics.</para>
             /// <remarks>
             /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612495.html">DescribeDiagnosisSQLInfo</a> operation to diagnose the query.</para>
             /// </remarks>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ProcessId { get; set; }
 
             /// <summary>
-            /// <para>The export progress. Unit: percentage (%). Valid values: 0 to 100.</para>
+            /// <para>The export progress. Unit: %. Valid values: 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Schema { get; set; }
 
             /// <summary>
-            /// <para>The details of the SQL statement used in the result set export task.</para>
+            /// <para>The details of the SQL statement used in the result set export node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT * FROM <c>ADB_SampleData_TPCH</c>.<c>supplier</c> LIMIT 20</para>
@@ -221,12 +221,12 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The execution status of the export task. Valid values:</para>
+            /// <para>The execution status of the export job. Valid values:</para>
             /// <ol>
-            /// <item><description><b>SUBMITTED</b>: The task is submitted.</description></item>
-            /// <item><description><b>RUNNING</b>: The task is running.</description></item>
-            /// <item><description><b>SUCCEEDED</b>: The task succeeded.</description></item>
-            /// <item><description><b>FAILED</b>: The task failed.</description></item>
+            /// <item><description><b>SUBMITTED</b>: Export task is submitted.</description></item>
+            /// <item><description><b>RUNNING</b>: Export task is running.</description></item>
+            /// <item><description><b>SUCCEEDED</b>: Export task succeeded.</description></item>
+            /// <item><description><b>FAILED</b>: Export task failed.</description></item>
             /// </ol>
             /// 
             /// <b>Example:</b>
@@ -237,9 +237,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time consumed for data export, in milliseconds.</para>
+            /// <para>The duration of the data export, in milliseconds.</para>
             /// <remarks>
-            /// <para>The time is calculated from the start of the data export task to the end of the export.</para>
+            /// <para>The duration is calculated from the start of the data export node to the end of the export.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Ok</b>: The request is normal.                                </description></item>
-        /// <item><description>Specific error code: An exception occurred.</description></item>
+        /// <item><description>Specific error code: The request is abnormal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number, which is the same as the value passed in the request.</para>
+        /// <para>The page number, which is the same as the value of the request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

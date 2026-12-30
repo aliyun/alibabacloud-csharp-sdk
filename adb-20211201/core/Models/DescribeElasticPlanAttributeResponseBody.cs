@@ -17,12 +17,12 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public DescribeElasticPlanAttributeResponseBodyElasticPlan ElasticPlan { get; set; }
         public class DescribeElasticPlanAttributeResponseBodyElasticPlan : TeaModel {
             /// <summary>
-            /// <para>Indicates whether <b>proportional default elastic scaling for the storage acceleration service (EIU)</b> is enabled.
+            /// <para>Indicates whether <b>Elastic IO Unit (EIU) proportional elastic scaling</b> is enabled.
             /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled. After this feature is enabled, storage resources scale in or out along with the elastic scaling of compute resources.</description></item>
+            /// <item><description>true: Enabled. After this feature is enabled, storage resources scale along with compute resources.</description></item>
             /// <item><description>false: Disabled.<remarks>
-            /// <para>Only one storage elastic plan with proportional default elastic scaling for the storage acceleration service (EIU) can be enabled for the entire cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.</para>
+            /// <para>Only one storage elastic plan with EIU proportional elastic scaling can be enabled for a cluster. After this type of elastic plan is enabled, no other storage elastic plans can be enabled.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? AutoScale { get; set; }
 
             /// <summary>
-            /// <para>The cron expression, which indicates the scaling cycle and scaling time of the elastic plan.</para>
+            /// <para>The cron expression, which specifies the scaling cycle and time of the elastic plan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 20 14 * * ?</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A5C433C2-001F-58E3-99F5-3274C14DF8BD</para>

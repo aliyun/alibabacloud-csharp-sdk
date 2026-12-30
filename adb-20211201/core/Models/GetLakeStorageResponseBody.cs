@@ -23,16 +23,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The returned data.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>{&quot;Description&quot;:&quot;Sample lake storage&quot;,&quot;RowCount&quot;:1000,&quot;TableCount&quot;:1,&quot;PartitionCount&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetLakeStorageResponseBodyData Data { get; set; }
         public class GetLakeStorageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-05-15T07:24:58Z</para>
@@ -85,9 +83,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The unique identifier of the lake storage.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>adb-lake-cn-hangzhou-1a1aaaa11a</para>
             /// </summary>
             [NameInMap("LakeStorageId")]
             [Validation(Required=false)]
@@ -117,9 +113,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The number of partitions.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("PartitionCount")]
             [Validation(Required=false)]
@@ -129,9 +123,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The permissions of the lake storage.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>[{&quot;Account&quot;:&quot;1234567890123456&quot;,&quot;Read&quot;:true,&quot;Write&quot;:true}]</para>
             /// </summary>
             [NameInMap("Permissions")]
             [Validation(Required=false)]
@@ -141,7 +133,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <para>The account ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test</para>
+                /// <para>1234567890123456</para>
                 /// </summary>
                 [NameInMap("Account")]
                 [Validation(Required=false)]
@@ -161,9 +153,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <para>The account type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>CUSTOMER</para>
                 /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]
@@ -195,9 +185,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The total number of data rows.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>1000</para>
             /// </summary>
             [NameInMap("RowCount")]
             [Validation(Required=false)]
@@ -207,16 +195,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The number of databases and tables.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("TableCount")]
             [Validation(Required=false)]
             public int? TableCount { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-14T02:28:41Z</para>
@@ -228,7 +214,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned for the request. A value of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code. A value of 200 indicates that the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -240,8 +226,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request is normal, <b>Ok</b> is returned.                                </description></item>
-        /// <item><description>If the request is abnormal, a specific error code is returned.</description></item>
+        /// <item><description><b>Ok</b>: The request was successful.                                </description></item>
+        /// <item><description>Specific error code: An exception occurred.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -262,7 +248,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Specifies whether the call was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The call was successful.</description></item>
         /// <item><description><b>false</b>: The call failed.</description></item>

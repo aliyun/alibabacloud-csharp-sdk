@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class GenerateSqlBySemanticSqlResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GenerateSqlBySemanticSqlResponseBodyData Data { get; set; }
         public class GenerateSqlBySemanticSqlResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The error message returned when the task fails to be created.</para>
+            /// <para>The error message returned when task creation fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to rewrite semantic SQL: Ambiguous path from &quot;lineitem&quot; to &quot;nation&quot;. Multiple paths found</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The generated executable SQL statement.</para>
+            /// <para>The generated executable SQL.</para>
             /// 
             /// <b>Example:</b>
             /// <para>select sum(amount) from orders</para>

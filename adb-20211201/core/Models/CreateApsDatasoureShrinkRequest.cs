@@ -24,9 +24,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The Databricks data source information.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>{&quot;WorkspaceURL&quot;:&quot;<a href="https://workspace.example.com%22%7D">https://workspace.example.com&quot;}</a></para>
         /// </summary>
         [NameInMap("DatabricksInfo")]
         [Validation(Required=false)]
@@ -105,12 +103,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string PolarDBMysqlInfoShrink { get; set; }
 
         /// <summary>
-        /// <para>The PolarDB-X data source information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para><b>[Deprecated]</b> The PolarDB-X data source information. This parameter is not required.</para>
         /// </summary>
         [NameInMap("PolarDBXInfo")]
         [Validation(Required=false)]

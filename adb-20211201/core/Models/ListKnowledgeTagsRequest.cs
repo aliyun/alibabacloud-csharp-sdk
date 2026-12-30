@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ListKnowledgeTagsRequest : TeaModel {
         /// <summary>
-        /// <para>The ADB instance ID.</para>
+        /// <para>The ID of the ADB instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The file ID.</para>
+        /// <para>The ID of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2112314</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FileId { get; set; }
 
         /// <summary>
-        /// <para>The location of the knowledge base document.</para>
+        /// <para>The address of the knowledge base document.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://bucket/doc.pdf</para>

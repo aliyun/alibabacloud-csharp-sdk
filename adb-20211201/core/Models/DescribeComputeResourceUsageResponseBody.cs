@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeComputeResourceUsageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The status code or POP error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,25 +20,25 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The queried resource usage.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeComputeResourceUsageResponseBodyData Data { get; set; }
         public class DescribeComputeResourceUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AnalyticDB compute unit (ACU) usage of the cluster.</para>
+            /// <para>The ACU resource usage of the cluster.</para>
             /// </summary>
             [NameInMap("AcuInfo")]
             [Validation(Required=false)]
             public List<DescribeComputeResourceUsageResponseBodyDataAcuInfo> AcuInfo { get; set; }
             public class DescribeComputeResourceUsageResponseBodyDataAcuInfo : TeaModel {
                 /// <summary>
-                /// <para>The resource usage metric. Valid values:</para>
+                /// <para>The status of the corresponding metric value. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>TotalAcuNumber</c>: the total number of ACUs.</description></item>
-                /// <item><description><c>ReservedAcuNumber</c>: the number of ACUs for the reserved resources.</description></item>
-                /// <item><description><c>ReservedAcuUsageNumber</c>: the number of ACUs for the reserved resources that are used.</description></item>
+                /// <item><description><c>TotalAcuNumber</c>: The total number of ACU resources.</description></item>
+                /// <item><description><c>ReservedAcuNumber</c>: The number of reserved ACU resources.</description></item>
+                /// <item><description><c>ReservedAcuUsageNumber</c>: The number of used reserved ACU resources.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The values of the metric at specific points in time.</para>
+                /// <para>The list of values for the corresponding metric at each time point.</para>
                 /// </summary>
                 [NameInMap("Values")]
                 [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</para>
+            /// <para>The end time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-07T02:37:00Z</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ResourceGroupType { get; set; }
 
             /// <summary>
-            /// <para>The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The start time of the query. Format: yyyy-MM-ddTHH:mmZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-24T07:00:00Z</para>

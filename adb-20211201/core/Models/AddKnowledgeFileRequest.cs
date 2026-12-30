@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The file location. Only OSS paths are supported.</para>
+        /// <para>The file location. Currently, only OSS paths are supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FileType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the object is a directory.</para>
+        /// <para>Specifies whether it is a directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Tags { get; set; }
 
         /// <summary>
-        /// <para>The user who uploads the file to the knowledge base.</para>
+        /// <para>The user who uploaded the knowledge base.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user1</para>

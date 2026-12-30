@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string CancelTime { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the report is canceled. true is returned if the cancellation is successful or if the report is repeatedly canceled.</para>
+        /// <para>Indicates whether the report is canceled. Returns true upon successful or repeated cancellation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

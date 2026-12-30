@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeElasticPlansResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried scaling plans.</para>
+        /// <para>The list of elastic plans.</para>
         /// </summary>
         [NameInMap("ElasticPlans")]
         [Validation(Required=false)]
         public List<DescribeElasticPlansResponseBodyElasticPlans> ElasticPlans { get; set; }
         public class DescribeElasticPlansResponseBodyElasticPlans : TeaModel {
             /// <summary>
-            /// <para>Indicates whether <b>Proportional Default Scaling for EIUs</b> is enabled. Valid values:</para>
+            /// <para>Specifies whether to <b>enable default proportional elastic scaling for the storage acceleration service (EIU)</b>. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: Enabled.</description></item>
+            /// <item><description><b>false</b>: Not enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? AutoScale { get; set; }
 
             /// <summary>
-            /// <para>The name of the scaling plan.</para>
+            /// <para>The name of the elastic plan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ElasticPlanName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:</para>
+            /// <para>Specifies whether to immediately enable the elastic plan after it is created. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: Immediately enabled.</description></item>
+            /// <item><description><b>false</b>: Not enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The time when the next scheduling is performed.</para>
+            /// <para>The next scheduling time.</para>
             /// <remarks>
-            /// <para>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The time follows the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The name of the resource group.</para>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the name of a resource group within a cluster.</para>
+            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group name of the cluster.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ResourceGroupName { get; set; }
 
             /// <summary>
-            /// <para>The amount of elastic resources after scaling.</para>
+            /// <para>The target specifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32ACU</para>
@@ -91,10 +91,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TargetSize { get; set; }
 
             /// <summary>
-            /// <para>The type of the scaling plan. Valid values:</para>
+            /// <para>The type of the elastic plan. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>EXECUTOR</b>: the interactive resource group type, which specifies the computing resource type.</description></item>
-            /// <item><description><b>WORKER</b>: the EIU type.</description></item>
+            /// <item><description><b>EXECUTORE</b>: Interactive resource group type, which is a compute resource type.</description></item>
+            /// <item><description><b>WORKER</b>: Storage acceleration service (EIU).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of elastic plans.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

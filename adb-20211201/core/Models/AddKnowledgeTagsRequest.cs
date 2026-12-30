@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the file.</para>
+        /// <para>The file ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21321</para>

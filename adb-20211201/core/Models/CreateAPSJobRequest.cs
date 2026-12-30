@@ -73,7 +73,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string PartitionList { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -125,7 +128,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SourceEndpointUserName { get; set; }
 
         /// <summary>
-        /// <para>The mode of the destination table.</para>
+        /// <para>The destination table mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

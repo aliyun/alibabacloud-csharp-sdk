@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FileLocation { get; set; }
 
         /// <summary>
-        /// <para>The JSON string of the array of authorized users to delete.</para>
+        /// <para>The JSON string of the authorized users to remove.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

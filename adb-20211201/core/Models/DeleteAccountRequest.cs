@@ -38,8 +38,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The database engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AnalyticDB</b> (default): AnalyticDB for MySQL.</description></item>
-        /// <item><description><b>Clickhouse</b>: wide table engine.</description></item>
+        /// <item><description><b>AnalyticDB</b> (default): the AnalyticDB for MySQL engine.</description></item>
+        /// <item><description><b>Clickhouse</b>: the wide-table engine.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

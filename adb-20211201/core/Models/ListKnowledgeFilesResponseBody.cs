@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public List<ListKnowledgeFilesResponseBodyDataFiles> Files { get; set; }
             public class ListKnowledgeFilesResponseBodyDataFiles : TeaModel {
                 /// <summary>
-                /// <para>The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+                /// <para>The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-06-09 10:27:35</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string FileUrl { get; set; }
 
                 /// <summary>
-                /// <para>The format of the file.</para>
+                /// <para>The format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mp4</para>
@@ -116,9 +116,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 /// <summary>
                 /// <para>The status of the file in the knowledge base. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Processing: The file is being processed.</para>
+                /// <item><description><para>Processing: In progress.</para>
                 /// </description></item>
-                /// <item><description><para>Finished: The file has been processed.</para>
+                /// <item><description><para>Finished: Completed.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ProcessStatus { get; set; }
 
                 /// <summary>
-                /// <para>The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+                /// <para>The update time. The format is yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-06-10 10:23:46</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? Page { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of records per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -174,8 +174,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>Indicates whether the request is successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The request is successful.</description></item>
-            /// <item><description><b>false</b>: The request fails.</description></item>
+            /// <item><description><b>true</b>: Successful.</description></item>
+            /// <item><description><b>false</b>: Failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public bool? Success { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

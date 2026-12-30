@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeSqlPatternCompareReportRequest : TeaModel {
         /// <summary>
-        /// <para>The average change rate filter range for CHANGED reports. The format is <c>left~right</c>, where values are expressed as percentages and the interval is left-exclusive and right-inclusive. Examples:</para>
+        /// <para>The filtering interval of the average change rate for CHANGED reports. The format is <c>left~right</c>. The unit is percentage. The interval is left-open and right-closed. Examples:</para>
         /// <list type="bullet">
-        /// <item><description><c>100~500</c>: greater than 100% and less than or equal to 500%.</description></item>
-        /// <item><description><c>100~</c>: greater than 100% with no upper limit.</description></item>
+        /// <item><description><c>100~500</c>: Greater than 100% and less than or equal to 500%.</description></item>
+        /// <item><description><c>100~</c>: Greater than 100%, with no upper limit.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The left boundary is required and must be no less than 0. The right boundary must be no less than the left boundary.</description></item>
+        /// <item><description>The left boundary is required and cannot be less than 0. The right boundary cannot be less than the left boundary.</description></item>
         /// <item><description>This parameter is ignored for NEW reports.</description></item>
-        /// <item><description>When the time window 1 metric value is 0 and the time window 2 value is greater than 0, the Pattern is classified as zero-baseline growth and is categorized as <c>SEVERE</c> (significant change). To exclude such Patterns, set an upper limit for the change rate.</description></item>
+        /// <item><description>If the metric value at Time 1 is 0 and the metric value at Time 2 is greater than 0, the pattern is considered a zero-baseline growth and is classified as <c>SEVERE</c> (severe change). To exclude such patterns, set an upper limit for the change rate.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the parameterized SQL Pattern text. Valid values:</para>
+        /// <para>Specifies whether to return the parameterized SQL pattern text. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Returns the Pattern text.</description></item>
-        /// <item><description><c>false</c>: Does not return the Pattern text, which reduces the response size.</description></item>
+        /// <item><description><c>true</c>: Returns the pattern text.</description></item>
+        /// <item><description><c>false</c>: Does not return the pattern text, which reduces the response size.</description></item>
         /// </list>
         /// <para>Default value: <c>true</c>.</para>
         /// 
@@ -57,13 +57,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? IncludePattern { get; set; }
 
         /// <summary>
-        /// <para>The analysis metric. Valid values:</para>
+        /// <para>The analysis dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>QUERY_COUNT</c>: the number of query executions.</description></item>
-        /// <item><description><c>CPU_COST</c>: the CPU consumption.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>: the amount of shuffle data.</description></item>
-        /// <item><description><c>PEAK_MEMORY</c>: the peak memory consumption.</description></item>
-        /// <item><description><c>SCAN_SIZE</c>: the amount of scanned data.</description></item>
+        /// <item><description><c>QUERY_COUNT</c>: The number of query executions.</description></item>
+        /// <item><description><c>CPU_COST</c>: The CPU consumption.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c>: The shuffle data volume.</description></item>
+        /// <item><description><c>PEAK_MEMORY</c>: The peak memory consumption.</description></item>
+        /// <item><description><c>SCAN_SIZE</c>: The scanned data volume.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -77,27 +77,27 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>Sorts the query results by a specified field. The value is a JSON array string, such as <c>[{&quot;Field&quot;:&quot;Time2SumValue&quot;,&quot;Type&quot;:&quot;Desc&quot;}]</c>. The array can contain only one object. Parameters:</para>
         /// <list type="bullet">
-        /// <item><description><c>Field</c>: the sort field. This parameter is case-sensitive. Valid values:<list type="bullet">
-        /// <item><description>NEW report: <c>Time2SumValue</c>, <c>Time2AvgValue</c>, <c>Time2MaxValue</c>.</description></item>
-        /// <item><description>CHANGED report: <c>AvgChangeRatePercent</c>, <c>AvgTime1Value</c>, <c>AvgTime2Value</c>, <c>SumChangeRatePercent</c>, <c>SumTime1Value</c>, <c>SumTime2Value</c>, <c>MaxChangeRatePercent</c>, <c>MaxTime1Value</c>, <c>MaxTime2Value</c>.</description></item>
-        /// <item><description>All report types and analysis metrics: <c>AvgRt</c>, <c>MaxRt</c>.</description></item>
+        /// <item><description><c>Field</c>: The sort field. Case-sensitive. Valid values:<list type="bullet">
+        /// <item><description>NEW reports: <c>Time2SumValue</c>, <c>Time2AvgValue</c>, and <c>Time2MaxValue</c>.</description></item>
+        /// <item><description>CHANGED reports: <c>AvgChangeRatePercent</c>, <c>AvgTime1Value</c>, <c>AvgTime2Value</c>, <c>SumChangeRatePercent</c>, <c>SumTime1Value</c>, <c>SumTime2Value</c>, <c>MaxChangeRatePercent</c>, <c>MaxTime1Value</c>, and <c>MaxTime2Value</c>.</description></item>
+        /// <item><description>All report types and analysis dimensions: <c>AvgRt</c> and <c>MaxRt</c>.</description></item>
         /// <item><description><c>QUERY_COUNT</c>: <c>TotalQueryTime</c>.</description></item>
-        /// <item><description><c>CPU_COST</c>: <c>QueryCount</c>, <c>AvgPlanningTime</c>, <c>MaxPlanningTime</c>, <c>AvgExecutionTime</c>, <c>MaxExecutionTime</c>.</description></item>
-        /// <item><description><c>SHUFFLE_SIZE</c>, <c>PEAK_MEMORY</c>: <c>QueryCount</c>.</description></item>
-        /// <item><description><c>SCAN_SIZE</c>: <c>QueryCount</c>, <c>TotalScanCost</c>.</description></item>
+        /// <item><description><c>CPU_COST</c>: <c>QueryCount</c>, <c>AvgPlanningTime</c>, <c>MaxPlanningTime</c>, <c>AvgExecutionTime</c>, and <c>MaxExecutionTime</c>.</description></item>
+        /// <item><description><c>SHUFFLE_SIZE</c> and <c>PEAK_MEMORY</c>: <c>QueryCount</c>.</description></item>
+        /// <item><description><c>SCAN_SIZE</c>: <c>QueryCount</c> and <c>TotalScanCost</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>Type</c>: the sort order. This parameter is case-insensitive. Valid values:<list type="bullet">
-        /// <item><description><c>Asc</c>: ascending order.</description></item>
-        /// <item><description><c>Desc</c>: descending order.</description></item>
+        /// <item><description><c>Type</c>: The sort order. Case-insensitive. Valid values:<list type="bullet">
+        /// <item><description><c>Asc</c>: Ascending order.</description></item>
+        /// <item><description><c>Desc</c>: Descending order.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>NEW reports are sorted by <c>Time2SumValue</c> in descending order by default.</description></item>
-        /// <item><description>CHANGED reports are sorted by <c>AvgChangeRatePercent</c> in descending order by default.</description></item>
-        /// <item><description>The value of <c>Field</c> must be applicable to the current report type and <c>MetricType</c>.</description></item>
+        /// <item><description>NEW reports are sorted by the <c>Time2SumValue</c> field in descending order by default.</description></item>
+        /// <item><description>CHANGED reports are sorted by the <c>AvgChangeRatePercent</c> field in descending order by default.</description></item>
+        /// <item><description>The <c>Field</c> must be applicable to the current report type and <c>MetricType</c>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// <para>Default value: 1.</para>
         /// 
         /// <b>Example:</b>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SQL Pattern comparison report.</para>
+        /// <para>The ID of the SQL pattern comparison report.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public DeleteKnowledgeFileResponseBodyData Data { get; set; }
         public class DeleteKnowledgeFileResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The file location. Currently, only OSS paths are supported.</para>
+            /// <para>The file path. Currently, only OSS paths are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket/doc.pdf</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the request is successful. Valid values:</para>
+            /// <para>Specifies whether the request is successful. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Successful.</description></item>
             /// <item><description><b>false</b>: Failed.</description></item>

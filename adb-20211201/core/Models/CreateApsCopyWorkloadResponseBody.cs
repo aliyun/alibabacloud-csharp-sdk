@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The deleted application information.</para>
+        /// <para>The information about the deleted application.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -44,8 +42,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The additional information about the call result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If the request is normal, Success is returned.</description></item>
-        /// <item><description>If the request is abnormal, a specific error code is returned.</description></item>
+        /// <item><description>Success: The request is normal.</description></item>
+        /// <item><description>Specific error code: The request is abnormal.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

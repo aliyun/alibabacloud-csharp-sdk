@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public DescribeApsHiveWorkloadResponseBodyApsWorkload ApsWorkload { get; set; }
         public class DescribeApsHiveWorkloadResponseBodyApsWorkload : TeaModel {
             /// <summary>
-            /// <para>The advanced configuration.</para>
+            /// <para>The advanced configurations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.adv.config=value</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string AdvancedConfig { get; set; }
 
             /// <summary>
-            /// <para>The handling strategy for databases or tables with the same name in the destination.</para>
+            /// <para>The handling strategy for databases or tables with the same name at the destination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Intercept</para>
@@ -105,9 +105,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The Hive metastore URL.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>thrift://metastore.example.com:9083</para>
             /// </summary>
             [NameInMap("MetaStoreUri")]
             [Validation(Required=false)]

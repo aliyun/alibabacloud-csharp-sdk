@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FilterOwner { get; set; }
 
         /// <summary>
-        /// <para>The name of the view.</para>
+        /// <para>The view name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_mv</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <list type="bullet">
         /// <item><description>Asc</description></item>
         /// <item><description>Desc
-        /// Valid values for the field:</description></item>
+        /// Valid values for the sort field:</description></item>
         /// <item><description>StartTime</description></item>
         /// <item><description>EndTime</description></item>
         /// <item><description>ScheduledStartTime</description></item>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database.</para>
+        /// <para>The database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo_db</para>

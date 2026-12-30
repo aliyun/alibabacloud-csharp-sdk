@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public ForkKnowledgeFileResponseBodyData Data { get; set; }
         public class ForkKnowledgeFileResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the newly created reference record, represented as a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.</para>
+            /// <para>The ID of the newly created reference record, which is a decimal string. Use this ID for subsequent management of the record. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>456</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string FileId { get; set; }
 
             /// <summary>
-            /// <para>The address of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.</para>
+            /// <para>The location of the new reference record, in the format of fork://<source file ID>/<new file ID>. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fork://123/456</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID of the content host file, represented as a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.</para>
+            /// <para>The ID of the content host file, which is a decimal string. Currently, this value is the same as the source file ID. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string OwnerFileId { get; set; }
 
             /// <summary>
-            /// <para>The status of the new reference record. The value is fixed to DUPLICATED. This parameter is returned only when the operation is successful.</para>
+            /// <para>The status of the new reference record, which is fixed to DUPLICATED. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DUPLICATED</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ProcessStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source file, represented as a decimal string. This parameter is returned only when the operation is successful.</para>
+            /// <para>The ID of the source file, which is a decimal string. This parameter is returned only when the operation is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string SourceFileId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the business operation is successful. If the operation fails, the Data parameter contains only Success and Message.</para>
+            /// <para>Indicates whether the business operation is successful. If the operation fails, Data contains only Success and Message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

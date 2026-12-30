@@ -10,22 +10,20 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeElasticPlanJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried scaling plan jobs.</para>
+        /// <para>The list of jobs.</para>
         /// </summary>
         [NameInMap("Jobs")]
         [Validation(Required=false)]
         public List<DescribeElasticPlanJobsResponseBodyJobs> Jobs { get; set; }
         public class DescribeElasticPlanJobsResponseBodyJobs : TeaModel {
             /// <summary>
-            /// <para>The amount of elastic resources.</para>
+            /// <para>The elastic resources.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>If Type is set to EXECUTOR, ElasticAcu indicates the amount of elastic resources in the current resource group.</para>
-            /// </description></item>
-            /// <item><description><para>If Type is set to WORKER, ElasticAcu indicates the total amount of elastic storage resources in the current cluster.</para>
-            /// </description></item>
+            /// <item><description>If Type is set to EXECUTOR, this parameter indicates the elastic resources of the current resource group.</description></item>
+            /// <item><description>If Type is set to WORKER, this parameter indicates the total elastic storage resources of the current cluster.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -35,7 +33,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ElasticAcu { get; set; }
 
             /// <summary>
-            /// <para>The name of the scaling plan.</para>
+            /// <para>The name of the elastic plan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -45,9 +43,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ElasticPlanName { get; set; }
 
             /// <summary>
-            /// <para>The end time of the scaling plan job.</para>
+            /// <para>The end time of the job.</para>
             /// <remarks>
-            /// <para> The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</para>
+            /// <para>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,15 +56,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The number of compute nodes or storage replica sets.</para>
+            /// <para>The number of instances.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>If Type is set to EXECUTOR, InstanceSize indicates the number of compute nodes in the cluster.</para>
-            /// </description></item>
-            /// <item><description><para>If Type is set to EXECUTOR, InstanceSize indicates the number of storage replica sets in the cluster.</para>
-            /// </description></item>
+            /// <item><description>If Type is set to EXECUTOR, this parameter indicates the current number of compute nodes.</description></item>
+            /// <item><description>If Type is set to WORKER, this parameter indicates the number of storage replica sets in the current cluster.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -76,15 +72,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? InstanceSize { get; set; }
 
             /// <summary>
-            /// <para>The amount of reserved resources.</para>
+            /// <para>The reserved resources.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>If Type is set to EXECUTOR, ReserveAcu indicates the amount of reserved resources in the current resource group.</para>
-            /// </description></item>
-            /// <item><description><para>If Type is set to WORKER, ReserveAcu indicates the total amount of reserved storage resources in the current cluster.</para>
-            /// </description></item>
+            /// <item><description>If Type is set to EXECUTOR, this parameter indicates the reserved resources of the current resource group.</description></item>
+            /// <item><description>If Type is set to WORKER, this parameter indicates the total reserved storage resources of the current cluster.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -104,9 +98,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ResourceGroupName { get; set; }
 
             /// <summary>
-            /// <para>The start time of the scaling plan job.</para>
+            /// <para>The start time of the job.</para>
             /// <remarks>
-            /// <para> The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</para>
+            /// <para>The time is in the yyyy-MM-ddTHH:mm:ssZ format.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -117,11 +111,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The state of the scaling plan job. Valid values:</para>
+            /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RUNNING</description></item>
-            /// <item><description>SUCCESSFUL</description></item>
-            /// <item><description>FAILED</description></item>
+            /// <item><description>RUNNING: The job is running.</description></item>
+            /// <item><description>SUCCESSFUL: The job succeeded.</description></item>
+            /// <item><description>FAILED: The job failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -132,7 +126,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The desired specifications of elastic resources after scaling.</para>
+            /// <para>The target specifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32ACU</para>
@@ -142,15 +136,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TargetSize { get; set; }
 
             /// <summary>
-            /// <para>The total amount of resources.</para>
+            /// <para>The total resources.</para>
             /// <remarks>
-            /// </remarks>
             /// <list type="bullet">
-            /// <item><description><para>If Type is set to EXECUTOR, TotalAcu indicates the total amount of computing resources in the current resource group.</para>
-            /// </description></item>
-            /// <item><description><para>If Type is set to WORKER, TotalAcu indicates the total amount of storage resources in the cluster.</para>
-            /// </description></item>
+            /// <item><description>If Type is set to EXECUTOR, this parameter indicates the total compute resources of the resource group.</description></item>
+            /// <item><description>If Type is set to WORKER, this parameter indicates the total storage resources of the cluster.</description></item>
             /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>32ACU</para>
@@ -160,10 +152,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TotalAcu { get; set; }
 
             /// <summary>
-            /// <para>The type of the scaling plan job. Valid values:</para>
+            /// <para>The elastic plan job type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>EXECUTOR: the interactive resource group type, which indicates the computing resource type.</description></item>
-            /// <item><description>WORKER: the EIU type.</description></item>
+            /// <item><description>EXECUTORE: The Interactive resource group type, which is the compute resource type.</description></item>
+            /// <item><description>WORKER: The storage acceleration service (EIU).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -206,7 +198,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of scaling plan jobs.</para>
+        /// <para>The total number of jobs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

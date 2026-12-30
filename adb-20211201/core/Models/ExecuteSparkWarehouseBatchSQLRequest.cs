@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ExecuteSparkWarehouseBatchSQLRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the client.</para>
+        /// <para>The client type specified by the customer for the submission. It can be any valid English string, such as Aliyun Dataworks.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>DataWorks</para>
+        /// <para>Dataworks。</para>
         /// </summary>
         [NameInMap("Agency")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The maximum amount of execution result data that can be written to Object Storage Service (OSS). Unit: MB. Default value: 4096. The size of compressed objects is difficult to estimate. The data that is actually written to OSS is smaller than the specified value.</para>
+        /// <para>The maximum amount of sampled data to be written to OSS. Unit: MB. Default value: 4096. Because the size of compressed files is difficult to estimate accurately, the actual amount of data written to OSS will be less than the configured value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4096</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ExecuteResultLimit { get; set; }
 
         /// <summary>
-        /// <para>The maximum execution duration. Unit: seconds. If a set of SQL statements fail to be executed for the specified period of time after submission, they are marked as a timeout error. The default value is 360000 seconds, which is equivalent to 100 hours.</para>
+        /// <para>The maximum allowed execution duration. Unit: seconds. If a batch of SQL statements fails to be executed successfully for a long time after submission, it is marked as a timeout failure. Default value: 360000, which is equivalent to 100 hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600000</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ExecuteTimeLimitInSeconds { get; set; }
 
         /// <summary>
-        /// <para>The SQL statements that you want to execute in batches. Separate multiple SQL statements with semicolons (;). The execution engine executes the SQL statements in sequence in the same session.</para>
+        /// <para>The SQL statements to be executed in batches. Separate multiple SQL statements with semicolons (;). The execution engine executes these SQL statements sequentially in the same session.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>The name of the resource group.</para>
+        /// <para>The resource group name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The additional runtime parameter. Specify the parameter in the JSON format.</para>
+        /// <para>The additional runtime parameters for SQL execution. The input must be a JSON string.</para>
+        /// <para>You can specify all runtime SQL configurations documented in the official Apache Spark documentation.</para>
+        /// <para>This parameter also includes control parameters for the current API to control the behavior of writing data to OSS. The descriptions are as follows:</para>
+        /// <para>‒ <c>spark.adb.sqlOutputFormat</c>: the file format of the data written to OSS. Default value: <c>CSV</c>. Valid values: <c>CSV</c> and <c>JSON</c>.</para>
+        /// <para>‒ <c>spark.adb.sqlOutputPartitions</c>: the number of partitions for the SQL results written to OSS. Default value: 1.</para>
+        /// <para>‒ <c>spark.adb.sqlOutputLocation</c>: the OSS path to which the data is written. The sampled SQL execution results are written to this path. If this parameter is left empty, the sampled SQL execution results are not written to OSS.</para>
+        /// <para>‒ <c>spark.adb.sqlIgnorePersistError</c>: specifies whether to ignore errors that occur when writing sampled results. Default value: <c>false</c>. If this parameter is set to <c>true</c>, the execution process is not interrupted when the SQL statement is executed successfully but the sampled results fail to be written to OSS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -87,7 +93,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RuntimeConfig { get; set; }
 
         /// <summary>
-        /// <para>The name of the database.</para>
+        /// <para>The database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>adb_demo</para>

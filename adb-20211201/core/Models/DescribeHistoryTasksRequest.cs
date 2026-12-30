@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeHistoryTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.</para>
+        /// <para>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? FromExecTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range to query task start times. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically changed to 30 days ago.</para>
+        /// <para>The start time of the time range to query tasks based on their start time. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically changed to 30 days ago.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FromStartTime { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID. You can specify multiple cluster IDs separated by commas (,). You can specify up to 30 cluster IDs. If this parameter is left empty, historical tasks of all clusters in the region are queried by default.</para>
+        /// <para>The cluster ID. You can specify up to 30 cluster IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters in the region are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>amv-********</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The instance type. Set the value to Instance.</para>
+        /// <para>The instance type. The value is fixed to Instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Instance</para>
@@ -101,14 +101,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// </description></item>
         /// <item><description><para><b>Failed</b>: Failed.</para>
         /// </description></item>
-        /// <item><description><para><b>Cancelling</b>: Being canceled.</para>
+        /// <item><description><para><b>Cancelling</b>: Canceling.</para>
         /// </description></item>
         /// <item><description><para><b>Canceled</b>: Canceled.</para>
         /// </description></item>
-        /// <item><description><para><b>Waiting</b>: Waiting for the scheduled time.</para>
+        /// <item><description><para><b>Waiting</b>: Waiting for the preset time.</para>
         /// </description></item>
         /// </list>
-        /// <para>You can specify multiple values separated by commas (,). If this parameter is left empty, all statuses are queried by default.</para>
+        /// <para>To query tasks in multiple statuses, separate the statuses with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Scheduled</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The task ID. You can specify multiple task IDs separated by commas (,). You can specify up to 30 task IDs. If this parameter is left empty, historical tasks of all clusters are queried by default.</para>
+        /// <para>The task ID. You can specify up to 30 task IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>t-83br18hloy3faf****</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The task type. This parameter is used to query tasks of a specific type. You can specify multiple task types separated by commas (,). You can specify up to 30 task types. If this parameter is left empty, no limit is applied.</para>
+        /// <para>The task type, which is used to query tasks of a specific type. You can specify up to 30 task types and separate them with commas (,). By default, this parameter is left empty, which indicates that no limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>autotest_dispatch_cases</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration does not exceed this value. Unit: seconds. Default value: 0, which indicates no limit.</para>
+        /// <para>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? ToExecTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the time range to query task start times. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time of the time range to query tasks based on their start time. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

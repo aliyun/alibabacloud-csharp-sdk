@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The task execution failed</para>
+            /// <para>Task execution failed</para>
             /// </summary>
             [NameInMap("FailedMsg")]
             [Validation(Required=false)]
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total number of entries returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

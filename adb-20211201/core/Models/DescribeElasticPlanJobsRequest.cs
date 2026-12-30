@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the cluster ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the scaling plan.</para>
+        /// <para>The name of the elastic plan.</para>
         /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>If you do not specify the elastic plan name, all elastic plans are queried.</description></item>
+        /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, all scaling plans of the cluster are queried.</para>
-        /// </description></item>
-        /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/601334.html">DescribeElasticPlans</a> operation to query the names of scaling plans.</para>
-        /// </description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/601334.html">DescribeElasticPlans</a> operation to view the elastic plan names of the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,12 +66,12 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The name of the resource group.</para>
         /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>If you do not specify this parameter, elastic plans of all resource groups are queried, including the Interactive resource group type and the storage acceleration service (EIU).</description></item>
+        /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, the scaling plans of all resource groups are queried, including the interactive resource group and elastic I/O unit (EIU) types.</para>
-        /// </description></item>
-        /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to query the resource group name for a cluster.</para>
-        /// </description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/459446.html">DescribeDBResourceGroup</a> operation to view the resource group names of the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The start time. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-01T12:01:00Z</para>
@@ -92,15 +92,15 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The state of the scaling plan job. Valid values:</para>
+        /// <para>The job status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>RUNNING</description></item>
-        /// <item><description>SUCCESSFUL</description></item>
-        /// <item><description>FAILED</description></item>
-        /// </list>
-        /// <remarks>
-        /// <para> If you do not specify this parameter, the scaling plans in all states are queried.</para>
+        /// <item><description>RUNNING: The job is running.</description></item>
+        /// <item><description>SUCCESSFUL: The job succeeded.</description></item>
+        /// <item><description>FAILED: The job failed.<remarks>
+        /// <para>If you do not specify this parameter, elastic plans in all statuses are queried.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESSFUL</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeApsJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the task.</para>
+        /// <para>The name of the APS task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aps-xxxxx</para>

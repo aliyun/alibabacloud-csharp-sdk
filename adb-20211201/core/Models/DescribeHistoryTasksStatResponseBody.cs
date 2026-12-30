@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The type of the access policy denial. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ImplicitDeny</b>: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.</description></item>
+            /// <item><description><b>ImplicitDeny</b>: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.</description></item>
             /// <item><description><b>ExplicitDeny</b>: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.</description></item>
             /// </list>
             /// 
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The type of the policy that caused the permission denial. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ControlPolicy</b>: Control policy.</description></item>
-            /// <item><description><b>SessionPolicy</b>: An additional permission policy added to the temporary token.</description></item>
+            /// <item><description><b>SessionPolicy</b>: An additional permission policy attached to the temporary token.</description></item>
             /// <item><description><b>AssumeRolePolicy</b>: The trust policy of the RAM role.</description></item>
             /// <item><description><b>AccountLevelIdentityBasedPolicy</b>: The identity-access policy at the account level, including custom policies and system policies.</description></item>
             /// <item><description><b>ResourceGroupLevelIdentityBasedPolicy</b>: The identity-access policy at the resource group level, including custom policies and system policies.</description></item>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of tasks.</para>
+        /// <para>The list of task information.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// </description></item>
             /// <item><description><para><b>Failed</b>: Failed.</para>
             /// </description></item>
-            /// <item><description><para><b>Cancelling</b>: Cancelling.</para>
+            /// <item><description><para><b>Cancelling</b>: Canceling.</para>
             /// </description></item>
             /// <item><description><para><b>Canceled</b>: Canceled.</para>
             /// </description></item>
@@ -191,8 +191,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

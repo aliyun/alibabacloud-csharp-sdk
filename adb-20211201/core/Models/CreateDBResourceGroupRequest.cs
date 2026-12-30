@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string InsertNodeSpec { get; set; }
 
             /// <summary>
-            /// <para>The cache size of the query node, in GB.</para>
+            /// <para>The cache size of the query node (GB).</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? StorageNodeDiskSize { get; set; }
 
             /// <summary>
-            /// <para>The disk type of the storage node (essd_pl1 or essd_pl2).</para>
+            /// <para>The disk type of the storage node (essd_pl1, essd_pl2).</para>
             /// 
             /// <b>Example:</b>
             /// <para>essd_pl1</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? StorageNodeNum { get; set; }
 
             /// <summary>
-            /// <para>The storage node specifications ([0-9+] ACUs).</para>
+            /// <para>The node specifications of the storage node ([0-9+] ACUs).</para>
             /// 
             /// <b>Example:</b>
             /// <para>8ACU</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string Classification { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AutoScale</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ClusterMode { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24ACU</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public List<CreateDBResourceGroupRequestGpuElasticPlanRules> Rules { get; set; }
             public class CreateDBResourceGroupRequestGpuElasticPlanRules : TeaModel {
                 /// <summary>
-                /// <para>The end time, specified as a cron expression. The interval must be no less than 1 hour.</para>
+                /// <para>The end time, which is a cron expression. The interval must be no less than 1 hour.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0 0 3 * * ?</para>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string EndCronExpression { get; set; }
 
                 /// <summary>
-                /// <para>The start time, specified as a cron expression. The interval must be no less than 1 hour.</para>
+                /// <para>The start time, which is a cron expression. The interval must be no less than 1 hour.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0 0 2 * * ?</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string GroupType { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -344,7 +344,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? MaxGpuQuantity { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. This parameter is not applicable.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -461,14 +461,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string HeadSpecType { get; set; }
 
             /// <summary>
-            /// <para>The list of storage resources to mount.</para>
+            /// <para>The list of storage to mount.</para>
             /// </summary>
             [NameInMap("StorageMounts")]
             [Validation(Required=false)]
             public List<CreateDBResourceGroupRequestRayConfigStorageMounts> StorageMounts { get; set; }
             public class CreateDBResourceGroupRequestRayConfigStorageMounts : TeaModel {
                 /// <summary>
-                /// <para>The storage mount path.</para>
+                /// <para>The mount path of the storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/mnt/data01</para>
@@ -478,7 +478,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string MountPath { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the storage resource to mount.</para>
+                /// <para>The ID of the storage to mount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -488,7 +488,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public long? StorageId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.</para>
+                /// <para>The name of the storage to mount. This parameter and StorageId are mutually exclusive.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>training-data</para>
@@ -500,7 +500,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</para>
+            /// <para>The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>numpy==1.24.0</para>
@@ -604,7 +604,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The job routing rules.</para>
+        /// <para>The job delivery rules.</para>
         /// </summary>
         [NameInMap("Rules")]
         [Validation(Required=false)]
@@ -636,7 +636,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string QueryTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the target resource group.</para>
+            /// <para>The name of the destination resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>job</para>
@@ -648,11 +648,11 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The scale-out policy for the resource group. Valid values:</para>
+        /// <para>The scale-out policy of the resource group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>AutoScaling: enables the AutoScaling policy for auto scaling.</description></item>
-        /// <item><description>Disable: disables auto scaling.</description></item>
-        /// <item><description>MultiCluster: enables the MultiCluster policy for auto scaling.</description></item>
+        /// <item><description>AutoScaling: enables the AutoScaling auto-elastic policy.</description></item>
+        /// <item><description>Disable: disables auto-elasticity.</description></item>
+        /// <item><description>MultiCluster: enables the MultiCluster auto-elastic policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -673,7 +673,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SpecName { get; set; }
 
         /// <summary>
-        /// <para>The name of the target resource group.</para>
+        /// <para>The name of the destination resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

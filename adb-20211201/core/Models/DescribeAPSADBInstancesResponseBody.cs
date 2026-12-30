@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of items.</para>
+        /// <para>The list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;DBClusterId&quot;:&quot;amv-example&quot;,&quot;DBClusterDescription&quot;:&quot;Example cluster&quot;}]</para>
+        /// <para>[{&quot;DBClusterId&quot;:&quot;amv-example&quot;,&quot;DBClusterDescription&quot;:&quot;Sample cluster&quot;}]</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -93,14 +93,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <para>The specifications of reserved storage resources.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>24ACU</para>
+            /// <para>24</para>
             /// </summary>
             [NameInMap("StorageResource")]
             [Validation(Required=false)]
             public long? StorageResource { get; set; }
 
             /// <summary>
-            /// <para>The zone ID of the cluster.</para>
+            /// <para>The ID of the zone where the cluster is deployed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-h</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned entries.</para>
+        /// <para>The total number of entries returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

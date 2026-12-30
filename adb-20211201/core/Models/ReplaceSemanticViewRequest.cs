@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class ReplaceSemanticViewRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ADB cluster.</para>
+        /// <para>The ID of the ADB cluster. You can call the <a href="https://help.aliyun.com/document_detail/454250.html">DescribeDBClusters</a> operation to query the cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

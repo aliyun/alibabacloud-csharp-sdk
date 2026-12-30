@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class AddKnowledgeFileResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the imported file.</para>
+        /// <para>The ID of the ingested file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2059412857631539200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The location of the imported file.</para>
+        /// <para>The location of the ingested file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://bucket_name/path/to/file</para>

@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string AuthNodeSpec { get; set; }
 
                 /// <summary>
-                /// <para>The number of write nodes.</para>
+                /// <para>The number of insert nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string InsertNodeNum { get; set; }
 
                 /// <summary>
-                /// <para>The write node specifications.</para>
+                /// <para>The insert node specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8ACU</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string InsertNodeSpec { get; set; }
 
                 /// <summary>
-                /// <para>The cache size of query nodes.</para>
+                /// <para>The cache size of the select node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string SelectNodeCacheSize { get; set; }
 
                 /// <summary>
-                /// <para>The number of query nodes.</para>
+                /// <para>The number of select nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string SelectNodeNum { get; set; }
 
                 /// <summary>
-                /// <para>The query node specifications.</para>
+                /// <para>The select node specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8ACU</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string SelectNodeSpec { get; set; }
 
                 /// <summary>
-                /// <para>The disk size of storage nodes.</para>
+                /// <para>The disk size of the storage node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string StorageNodeDiskSize { get; set; }
 
                 /// <summary>
-                /// <para>The disk type of storage nodes.</para>
+                /// <para>The disk type of the storage node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>essd_pl1</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The auto-stop interval. The value is in the format of a number followed by &quot;m&quot;, which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.</para>
+            /// <para>The automatic stop time. The value is in the format of a number followed by &quot;m&quot;, which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0m</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The minimum elastic computing resources, in ACUs.</para>
+            /// <para>The minimum elastic compute resources, in ACUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -202,10 +202,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ElasticMinComputeResource { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the spot instance feature for the resource group. After you enable this feature, the unit price of resources decreases, but the instances may be released. Valid values:</para>
+            /// <para>Specifies whether to enable the spot instance feature for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>True</b>: Enables the spot instance feature.</description></item>
-            /// <item><description><b>False</b>: Disables the spot instance feature.</description></item>
+            /// <item><description><b>True</b>: enables the spot instance feature.</description></item>
+            /// <item><description><b>False</b>: disables the spot instance feature.</description></item>
             /// </list>
             /// <para>This parameter can be set to True only for Job resource groups.</para>
             /// 
@@ -237,14 +237,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public Dictionary<string, object> EngineParams { get; set; }
 
             /// <summary>
-            /// <para>The GPU time-based elastic plan.</para>
+            /// <para>The GPU time-based elastic scaling plan.</para>
             /// </summary>
             [NameInMap("GpuElasticPlan")]
             [Validation(Required=false)]
             public DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlan GpuElasticPlan { get; set; }
             public class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlan : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the plan is enabled.</para>
+                /// <para>Indicates whether the plan is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public List<DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlanRules> Rules { get; set; }
                 public class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlanRules : TeaModel {
                     /// <summary>
-                    /// <para>The end time specified by a cron expression. The interval must be at least 1 hour.</para>
+                    /// <para>The end time in cron expression format. The interval must be no less than 1 hour.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0 0 3 * * ?</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                     public string EndCronExpression { get; set; }
 
                     /// <summary>
-                    /// <para>The start time specified by a cron expression. The interval must be at least 1 hour.</para>
+                    /// <para>The start time in cron expression format. The interval must be no less than 1 hour.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0 0 2 * * ?</para>
@@ -299,7 +299,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <list type="bullet">
             /// <item><description><b>Interactive</b></description></item>
             /// <item><description><b>Job</b><remarks>
-            /// <para>For more information about resource groups in Data Lakehouse Edition, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource groups in Data Lakehouse Edition</a>.</para>
+            /// <para>For more information about Data Lakehouse Edition resource groups, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource group overview (Data Lakehouse Edition)</a>.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? MaxClusterCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum reserved computing resources, in ACUs.</para>
+            /// <para>The maximum reserved compute resources, in ACUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>512ACU</para>
@@ -352,7 +352,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? MaxGpuQuantity { get; set; }
 
             /// <summary>
-            /// <para>The message of the job routing rule.</para>
+            /// <para>The message of the job delivery rule.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public int? MinClusterCount { get; set; }
 
             /// <summary>
-            /// <para>The minimum reserved computing resources, in ACUs.</para>
+            /// <para>The minimum reserved compute resources, in ACUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0ACU</para>
@@ -460,7 +460,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                         public string InferenceEngine { get; set; }
 
                         /// <summary>
-                        /// <para>The LLM model.</para>
+                        /// <para>The LLM.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Deepseek-R1</para>
@@ -474,16 +474,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the Ray cluster. Valid values:</para>
+                /// <para>The Ray cluster type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>BASIC: The basic type. High availability is not supported.</para>
-                /// </description></item>
-                /// <item><description><para>HIGH_AVAILABILITY: The high-availability type.</para>
-                /// </description></item>
+                /// <item><description><b>Basic</b>: the basic type, which does not support high availability.</description></item>
+                /// <item><description><b>HighAvailability</b>: the high-availability type.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>BASIC</para>
+                /// <para>Basic</para>
                 /// </summary>
                 [NameInMap("Category")]
                 [Validation(Required=false)]
@@ -619,7 +617,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 }
 
                 /// <summary>
-                /// <para>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</para>
+                /// <para>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>numpy==1.24.0</para>
@@ -686,7 +684,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                     public string WorkerDiskCapacity { get; set; }
 
                     /// <summary>
-                    /// <para>The resource specification of the worker.</para>
+                    /// <para>The specification name of the worker.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>large</para>
@@ -710,7 +708,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The job routing rules.</para>
+            /// <para>The job delivery rules.</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]
@@ -761,9 +759,9 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The scale-out policy of the resource group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>AutoScaling: enables the AutoScaling policy.</description></item>
-            /// <item><description>Disable: disables auto scaling.</description></item>
-            /// <item><description>MultiCluster: enables the MultiCluster policy.</description></item>
+            /// <item><description>AutoScaling: Enables the AutoScaling policy.</description></item>
+            /// <item><description>Disable: Disables auto scaling.</description></item>
+            /// <item><description>MultiCluster: Enables the MultiCluster policy.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -811,7 +809,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string TargetResourceGroupName { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource group was updated. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.</para>
+            /// <para>The update time. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-31T03:34:30Z</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CancelSparkWarehouseBatchSQLRequest : TeaModel {
         /// <summary>
-        /// <para>The client name used for logging purposes. The value is a meaningful string up to 16 characters in length.</para>
+        /// <para>The client name used for logging purposes. The value is a meaningful string of up to 16 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DMS</para>

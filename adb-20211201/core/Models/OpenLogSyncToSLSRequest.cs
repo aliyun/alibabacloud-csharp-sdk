@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The Simple Log Service LogStore.</para>
+        /// <para>The Simple Log Service Logstore.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

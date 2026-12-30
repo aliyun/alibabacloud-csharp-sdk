@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The details of the monitoring view.</para>
+        /// <para>The monitoring view details.</para>
         /// </summary>
         [NameInMap("ViewDetail")]
         [Validation(Required=false)]
@@ -112,6 +112,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 [Validation(Required=false)]
                 public List<DescribePerformanceViewAttributeResponseBodyViewDetailCategoriesKeys> Keys { get; set; }
                 public class DescribePerformanceViewAttributeResponseBodyViewDetailCategoriesKeys : TeaModel {
+                    /// <summary>
+                    /// <para>The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.</para>
+                    /// <list type="bullet">
+                    /// <item><description><c>true</c>: matches resource groups with AutoMC enabled.</description></item>
+                    /// <item><description><c>false</c>: matches resource groups with AutoMC disabled.</description></item>
+                    /// </list>
+                    /// <para>If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when <c>Selected</c> is <c>true</c> and all configured filter conditions are met.</para>
+                    /// </summary>
                     [NameInMap("EnableAutoMc")]
                     [Validation(Required=false)]
                     public bool? EnableAutoMc { get; set; }

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the recommendation task.</para>
+        /// <para>The name of the materialized view recommendation task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

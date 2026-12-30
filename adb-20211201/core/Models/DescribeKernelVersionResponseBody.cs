@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string KernelVersion { get; set; }
 
             /// <summary>
-            /// <para>The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.</para>
+            /// <para>The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-17T16:00:00Z</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string KernelVersion { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AD222E9-E606-4A42-BF6D-8A4442913CEF</para>

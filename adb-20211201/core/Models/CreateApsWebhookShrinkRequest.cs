@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The node type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ResultExport: SLS or OSS export task.</description></item>
+        /// <item><description>ResultExport: SLS/OSS export task.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

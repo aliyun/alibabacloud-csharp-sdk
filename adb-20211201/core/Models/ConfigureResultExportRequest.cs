@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The export type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SLS: Exports data to SLS.</description></item>
-        /// <item><description>OSS: Exports data to OSS.</description></item>
+        /// <item><description>SLS: Exports data to Simple Log Service (SLS).</description></item>
+        /// <item><description>OSS: Exports data to Object Storage Service (OSS).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string ExportType { get; set; }
 
         /// <summary>
-        /// <para>The OSS configuration information when the export destination is OSS.</para>
+        /// <para>The OSS configuration information when the export type is OSS.</para>
         /// </summary>
         [NameInMap("OssInfo")]
         [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ResourceGroup { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.</para>
+            /// <para>The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -88,14 +88,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The SLS configuration information when the export destination is SLS.</para>
+        /// <para>The SLS configuration information when the export type is SLS.</para>
         /// </summary>
         [NameInMap("SlsInfo")]
         [Validation(Required=false)]
         public ConfigureResultExportRequestSlsInfo SlsInfo { get; set; }
         public class ConfigureResultExportRequestSlsInfo : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.</para>
+            /// <para>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

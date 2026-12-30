@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DescribeBackupPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of days to retain data backups.</para>
+        /// <para>The data backup retention period in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public int? BackupRetentionPeriod { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether real-time log backup is enabled. Valid values:</para>
+        /// <para>Specifies whether to enable log (real-time) backup. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Enable</b>: enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>Disable</b>: disabled.</para>
-        /// </description></item>
+        /// <item><description><b>Enable</b>: Enabled.</description></item>
+        /// <item><description><b>Disable</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string EnableBackupLog { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain log backups.</para>
+        /// <para>The log backup retention period in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -48,20 +46,13 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The data backup cycle. Separate multiple values with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Monday</para>
-        /// </description></item>
-        /// <item><description><para>Tuesday</para>
-        /// </description></item>
-        /// <item><description><para>Wednesday</para>
-        /// </description></item>
-        /// <item><description><para>Thursday</para>
-        /// </description></item>
-        /// <item><description><para>Friday</para>
-        /// </description></item>
-        /// <item><description><para>Saturday</para>
-        /// </description></item>
-        /// <item><description><para>Sunday</para>
-        /// </description></item>
+        /// <item><description>Monday: Monday.</description></item>
+        /// <item><description>Tuesday: Tuesday.</description></item>
+        /// <item><description>Wednesday: Wednesday.</description></item>
+        /// <item><description>Thursday: Thursday.</description></item>
+        /// <item><description>Friday: Friday.</description></item>
+        /// <item><description>Saturday: Saturday.</description></item>
+        /// <item><description>Sunday: Sunday.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +63,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string PreferredBackupPeriod { get; set; }
 
         /// <summary>
-        /// <para>The data backup time. The time is in the HH:mmZ-HH:mmZ format.</para>
+        /// <para>The data backup time. Format: HH:mmZ-HH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15:00Z-16:00Z</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class DeleteSemanticViewRequest : TeaModel {
         /// <summary>
-        /// <para>The ADB cluster ID.</para>
+        /// <para>The ID of the ADB cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The semantic view name.</para>
+        /// <para>The name of the semantic view.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -30,12 +30,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string AcrossUid { get; set; }
 
         /// <summary>
-        /// <para>The advanced configuration.</para>
+        /// <para>The advanced configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>test.adv.config=value</para>
         /// </summary>
         [NameInMap("AdvancedConfig")]
         [Validation(Required=false)]
@@ -83,7 +81,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The data type of the column.</para>
+            /// <para>The column data type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bigint</para>
@@ -148,7 +146,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string DirtyDataProcessPattern { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether exactly-once semantics is enabled.</para>
+        /// <para>Specifies whether exactly-once consistency is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -168,12 +166,10 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string FullComputeUnit { get; set; }
 
         /// <summary>
-        /// <para>The Hudi advanced configuration.</para>
+        /// <para>The Hudi advanced configurations.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>hoodie.keep.min.commits=20</para>
         /// </summary>
         [NameInMap("HudiAdvancedConfig")]
         [Validation(Required=false)]
@@ -210,7 +206,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? MaxOffsetsPerTrigger { get; set; }
 
         /// <summary>
-        /// <para>The OSS location.</para>
+        /// <para>The OSS endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://test*</para>
@@ -223,9 +219,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The output format.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>HUDI</para>
         /// </summary>
         [NameInMap("OutputFormat")]
         [Validation(Required=false)]
@@ -256,9 +250,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <para>The primary key definition.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>{&quot;Strategy&quot;:&quot;uuid&quot;}</para>
         /// </summary>
         [NameInMap("PrimaryKeyDefinition")]
         [Validation(Required=false)]
@@ -317,7 +309,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string StartingOffsets { get; set; }
 
         /// <summary>
-        /// <para>The SLS store.</para>
+        /// <para>The SLS Logstore name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -338,7 +330,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The destination generation rule.</para>
+        /// <para><b>[Deprecated]</b> The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
@@ -390,7 +382,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string Format { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable the conversion.</para>
+            /// <para>Specifies whether the conversion is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

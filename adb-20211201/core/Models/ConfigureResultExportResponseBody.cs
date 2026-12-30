@@ -29,8 +29,8 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             /// <summary>
             /// <para>The export type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SLS: Exports data to SLS.</description></item>
-            /// <item><description>OSS: Exports data to OSS.</description></item>
+            /// <item><description>SLS: The export destination is SLS.</description></item>
+            /// <item><description>OSS: The export destination is OSS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             public string ExportType { get; set; }
 
             /// <summary>
-            /// <para>The OSS export information configured when the export destination is OSS.</para>
+            /// <para>The configured OSS export information when the export type is OSS.</para>
             /// </summary>
             [NameInMap("OssInfo")]
             [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
                 public string ResourceGroup { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days.</para>
+                /// <para>The expiration time of the OSS file. Unit: days. Valid values: 1 to 30.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
             }
 
             /// <summary>
-            /// <para>The SLS configuration information when the export destination is SLS.</para>
+            /// <para>The SLS configuration information when the export type is SLS.</para>
             /// </summary>
             [NameInMap("SlsInfo")]
             [Validation(Required=false)]
             public ConfigureResultExportResponseBodyDataSlsInfo SlsInfo { get; set; }
             public class ConfigureResultExportResponseBodyDataSlsInfo : TeaModel {
                 /// <summary>
-                /// <para>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days.</para>
+                /// <para>The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. A status code of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

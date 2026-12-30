@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         /// <summary>
         /// <para>The status of the built-in dataset. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>SUCCEED</b>: Loaded successfully.</para>
+        /// <item><description><para><b>SUCCEED</b>: Loaded.</para>
         /// </description></item>
         /// <item><description><para><b>INIT</b>: Loading.</para>
         /// </description></item>

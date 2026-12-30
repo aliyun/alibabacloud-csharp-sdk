@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
 {
     public class CreateSparkTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The templatetype of the application. Valid values:</para>
+        /// <para>The type of the application. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>SQL</b>: SQL application</description></item>
         /// <item><description><b>STREAMING</b>: streaming application</description></item>
         /// <item><description><b>BATCH</b>: batch application</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You do not need to configure this parameter when the application template type is folder.</para>
+        /// <para>When the application templatetype is folder, this parameter is not required.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Adb20211201.Models
         public long? ParentId { get; set; }
 
         /// <summary>
-        /// <para>The templatetype of the application template. Valid values:</para>
+        /// <para>The application templatetype. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>folder</b>: folder</description></item>
         /// <item><description><b>file</b>: application</description></item>
