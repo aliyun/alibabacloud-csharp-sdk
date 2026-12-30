@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class DlfTable : TeaModel {
         /// <summary>
-        /// <para>The table description.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Test table</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The table storage location.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>oss://bucket/path</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string Location { get; set; }
 
         /// <summary>
-        /// <para>The table format.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>PAIMON</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string TableFormat { get; set; }
 
         /// <summary>
-        /// <para>The table name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>my_table</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The table type.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>MANAGED</para>
         /// </summary>

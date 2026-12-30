@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class DlfFieldSchema : TeaModel {
         /// <summary>
-        /// <para>The field comment.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Primary key field</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The vector dimensions.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>128</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public int? Dimension { get; set; }
 
         /// <summary>
-        /// <para>The DLF field type.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>BIGINT</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string DlfFieldType { get; set; }
 
         /// <summary>
-        /// <para>The field name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>id</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string FieldName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the field is a primary key.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -60,8 +50,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? IsPrimaryKey { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether mapping is supported.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -70,8 +58,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? IsSupported { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the field is a vector field.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>false</para>
         /// </summary>
@@ -80,8 +66,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? IsVectorField { get; set; }
 
         /// <summary>
-        /// <para>The Milvus field type.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Int64</para>
         /// </summary>
@@ -90,8 +74,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string MilvusFieldType { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the field can be null.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -100,8 +82,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? Nullable { get; set; }
 
         /// <summary>
-        /// <para>The reason mapping is not supported.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Unsupported type</para>
         /// </summary>

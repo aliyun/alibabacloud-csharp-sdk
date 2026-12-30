@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class RamAccount : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the RAM user can be bound.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public bool? Bindable { get; set; }
 
         /// <summary>
-        /// <para>The display name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>Test User</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud UID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1234567890123456</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string Uid { get; set; }
 
         /// <summary>
-        /// <para>The RAM username.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>test-user</para>
         /// </summary>

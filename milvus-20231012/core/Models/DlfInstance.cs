@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
 {
     public class DlfInstance : TeaModel {
         /// <summary>
-        /// <para>The DLF instance ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>dlf-cn-xxx</para>
         /// </summary>
@@ -20,8 +18,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The DLF instance name.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>my-dlf-instance</para>
         /// </summary>
@@ -30,8 +26,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The instance type.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>DLF_2_0</para>
         /// </summary>
@@ -40,8 +34,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
         /// </summary>
@@ -50,8 +42,6 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The instance status.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
         /// </summary>

@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public string ZoneId { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the data cloud disk is enabled.</para>
+                    /// <para>Specifies whether the data disk is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public bool? DataDiskEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The capacity of the data cloud disk, in GiB.</para>
+                    /// <para>The capacity of the data disk, in GiB.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                     public int? DataDiskSize { get; set; }
 
                     /// <summary>
-                    /// <para>The storage class of the data cloud disk.</para>
+                    /// <para>The storage class of the data disk.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>alicloud-disk-essd-pl1</para>

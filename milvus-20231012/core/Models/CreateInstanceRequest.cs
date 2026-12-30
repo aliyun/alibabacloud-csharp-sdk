@@ -141,14 +141,14 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
             public string CuType { get; set; }
 
             /// <summary>
-            /// <para>The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.</para>
+            /// <para>The QueryNode data disk configuration. This parameter is supported only when type is set to query.</para>
             /// </summary>
             [NameInMap("dataDisk")]
             [Validation(Required=false)]
             public CreateInstanceRequestComponentsDataDisk DataDisk { get; set; }
             public class CreateInstanceRequestComponentsDataDisk : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable the QueryNode data cloud disk.</para>
+                /// <para>Specifies whether to enable the QueryNode data disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The size of the data cloud disk. Unit: GiB.</para>
+                /// <para>The size of the data disk. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Milvus20231012.Models
                 public int? Size { get; set; }
 
                 /// <summary>
-                /// <para>The storage class of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.</para>
+                /// <para>The storage class of the data disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>alicloud-disk-essd-pl1</para>
