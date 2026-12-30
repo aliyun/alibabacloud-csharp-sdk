@@ -10,7 +10,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class GetUserCertificateDetailRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to filter certificate content. If set to <b>true</b>, the Cert, Key, EncryptCert, EncryptPrivateKey, SignCert, and SignPrivateKey fields are not returned. If set to <b>false</b>, these fields are returned. Default value: false.</para>
+        /// <para>Specifies whether to hide the Cert, Key, EncryptCert, EncryptPrivateKey, SignCert, and SignPrivateKey fields. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: The fields are not returned.</description></item>
+        /// <item><description><b>false</b>: The fields are returned.
+        /// Default value: false.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -22,7 +27,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The certificate ID.</para>
         /// <remarks>
-        /// <para>You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a>.</para>
+        /// <para>You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a> operation.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

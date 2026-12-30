@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class AddCloudAccessRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud service provider. Currently, only Tencent Cloud (<b>Tencent</b>) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
+        /// <para>The cloud service provider. Currently, only Tencent Cloud (<b>Tencent</b>) is supported. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Tencent</para>
@@ -20,33 +20,33 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CloudName { get; set; }
 
         /// <summary>
-        /// <para>The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
+        /// <para>The secret ID for accessing cloud resource sets. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xcxx</para>
+        /// <para>SecretId</para>
         /// </summary>
         [NameInMap("SecretId")]
         [Validation(Required=false)]
         public string SecretId { get; set; }
 
         /// <summary>
-        /// <para>The access key secret. Valid values:</para>
+        /// <para>The secret of the access key. Valid values:</para>
         /// <ol>
         /// <item><description>If AkType is set to primary:</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description><b>Tencent</b>: The SecretAccessKey of the primary account.</description></item>
+        /// <item><description><b>Tencent</b>: the SecretAccessKey of the primary account</description></item>
         /// </list>
         /// <ol start="2">
         /// <item><description>If AkType is set to sub:</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description><b>Tencent</b>: The SecretAccessKey of the sub-account.</description></item>
+        /// <item><description><b>Tencent</b>: the SecretAccessKey of the sub-account</description></item>
         /// </list>
-        /// <para>Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</para>
+        /// <para>Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>SecretKey</para>
         /// </summary>
         [NameInMap("SecretKey")]
         [Validation(Required=false)]

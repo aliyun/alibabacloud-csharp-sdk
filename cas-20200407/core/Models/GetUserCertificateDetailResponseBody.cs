@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:</para>
+        /// <para>Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: Yes.</para>
         /// </description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public bool? BuyInAliyun { get; set; }
 
         /// <summary>
-        /// <para>The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>---BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public List<GetUserCertificateDetailResponseBodyCertChain> CertChain { get; set; }
         public class GetUserCertificateDetailResponseBodyCertChain : TeaModel {
             /// <summary>
-            /// <para>The common name in the certificate chain.</para>
+            /// <para>The common name of the certificate chain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string IssuerCommonName { get; set; }
 
             /// <summary>
-            /// <para>The end time of the certificate chain validity period.</para>
+            /// <para>The end time of the validity period for the corresponding certificate chain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>17352613180000</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? NotAfter { get; set; }
 
             /// <summary>
-            /// <para>The start time of the certificate chain validity period.</para>
+            /// <para>The start time of the validity period for the corresponding certificate chain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>17322633180000</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? NotBefore { get; set; }
 
             /// <summary>
-            /// <para>The remaining days of the certificate chain validity period.</para>
+            /// <para>The remaining validity period of the certificate chain.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>The certificate ID appended with &quot;-cn-hangzhou&quot;. For example, if the certificate ID is 123, the CertIdentifier is &quot;123-cn-hangzhou&quot;.</para>
+        /// <para>The certificate identifier, which is in the format of certificate ID + &quot;-cn-hangzhou&quot;. For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13781326-cn-hangzhou</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertSha2 { get; set; }
 
         /// <summary>
-        /// <para>The city where the company or organization of the certificate purchaser is located.</para>
+        /// <para>The city where the company or organization to which the user who purchased the certificate belongs is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hangzhou</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Common { get; set; }
 
         /// <summary>
-        /// <para>The country where the company or organization of the certificate purchaser is located.</para>
+        /// <para>The country where the company or organization to which the user who purchased the certificate belongs is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CN</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Country { get; set; }
 
         /// <summary>
-        /// <para>The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string EncryptCert { get; set; }
 
         /// <summary>
-        /// <para>The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN EC PRIVATE KEY-----
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string EncryptPrivateKey { get; set; }
 
         /// <summary>
-        /// <para>The certificate expiration date in the format of YYYY-MM-DD.</para>
+        /// <para>The expiration date of the certificate. Format: YYYY-MM-DD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-10-25</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Issuer { get; set; }
 
         /// <summary>
-        /// <para>The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN RSA PRIVATE KEY----- MII.... -----END RSA PRIVATE KEY-----</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? OrderId { get; set; }
 
         /// <summary>
-        /// <para>The name of the company or organization to which the certificate purchaser belongs.</para>
+        /// <para>The name of the company or organization to which the user who purchased the certificate belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alibaba</para>
@@ -303,7 +303,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string OrgName { get; set; }
 
         /// <summary>
-        /// <para>The province where the company or organization of the certificate purchaser is located.</para>
+        /// <para>The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890123456</para>
+        /// </summary>
+        [NameInMap("OwnerUserId")]
+        [Validation(Required=false)]
+        public long? OwnerUserId { get; set; }
+
+        /// <summary>
+        /// <para>The province where the company or organization to which the user who purchased the certificate belongs is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zhejiang</para>
@@ -313,7 +323,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Province { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>
@@ -363,7 +373,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string Sha2 { get; set; }
 
         /// <summary>
-        /// <para>The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN CERTIFICATE-----
@@ -375,7 +385,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string SignCert { get; set; }
 
         /// <summary>
-        /// <para>The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</para>
+        /// <para>The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>-----BEGIN EC PRIVATE KEY-----
@@ -387,7 +397,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string SignPrivateKey { get; set; }
 
         /// <summary>
-        /// <para>The certificate issuance date in the format of YYYY-MM-DD.</para>
+        /// <para>The issuance date of the certificate. Format: YYYY-MM-DD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-07-13</para>

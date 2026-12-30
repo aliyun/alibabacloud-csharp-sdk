@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <summary>
             /// <para>The encryption algorithm type of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RSA</b>: RSA algorithm.</description></item>
-            /// <item><description><b>ECC</b>: ECC algorithm.</description></item>
-            /// <item><description><b>SM2</b>: SM2 (Chinese national cryptographic) algorithm.</description></item>
+            /// <item><description><b>RSA</b>: The RSA algorithm.</description></item>
+            /// <item><description><b>ECC</b>: The ECC algorithm.</description></item>
+            /// <item><description><b>SM2</b>: The SM2 algorithm.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,12 +32,12 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The global certificate ID, in the format of certificate ID + &quot;-&quot; + site region ID. This ID is commonly used across Alibaba Cloud services.</para>
+            /// <para>The global certificate ID. The format is Certificate ID + &quot;-&quot; + site region ID. It is commonly used in various Alibaba Cloud services.</para>
             /// <list type="bullet">
-            /// <item><description>For the China site, the value is certificate ID + &quot;-cn-hangzhou&quot;.</description></item>
-            /// <item><description>For the China site, the value is certificate ID + &quot;-ap-southeast-1&quot;.</description></item>
+            /// <item><description>For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</description></item>
+            /// <item><description>For the International site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.</description></item>
             /// </list>
-            /// <para>For example, if the certificate ID is 123, the CertIdentifier on the China site is &quot;123-cn-hangzhou&quot;, and the CertIdentifier on the China site is &quot;123-ap-southeast-1&quot;.</para>
+            /// <para>For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and the CertIdentifier for the International site is &quot;123-ap-southeast-1&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21589515-cn-hangzhou</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CertIdentifier { get; set; }
 
             /// <summary>
-            /// <para>The certificate ID.</para>
+            /// <para>The ID of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>17281539</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CertificateId { get; set; }
 
             /// <summary>
-            /// <para>The certificate name.</para>
+            /// <para>The name of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -69,9 +69,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <summary>
             /// <para>The source of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>BUY: a formal certificate.</description></item>
-            /// <item><description>TEST: a test certificate.</description></item>
-            /// <item><description>UPLOAD: an uploaded certificate.</description></item>
+            /// <item><description>BUY: Purchased certificate.</description></item>
+            /// <item><description>TEST: Test certificate.</description></item>
+            /// <item><description>UPLOAD: Uploaded certificate.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <list type="bullet">
             /// <item><description><b>issued</b>: Issued.</description></item>
             /// <item><description><b>revoked</b>: Revoked.</description></item>
-            /// <item><description><b>willExpire</b>: About to expire.</description></item>
+            /// <item><description><b>willExpire</b>: Expiring soon.</description></item>
             /// <item><description><b>expired</b>: Expired.</description></item>
             /// </list>
             /// 
@@ -109,9 +109,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 
             /// <summary>
             /// <para>The deployment information in JSON format:</para>
-            /// <para>--Scope: valid values are all/server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.</para>
-            /// <para>--ServerName: the name of the server associated with the certificate instance.</para>
-            /// <para>--ResourceInstanceId: the resource identifier of the server associated with the certificate instance.</para>
+            /// <para>--Scope: Valid values: all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.</para>
+            /// <para>--ServerName: The name of the server associated with the certificate instance.</para>
+            /// <para>--ResourceInstanceId: The resource ID of the server associated with the certificate instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string DeploymentDesc { get; set; }
 
             /// <summary>
-            /// <para>The domain names bound to the certificate. Multiple domain names are separated by commas (,).</para>
+            /// <para>The domain names bound to the certificate. Multiple domain names are separated by commas.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test.com</para>
@@ -135,10 +135,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the certificate has a private key. Valid values:</para>
+            /// <para>Specifies whether the certificate has a private key. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public bool? ExistPrivateKey { get; set; }
 
             /// <summary>
-            /// <para>The fingerprint of the public key.</para>
+            /// <para>The public key fingerprint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string FingerPrint { get; set; }
 
             /// <summary>
-            /// <para>The certificate instance ID.</para>
+            /// <para>The instance ID of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cas-cn-v***</para>
@@ -179,10 +179,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Issuer { get; set; }
 
             /// <summary>
-            /// <para>The key algorithm length.</para>
+            /// <para>The key size of the algorithm.</para>
             /// <list type="bullet">
-            /// <item><description>The RSA algorithm length is typically 2048, 3072, or 4096.</description></item>
-            /// <item><description>The ECC and SM2 algorithm length is typically 256.</description></item>
+            /// <item><description>For the RSA algorithm, the key size is typically 2048, 3072, or 4096.</description></item>
+            /// <item><description>For the ECC and SM2 algorithms, the key size is typically 256.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -213,7 +213,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? NotBefore { get; set; }
 
             /// <summary>
-            /// <para>The certificate serial number.</para>
+            /// <para>The ID of the account that shared the resource. This parameter is returned only for shared resources, not for owned resources.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
+            [NameInMap("OwnerUserId")]
+            [Validation(Required=false)]
+            public long? OwnerUserId { get; set; }
+
+            /// <summary>
+            /// <para>The certificate sequence number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -223,14 +233,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string Serial { get; set; }
 
             /// <summary>
-            /// <para>The list of subject alternative names (SANs) of the certificate, returned as an array. This corresponds to the <c>Subject Alternative Name</c> field of the certificate.</para>
+            /// <para>The list of subject alternative names of the certificate, returned in array format. This corresponds to the Subject Alternative Name field of the certificate.</para>
             /// </summary>
             [NameInMap("SubjectAlternativeNames")]
             [Validation(Required=false)]
             public List<string> SubjectAlternativeNames { get; set; }
 
             /// <summary>
-            /// <para>The list of Alibaba Cloud services to which the certificate is currently deployed.</para>
+            /// <para>The list of cloud services to which the certificate is currently deployed.</para>
             /// </summary>
             [NameInMap("UsingProductList")]
             [Validation(Required=false)]
@@ -249,7 +259,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CBF1E9B7-D6A0-4E9E-AD3E-2B47E6C2837D</para>
@@ -269,7 +279,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public int? ShowSize { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

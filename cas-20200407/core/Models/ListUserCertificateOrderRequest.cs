@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class ListUserCertificateOrderRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number for pagination.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public long? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy search, which matches domain names or corresponding resource IDs.</para>
+        /// <para>The keyword for fuzzy match. It matches domain names or corresponding resource IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cert-instanceId</para>
@@ -68,16 +68,16 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The order status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PAYED</b>: Pending application. This value is valid when OrderType is set to CPACK or BUY.</description></item>
-        /// <item><description><b>CHECKING</b>: Under review. This value is valid when OrderType is set to CPACK or BUY.</description></item>
-        /// <item><description><b>CHECKED_FAIL</b>: Review failed. This value is valid when OrderType is set to CPACK or BUY.</description></item>
+        /// <item><description><b>PAYED</b>: Pending application. Valid when OrderType is set to CPACK or BUY.</description></item>
+        /// <item><description><b>CHECKING</b>: Under review. Valid when OrderType is set to CPACK or BUY.</description></item>
+        /// <item><description><b>CHECKED_FAIL</b>: Review failed. Valid when OrderType is set to CPACK or BUY.</description></item>
         /// <item><description><b>ISSUED</b>: Issued.</description></item>
         /// <item><description><b>WILLEXPIRED</b>: Expiring soon.</description></item>
         /// <item><description><b>EXPIRED</b>: Expired.</description></item>
-        /// <item><description><b>NOTACTIVATED</b>: Not activated. This value is valid when OrderType is set to CPACK or BUY.</description></item>
-        /// <item><description><b>REVOKED</b>: Revoked. This value is valid when OrderType is set to CPACK or BUY.</description></item>
+        /// <item><description><b>NOTACTIVATED</b>: Not activated. Valid when OrderType is set to CPACK or BUY.</description></item>
+        /// <item><description><b>REVOKED</b>: Revoked. Valid when OrderType is set to CPACK or BUY.</description></item>
         /// </list>
-        /// <para>If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.</para>
+        /// <para>If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring soon certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ISSUED</para>

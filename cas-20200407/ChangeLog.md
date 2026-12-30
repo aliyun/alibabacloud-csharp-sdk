@@ -1,3 +1,14 @@
+2026-12-30 Version: 3.2.18
+- Update API ApplyCertificate: add request parameters DryRun.
+- Update API CancelPendingCertificate: add request parameters DryRun.
+- Update API DeleteInstance: add request parameters DryRun.
+- Update API DeleteUserCertificate: add request parameters DryRun.
+- Update API RefundInstance: add request parameters DryRun.
+- Update API RevokeCertificate: add request parameters DryRun.
+- Update API UpdateInstance: add request parameters DryRun.
+- Update API UploadUserCertificate: add request parameters DryRun.
+
+
 2026-12-03 Version: 3.2.17
 - Generated csharp 2020-04-07 for cas.
 

@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <summary>
         /// <para>The source of the certificate. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>BUY: a formal certificate.</description></item>
-        /// <item><description>TEST: a test certificate.</description></item>
-        /// <item><description>UPLOAD: an uploaded certificate.</description></item>
+        /// <item><description>BUY: Purchased certificate.</description></item>
+        /// <item><description>TEST: Test certificate.</description></item>
+        /// <item><description>UPLOAD: Uploaded certificate.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         /// <list type="bullet">
         /// <item><description><b>issued</b>: Issued.</description></item>
         /// <item><description><b>revoked</b>: Revoked.</description></item>
-        /// <item><description><b>willExpire</b>: About to expire.</description></item>
+        /// <item><description><b>willExpire</b>: Expiring soon.</description></item>
         /// <item><description><b>expired</b>: Expired.</description></item>
         /// </list>
         /// 
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string CertificateStatus { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy match. The keyword is matched against domain names, names, and corresponding resource IDs.</para>
+        /// <para>The keyword for fuzzy match. It matches domain names, certificate names, and corresponding resource IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

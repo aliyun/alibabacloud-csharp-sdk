@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
 {
     public class ListDeploymentJobCertResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The data returned by the API operation.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListDeploymentJobCertResponseBodyData> Data { get; set; }
         public class ListDeploymentJobCertResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The algorithm of the certificate public key.</para>
+            /// <para>The public key algorithm of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RSA</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? CertId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the certificate.</para>
+            /// <para>The certificate instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cas-ivauto-2crxzi</para>
@@ -59,12 +59,9 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <summary>
             /// <para>The type of the certificate order. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>upload</b>: uploaded certificate.</para>
-            /// </description></item>
-            /// <item><description><para><b>buy</b>: purchased certificate.</para>
-            /// </description></item>
-            /// <item><description><para><b>free</b>: free certificate. This value is available only on the China site (aliyun.com).</para>
-            /// </description></item>
+            /// <item><description><b>upload</b>: Uploaded certificate.</description></item>
+            /// <item><description><b>buy</b>: Purchased certificate.</description></item>
+            /// <item><description><b>free</b>: Free certificate for individual testing (available only on the China site).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -95,12 +92,10 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public string CommonName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the certificate is hosted. Valid values:</para>
+            /// <para>Specifies whether the certificate is hosted. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b></para>
-            /// </description></item>
-            /// <item><description><para><b>false</b></para>
-            /// </description></item>
+            /// <item><description><b>true</b>: Hosted.</description></item>
+            /// <item><description><b>false</b>: Not hosted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,7 +106,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public bool? IsTrustee { get; set; }
 
             /// <summary>
-            /// <para>The month in which the certificate is applied for.</para>
+            /// <para>The month when the certificate is applied for.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -121,7 +116,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public int? Month { get; set; }
 
             /// <summary>
-            /// <para>The end time of the validity period of the certificate. The value is a timestamp in seconds.</para>
+            /// <para>The end time of the certificate validity period. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683625266108</para>
@@ -131,7 +126,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? NotAfterTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the validity period of the certificate. The value is a timestamp in seconds.</para>
+            /// <para>The start time of the certificate validity period. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683625266108</para>
@@ -154,7 +149,17 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             public long? OrderId { get; set; }
 
             /// <summary>
-            /// <para>The subject alternative name (SAN) extensions of the certificate.</para>
+            /// <para>The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
+            [NameInMap("OwnerUserId")]
+            [Validation(Required=false)]
+            public long? OwnerUserId { get; set; }
+
+            /// <summary>
+            /// <para>The Subject Alternative Names (SANs) of the certificate.</para>
             /// </summary>
             [NameInMap("Sans")]
             [Validation(Required=false)]
@@ -163,32 +168,19 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
             /// <summary>
             /// <para>The status code of the certificate. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>payed</b>: paid and pending application</para>
-            /// </description></item>
-            /// <item><description><para><b>checking</b>: being validated</para>
-            /// </description></item>
-            /// <item><description><para><b>checkedFail</b>: validation failed</para>
-            /// </description></item>
-            /// <item><description><para><b>revoked</b>: revoked</para>
-            /// </description></item>
-            /// <item><description><para><b>revokeChecking</b>: revocation request being validated</para>
-            /// </description></item>
-            /// <item><description><para><b>issued</b>: issued (excluding hosted certificates that are issued, certificates that are about to expire, expired certificates, and uploaded certificates)</para>
-            /// </description></item>
-            /// <item><description><para><b>trustee</b>: hosted and issued</para>
-            /// </description></item>
-            /// <item><description><para><b>upload</b>: uploaded (excluding certificates that are about to expire and expired certificates)</para>
-            /// </description></item>
-            /// <item><description><para><b>willExpired</b>: about to expire (including certificates issued by using the Certificate Management Service (CAS) console and uploaded certificates)</para>
-            /// </description></item>
-            /// <item><description><para><b>expired</b>: expired (including certificates issued by using the CAS console and uploaded certificates)</para>
-            /// </description></item>
-            /// <item><description><para><b>validity</b>: valid (including certificates that are not expired or revoked)</para>
-            /// </description></item>
-            /// <item><description><para><b>refund</b>: refunded</para>
-            /// </description></item>
-            /// <item><description><para><b>closed</b>: closed</para>
-            /// </description></item>
+            /// <item><description><b>payed</b>: Paid and pending application.</description></item>
+            /// <item><description><b>checking</b>: Under review.</description></item>
+            /// <item><description><b>checkedFail</b>: Review failed.</description></item>
+            /// <item><description><b>revoked</b>: Revoked.</description></item>
+            /// <item><description><b>revokeChecking</b>: Revocation under review.</description></item>
+            /// <item><description><b>issued</b>: Issued, excluding hosted issued certificates, certificates that are about to expire, expired certificates, and uploaded certificates.</description></item>
+            /// <item><description><b>trustee</b>: Issued and hosted certificates.</description></item>
+            /// <item><description><b>upload</b>: Uploaded certificates, excluding certificates that are about to expire and expired certificates.</description></item>
+            /// <item><description><b>willExpired</b>: About to expire, including certificates issued in the console and uploaded certificates.</description></item>
+            /// <item><description><b>expired</b>: Expired, including issued and uploaded certificates.</description></item>
+            /// <item><description><b>validity</b>: Valid, including all unexpired and unrevoked certificates.</description></item>
+            /// <item><description><b>refund</b>: Refunded.</description></item>
+            /// <item><description><b>closed</b>: Closed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -201,7 +193,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15C66C7B-671A-4297-9187-2C4477247A74</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cas20200407.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the certificate to be operated on.</para>
+        /// <para>The instance ID of the certificate to be operated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-upload-xki1d0</para>
