@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The maximum log storage capacity for automatic scaling. Unit: TB. Valid values: 0.1 to 500. The value can be rounded to one decimal place. This parameter is required when <b>ExpandEnabled</b> is set to <b>true</b>.</para>
         /// <remarks>
-        /// <para>Automatic scaling stops when the capacity of the Logstore reaches or exceeds the upper limit.</para>
+        /// <para>Automatic scaling stops when the capacity of the Logstore reaches or exceeds the specified upper limit.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public double? ExpandMaxCapacityTB { get; set; }
 
         /// <summary>
-        /// <para>The log storage capacity increment per scaling. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when <b>ExpandEnabled</b> is set to <b>true</b>.</para>
+        /// <para>The log storage capacity increment for each scaling event. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when <b>ExpandEnabled</b> is set to <b>true</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.1</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public double? ExpandStepTB { get; set; }
 
         /// <summary>
-        /// <para>The log usage threshold that triggers automatic scaling. Unit: percent. Valid values: 50 to 95. This parameter is required when <b>ExpandEnabled</b> is set to <b>true</b>.</para>
+        /// <para>The log usage threshold that triggers automatic scaling. Unit: percentage. Valid values: 50 to 95. This parameter is required when <b>ExpandEnabled</b> is set to <b>true</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>70</para>

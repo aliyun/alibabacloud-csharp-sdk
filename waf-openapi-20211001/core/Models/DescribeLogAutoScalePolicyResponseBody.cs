@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeLogAutoScalePolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>Specifies whether automatic log expansion is enabled. Valid values:</para>
+        /// <para>Indicates whether automatic capacity expansion for logs is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: enabled.</para>
         /// </description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public double? ExpandMaxCapacityTB { get; set; }
 
         /// <summary>
-        /// <para>The log capacity increased per expansion. Unit: TB.</para>
+        /// <para>The log capacity increment for each expansion. Unit: TB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.1</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public double? ExpandStepTB { get; set; }
 
         /// <summary>
-        /// <para>The log usage threshold that triggers expansion. Unit: %.</para>
+        /// <para>The log usage threshold that triggers capacity expansion. Unit: percentage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>95</para>

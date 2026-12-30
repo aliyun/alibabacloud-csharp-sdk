@@ -10,31 +10,53 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class ModifyTemplateResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the protected assets to associate, in the format of [&quot;XX1&quot;,&quot;XX2&quot;,...].</para>
+        /// <para>The IDs of the protection assets to bind. Specify the value in the [&quot;XX1&quot;,&quot;XX2&quot;,...] format.</para>
         /// </summary>
         [NameInMap("BindAssets")]
         [Validation(Required=false)]
         public List<string> BindAssets { get; set; }
 
         /// <summary>
-        /// <para>The protected object groups to associate, in the format of [<b>&quot;group1&quot;,&quot;group2&quot;,...</b>].</para>
+        /// <para>The protection object groups to bind. Specify the value in the [<b>&quot;group1&quot;,&quot;group2&quot;,...</b>] format.</para>
         /// </summary>
         [NameInMap("BindResourceGroups")]
         [Validation(Required=false)]
         public List<string> BindResourceGroups { get; set; }
 
         /// <summary>
-        /// <para>The protected objects to associate, in the format of [<b>&quot;XX1&quot;,&quot;XX2&quot;,...</b>].</para>
+        /// <para>The protection objects to bind. Specify the value in the [<b>&quot;XX1&quot;,&quot;XX2&quot;,...</b>] format.</para>
         /// </summary>
         [NameInMap("BindResources")]
         [Validation(Required=false)]
         public List<string> BindResources { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. The client generates the token value and ensures that it is unique across different requests. Use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). It is case-sensitive.</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</description></item>
-        /// <item><description><b>false</b>: A normal request is sent. The specified operation is performed after the request passes the check.</description></item>
+        /// <item><description><para>When you retry a request, use the same <b>ClientToken</b> and keep other business request parameters unchanged.</para>
+        /// </description></item>
+        /// <item><description><para>Within the idempotence validity period, if the original request is successfully executed, a repeated request returns the business result of the original request.</para>
+        /// </description></item>
+        /// <item><description><para>If the original request is being processed, the <b>IdempotentRequestInProgress</b> error is returned. Try again later.</para>
+        /// </description></item>
+        /// <item><description><para>If you use the same <b>ClientToken</b> but specify different business request parameters, the <b>IdempotentParameterMismatch</b> error is returned.</para>
+        /// </description></item>
+        /// <item><description><para>The idempotence record of a successful request is valid for <b>10</b> minutes. After the validity period expires, a repeated request may be executed again.</para>
+        /// </description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>123e4567-e89b-12d3-a456-426614174000</para>
+        /// </summary>
+        [NameInMap("ClientToken")]
+        [Validation(Required=false)]
+        public string ClientToken { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable the dry-run mode. If you do not specify this parameter, a normal request is initiated. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: initiates a dry-run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the system returns the corresponding error code. If the dry run succeeds, the system returns the Defense.Control.DryRunOperation error code.</description></item>
+        /// <item><description><b>false</b>: initiates a normal request. If the check succeeds, the system performs the operations specified in the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +69,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>Instance ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the current WAF instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -96,21 +118,21 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public long? TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the protected assets to disassociate, in the format of [&quot;XX1&quot;,&quot;XX2&quot;,...].</para>
+        /// <para>The IDs of the protection assets to unbind. Specify the value in the [&quot;XX1&quot;,&quot;XX2&quot;,...] format.</para>
         /// </summary>
         [NameInMap("UnbindAssets")]
         [Validation(Required=false)]
         public List<string> UnbindAssets { get; set; }
 
         /// <summary>
-        /// <para>The protected object groups to disassociate, in the format of [<b>&quot;group1&quot;,&quot;group2&quot;,...</b>].</para>
+        /// <para>The protection object groups to unbind. Specify the value in the [<b>&quot;group1&quot;,&quot;group2&quot;,...</b>] format.</para>
         /// </summary>
         [NameInMap("UnbindResourceGroups")]
         [Validation(Required=false)]
         public List<string> UnbindResourceGroups { get; set; }
 
         /// <summary>
-        /// <para>The protected objects to disassociate, in the format of [<b>&quot;XX1&quot;,&quot;XX2&quot;,...</b>].</para>
+        /// <para>The protection objects to unbind. Specify the value in the [<b>&quot;XX1&quot;,&quot;XX2&quot;,...</b>] format.</para>
         /// </summary>
         [NameInMap("UnbindResources")]
         [Validation(Required=false)]
