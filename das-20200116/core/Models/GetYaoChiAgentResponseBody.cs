@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The structured content of the activity card. The format is determined by ActivityType.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;questions&quot;:[&quot;How do I view slow SQL queries?&quot;]}</para>
+        /// <para>{&quot;questions&quot;:[&quot;How do I view slow SQL statements?&quot;]}</para>
         /// </summary>
         [NameInMap("ActivityContent")]
         [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public List<GetYaoChiAgentResponseBodyFunctionCall> FunctionCall { get; set; }
         public class GetYaoChiAgentResponseBodyFunctionCall : TeaModel {
             /// <summary>
-            /// <para>The arguments for the tool call.</para>
+            /// <para>The arguments of the called tool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;arg&quot;: &quot;xxx&quot;}</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The status of the tool invoke.</para>
+            /// <para>The tool invoke status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ParentToolCallId { get; set; }
 
         /// <summary>
-        /// <para>The array of JSON Patch operations used to update the activity card content in sequence.</para>
+        /// <para>The array of JSON Patch operations that sequentially update the content of the activity card.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/questions/0&quot;,&quot;value&quot;:&quot;How do I view bills?&quot;}]</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Product { get; set; }
 
         /// <summary>
-        /// <para>The query ID. This is the same as the QueryId request parameter.</para>
+        /// <para>The query ID. This value is the same as the QueryId request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public object Result { get; set; }
 
         /// <summary>
-        /// <para>The role of the sender of the current message.</para>
+        /// <para>The sender role of the current message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>assistant</para>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.</para>
+        /// <para>The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? Sequence { get; set; }
 
         /// <summary>
-        /// <para>The session ID. This is the same as the SessionId request parameter.</para>
+        /// <para>The session ID. This value is the same as the SessionId request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</para>
@@ -402,14 +402,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The name of the current execution step.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Query instances</para>
+        /// <para>Query instance</para>
         /// </summary>
         [NameInMap("StepName")]
         [Validation(Required=false)]
         public string StepName { get; set; }
 
         /// <summary>
-        /// <para>The list of sub-agent calls.</para>
+        /// <para>The list of sub-agent call information.</para>
         /// </summary>
         [NameInMap("SubAgentCall")]
         [Validation(Required=false)]
@@ -518,7 +518,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ToolCallName { get; set; }
 
         /// <summary>
-        /// <para>The AG-UI event type, which is used to determine which fields are included in the current event.</para>
+        /// <para>The AG-UI event type. This type is used to determine which fields are included in the current event.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TEXT_MESSAGE_CONTENT</para>

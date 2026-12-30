@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public ModifyAutoScalingConfigRequestBandwidth Bandwidth { get; set; }
         public class ModifyAutoScalingConfigRequestBandwidth : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to apply the configurations under the <b>Bandwidth</b> configuration item for the bandwidth elastic scaling feature:</para>
+            /// <para>Specifies whether the configuration under the <b>Bandwidth</b> configuration item for the bandwidth elastic scaling feature is applied:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? Apply { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>10</b></description></item>
             /// <item><description><b>20</b></description></item>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? BandwidthUsageLowerThreshold { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>50</b></description></item>
             /// <item><description><b>60</b></description></item>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public ModifyAutoScalingConfigRequestResource Resource { get; set; }
         public class ModifyAutoScalingConfigRequestResource : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to apply the configurations under the <b>Resource</b> configuration item for the resource elastic scaling feature:</para>
+            /// <para>Specifies whether the configuration under the <b>Resource</b> configuration item for the resource elastic scaling feature is applied:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? Apply { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>70</b></description></item>
             /// <item><description><b>80</b></description></item>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string DowngradeObservationWindowSize { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable resource elastic scaling:</para>
+            /// <para>Specifies whether resource elastic scaling is enabled:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -241,13 +241,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public ModifyAutoScalingConfigRequestShard Shard { get; set; }
         public class ModifyAutoScalingConfigRequestShard : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to apply the configurations under the <b>Shard</b> configuration item for the shard elastic scaling feature:</para>
+            /// <para>Specifies whether the configuration under the <b>Shard</b> configuration item for the shard elastic scaling feature is applied:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) edition in cluster architecture on the China site.</para>
+            /// <para>Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis OSS-compatible) Cloud-native Edition (formerly cloud disk edition) in the cluster architecture on the China site.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? MaxShards { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>10</b></description></item>
             /// <item><description><b>20</b></description></item>
@@ -326,7 +326,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? MemUsageLowerThreshold { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average memory utilization that triggers automatic shard addition. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average memory utilization that triggers automatic shard addition. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>50</b></description></item>
             /// <item><description><b>60</b></description></item>
@@ -401,7 +401,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public ModifyAutoScalingConfigRequestSpec Spec { get; set; }
         public class ModifyAutoScalingConfigRequestSpec : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to apply the configurations under the <b>Spec</b> configuration item for the specification elastic scaling feature:</para>
+            /// <para>Specifies whether the configuration under the <b>Spec</b> configuration item for the specification elastic scaling feature is applied:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -432,7 +432,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string CoolDownTime { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>50</b></description></item>
             /// <item><description><b>60</b></description></item>
@@ -441,7 +441,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <item><description><b>90</b></description></item>
             /// </list>
             /// <remarks>
-            /// <para>Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</para>
+            /// <para>Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -461,7 +461,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</para>
+            /// <para>Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -491,12 +491,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? MaxReadOnlyNodes { get; set; }
 
             /// <summary>
-            /// <para>The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same series of the database instance. For more details, see the specification documentation for each database instance:
+            /// <para>The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same instance family. For more details, see the specification documentation for each database instance:
             /// &lt;props=&quot;china&quot;&gt;</para>
             /// <list type="bullet">
             /// <item><description>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</description></item>
             /// <item><description>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</description></item>
-            /// <item><description>For Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</description></item>
+            /// <item><description>For Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition), see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</description></item>
             /// </list>
             /// <para>&lt;props=&quot;intl&quot;&gt;</para>
             /// <list type="bullet">
@@ -515,7 +515,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string MaxSpec { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>50</b></description></item>
             /// <item><description><b>60</b></description></item>
@@ -524,7 +524,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <item><description><b>90</b></description></item>
             /// </list>
             /// <remarks>
-            /// <para>Notice: You must set this parameter when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition on the China site.</para>
+            /// <para>Notice: You must set this parameter when the target database instance is Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) on the China site.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -542,7 +542,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <list type="bullet">
             /// <item><description>PolarDB for MySQL Cluster Edition: <b>5m</b>, <b>10m</b>, <b>15m</b>, and <b>30m</b>.</description></item>
             /// <item><description>ApsaraDB RDS for MySQL high availability series cloud disk edition: <b>5m</b>, <b>20m</b>, <b>30m</b>, <b>40m</b>, and <b>1h</b>.</description></item>
-            /// <item><description>Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition: <b>5m</b>, <b>10m</b>, <b>15m</b>, and <b>30m</b>.</description></item>
+            /// <item><description>Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition): <b>5m</b>, <b>10m</b>, <b>15m</b>, and <b>30m</b>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -575,14 +575,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The configuration items for the automatic storage expansion feature.</para>
+        /// <para>The configuration items for the automatic storage scaling feature.</para>
         /// </summary>
         [NameInMap("Storage")]
         [Validation(Required=false)]
         public ModifyAutoScalingConfigRequestStorage Storage { get; set; }
         public class ModifyAutoScalingConfigRequestStorage : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to apply the configurations under the <b>Storage</b> configuration item for the automatic storage expansion feature:</para>
+            /// <para>Specifies whether the configuration under the <b>Storage</b> configuration item for the automatic storage scaling feature is applied:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -596,7 +596,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? Apply { get; set; }
 
             /// <summary>
-            /// <para>The threshold of average storage space utilization that triggers automatic storage expansion. Unit: %. Valid values:</para>
+            /// <para>The threshold of the average storage space utilization that triggers automatic storage scaling. Unit: %. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>50</b></description></item>
             /// <item><description><b>60</b></description></item>
@@ -618,11 +618,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The upper limit of the storage space. The value must be greater than or equal to the current total storage space of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ESSD cloud disk upper limit: 32,000 GB.</description></item>
-            /// <item><description>Standard SSD upper limit: 6,000 GB.</description></item>
+            /// <item><description>Upper limit for ESSDs: 32,000 GB.</description></item>
+            /// <item><description>Upper limit for standard SSDs: 6,000 GB.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Standard SSDs are retired. <a href="https://help.aliyun.com/document_detail/314678.html">Upgrade to ESSD cloud disks</a>.</para>
+            /// <para>Standard SSDs have been retired. <a href="https://help.aliyun.com/document_detail/314678.html">Upgrade to ESSDs</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -636,7 +636,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? MaxStorage { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable automatic storage expansion:</para>
+            /// <para>Specifies whether automatic storage scaling is enabled:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>

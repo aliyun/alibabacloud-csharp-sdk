@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeAutoScalingHistoryRequest : TeaModel {
         /// <summary>
-        /// <para>The elastic scaling business type to query. Only <b>SPEC</b> is supported, which indicates that only the history of automatic scaling for performance optimization is queried.</para>
+        /// <para>The elastic scaling task type to query. Currently, only <b>SPEC</b> is supported, which indicates that only the automatic performance extension history can be queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>Only ApsaraDB RDS for MySQL instances are supported.</para>
+        /// <para>Currently, only ApsaraDB RDS for MySQL instances are supported.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

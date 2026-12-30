@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class CreateKillInstanceSessionTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The database account that has the permission to terminate sessions.</para>
+        /// <para>The database account that has the permissions to terminate sessions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DbUserPassword { get; set; }
 
         /// <summary>
-        /// <para>The list of accounts whose sessions will not be terminated.</para>
+        /// <para>The list of ignored accounts. Sessions of the accounts in this list are not terminated.</para>
         /// <remarks>
-        /// <para>The data is in JSONArray format, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</para>
+        /// <para>The data format is a JSON array string, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to terminate all sessions.</para>
+        /// <para>Specifies whether to terminate all sessions. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: Yes.</para>
         /// </description></item>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>When this parameter is set to <b>true</b>, sessions of accounts specified in the <b>IgnoredUsers</b> request parameter, sessions of Alibaba Cloud internal operations accounts, and <b>Binlog Dump</b> sessions are not terminated.</para>
+        /// <para>If this parameter is set to <b>true</b>, sessions of the accounts specified in the <b>IgnoredUsers</b> request parameter, sessions of Alibaba Cloud internal operations accounts, and <b>Binlog Dump</b> sessions are not terminated.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <remarks>
-        /// <para>For PolarDB for MySQL instances, provide the node ID. If no node ID is provided and the <b>KillAllSessions</b> request parameter is set to <b>true</b> (terminate all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates ongoing sessions on each node.</para>
+        /// <para>For a PolarDB for MySQL instance, you must specify the node ID. If the node ID is not specified and the <b>KillAllSessions</b> request parameter is set to <b>true</b> (which means terminating all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates the ongoing sessions on each node.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The list of session IDs to be terminated.</para>
         /// <remarks>
-        /// <para>The data is in JSONArray format, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <b>KillAllSessions</b> request parameter is set to <b>true</b> (terminate all sessions), this list is ignored.</para>
+        /// <para>The data format is a JSON array, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <b>KillAllSessions</b> request parameter is set to <b>true</b> (which means terminating all sessions), this list is ignored.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

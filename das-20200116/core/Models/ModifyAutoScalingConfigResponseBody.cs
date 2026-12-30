@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class ModifyAutoScalingConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code.</para>
+        /// <para>The returned HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

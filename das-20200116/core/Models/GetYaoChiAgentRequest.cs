@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ExtraInfo { get; set; }
 
         /// <summary>
-        /// <para>Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.</para>
+        /// <para>Optional. Required for multimodal interaction. The resource paths for multimodal resources, such as OSS paths. Separate multiple paths with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Messages { get; set; }
 
         /// <summary>
-        /// <para>The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.</para>
+        /// <para>The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui for every request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agui</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Resume { get; set; }
 
         /// <summary>
-        /// <para>Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.</para>
+        /// <para>Optional. The session ID in UUID format. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>Optional. The source cloud service. Specifies the cloud service to which the Q&amp;A belongs. Default value: yaochi.</para>
+        /// <para>Optional. The source cloud service. Specifies the cloud service to which the query belongs. Default value: yaochi.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yaochi</para>

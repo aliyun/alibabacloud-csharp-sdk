@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public DescribeAutoScalingConfigResponseBodyData Data { get; set; }
         public class DescribeAutoScalingConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The bandwidth elastic scaling feature configuration of the instance.</para>
+            /// <para>The elastic scaling feature configuration for instance bandwidth.</para>
             /// </summary>
             [NameInMap("Bandwidth")]
             [Validation(Required=false)]
             public DescribeAutoScalingConfigResponseBodyDataBandwidth Bandwidth { get; set; }
             public class DescribeAutoScalingConfigResponseBodyDataBandwidth : TeaModel {
                 /// <summary>
-                /// <para>The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.</para>
+                /// <para>The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? BandwidthUsageLowerThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.</para>
+                /// <para>The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -56,8 +56,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>Indicates whether automatic bandwidth downgrade is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? Downgrade { get; set; }
 
                 /// <summary>
-                /// <para>The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>Indicates whether automatic bandwidth upgrade is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -103,14 +103,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The local resource elastic scaling feature configuration of the instance.</para>
+            /// <para>The elastic scaling feature configuration for local resources of the instance.</para>
             /// </summary>
             [NameInMap("Resource")]
             [Validation(Required=false)]
             public DescribeAutoScalingConfigResponseBodyDataResource Resource { get; set; }
             public class DescribeAutoScalingConfigResponseBodyDataResource : TeaModel {
                 /// <summary>
-                /// <para>The CPU scale-up increment.</para>
+                /// <para>The CPU scaling increment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? CpuStep { get; set; }
 
                 /// <summary>
-                /// <para>The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.</para>
+                /// <para>The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? CpuUsageUpperThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -149,10 +149,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string DowngradeObservationWindowSize { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether local resource elastic scaling is enabled. Valid values:</para>
+                /// <para>Indicates whether elastic scaling for local resources is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The shard elastic scaling feature configuration of the instance.</para>
+            /// <para>The elastic scaling feature configuration for instance shards.</para>
             /// </summary>
             [NameInMap("Shard")]
             [Validation(Required=false)]
@@ -193,8 +193,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>Indicates whether automatic shard removal is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? Downgrade { get; set; }
 
                 /// <summary>
-                /// <para>The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MaxShards { get; set; }
 
                 /// <summary>
-                /// <para>The average memory utilization threshold that triggers automatic shard removal. Unit: %.</para>
+                /// <para>The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>30</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MemUsageLowerThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The average memory utilization threshold that triggers automatic shard addition. Unit: %.</para>
+                /// <para>The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -266,8 +266,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>Indicates whether automatic shard addition is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? Upgrade { get; set; }
 
                 /// <summary>
-                /// <para>The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -299,14 +299,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The specification elastic scaling feature configuration.</para>
+            /// <para>The elastic scaling feature configuration for instance specifications.</para>
             /// </summary>
             [NameInMap("Spec")]
             [Validation(Required=false)]
             public DescribeAutoScalingConfigResponseBodyDataSpec Spec { get; set; }
             public class DescribeAutoScalingConfigResponseBodyDataSpec : TeaModel {
                 /// <summary>
-                /// <para>The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string CoolDownTime { get; set; }
 
                 /// <summary>
-                /// <para>The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.</para>
+                /// <para>The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -335,10 +335,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? CpuUsageUpperThreshold { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether automatic specification scale-down is enabled. Valid values:</para>
+                /// <para>Indicates whether automatic scale-down for instance specifications is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -359,17 +359,17 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MaxReadOnlyNodes { get; set; }
 
                 /// <summary>
-                /// <para>The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+                /// <para>The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
                 /// &lt;props=&quot;china&quot;&gt;</para>
                 /// <list type="bullet">
                 /// <item><description>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</description></item>
-                /// <item><description>For ApsaraDB RDS for MySQL high-availability series with cloud disks, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</description></item>
-                /// <item><description>For Redis community cloud disk edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</description></item>
+                /// <item><description>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</description></item>
+                /// <item><description>For ApsaraDB for Redis community cloud disk edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</description></item>
                 /// </list>
                 /// <para>&lt;props=&quot;intl&quot;&gt;</para>
                 /// <list type="bullet">
                 /// <item><description>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</description></item>
-                /// <item><description>For ApsaraDB RDS for MySQL high-availability series with cloud disks, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</description></item>
+                /// <item><description>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -380,7 +380,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string MaxSpec { get; set; }
 
                 /// <summary>
-                /// <para>The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.</para>
+                /// <para>The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -390,7 +390,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MemUsageUpperThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</para>
+                /// <para>The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</para>
                 /// <list type="bullet">
                 /// <item><description><b>s</b>: seconds.</description></item>
                 /// <item><description><b>m</b>: minutes.</description></item>
@@ -409,10 +409,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string ObservationWindowSize { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether automatic specification scale-up is enabled. Valid values:</para>
+                /// <para>Indicates whether automatic scale-up for instance specifications is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -425,14 +425,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The Automatic storage scaling feature configuration of the instance.</para>
+            /// <para>The automatic storage scaling feature configuration for instance storage.</para>
             /// </summary>
             [NameInMap("Storage")]
             [Validation(Required=false)]
             public DescribeAutoScalingConfigResponseBodyDataStorage Storage { get; set; }
             public class DescribeAutoScalingConfigResponseBodyDataStorage : TeaModel {
                 /// <summary>
-                /// <para>The average storage utilization threshold that triggers automatic storage scaling. Unit: %.</para>
+                /// <para>The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -442,7 +442,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? DiskUsageUpperThreshold { get; set; }
 
                 /// <summary>
-                /// <para>The maximum storage capacity. Unit: GB.</para>
+                /// <para>The upper limit of the storage capacity. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32000</para>
@@ -454,8 +454,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>Indicates whether automatic storage scaling is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Enabled.</description></item>
-                /// <item><description><b>false</b>: Disabled.</description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -493,10 +493,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request is successful.</description></item>
-        /// <item><description><b>false</b>: The request fails.</description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Amount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup set. You can call the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation to query the backup list and obtain the ID.</para>
+        /// <para>The ID of the backup set. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>229132</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string BackupId { get; set; }
 
         /// <summary>
-        /// <para>The time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</para>
+        /// <para>The time of the backup. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-04-23T13:22:14Z</para>
@@ -40,12 +40,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string BackupTime { get; set; }
 
         /// <summary>
-        /// <para>The type of stress testing machine. Valid values:</para>
+        /// <para>The type of the stress testing machine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ECS</b>: You need to prepare a <a href="https://help.aliyun.com/document_detail/64905.html">Database Gateway</a> yourself.</para>
-        /// </description></item>
-        /// <item><description><para><b>DAS_ECS</b>: An ECS instance that is automatically purchased and deployed by DAS.</para>
-        /// </description></item>
+        /// <item><description><b>ECS</b>: You must prepare a <a href="https://help.aliyun.com/document_detail/64905.html">database gateway</a> by yourself.</description></item>
+        /// <item><description><b>DAS_ECS</b>: An ECS instance automatically purchased and deployed by DAS.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -71,9 +69,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The connection address of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported.</para>
+        /// <para>The endpoint of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported.</para>
         /// <remarks>
-        /// <para>This parameter takes effect when <b>DstType</b> is set to <b>ConnectionString</b>.</para>
+        /// <para>This parameter is valid only when <b>DstType</b> is set to <b>ConnectionString</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -84,7 +82,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DstConnectionString { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the ID.</para>
+        /// <para>The ID of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can invoke the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the instance ID.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>DstType</b> is set to <b>Instance</b>.</para>
         /// </remarks>
@@ -99,7 +97,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The port of the target instance.</para>
         /// <remarks>
-        /// <para>This parameter takes effect when <b>DstType</b> is set to <b>ConnectionString</b>.</para>
+        /// <para>This parameter is valid only when <b>DstType</b> is set to <b>ConnectionString</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -132,10 +130,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The type of the target instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Instance</b> (default): instance ID.</para>
-        /// </description></item>
-        /// <item><description><para><b>ConnectionString</b>: connection address of the instance.</para>
-        /// </description></item>
+        /// <item><description><b>Instance</b> (default): The instance ID.</description></item>
+        /// <item><description><b>ConnectionString</b>: The endpoint of the instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -146,9 +142,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DstType { get; set; }
 
         /// <summary>
-        /// <para>The specification of the DTS migration task. You can call the <a href="https://help.aliyun.com/document_detail/230669.html">DescribeCloudbenchTask</a> operation to obtain the specification.</para>
+        /// <para>The specifications of the DTS migration task. You can invoke the <a href="https://help.aliyun.com/document_detail/230669.html">DescribeCloudbenchTask</a> operation to obtain the specifications.</para>
         /// <remarks>
-        /// <para>The stress testing task needs to migrate the baseline data from the source instance to the target instance. This parameter is required when you create a new DTS task.</para>
+        /// <para>The stress testing task requires migrating the benchmark data from the source instance to the target instance first. This parameter is required when you create a DTS task.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -159,7 +155,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DtsJobClass { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DTS migration task. You can call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to obtain the ID.</para>
+        /// <para>The ID of the DTS migration task. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation.</para>
         /// <remarks>
         /// <para>This parameter is required when a DTS task has been created in the DTS console.</para>
         /// </remarks>
@@ -172,19 +168,15 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The status after the stress testing task ends. Valid values:</para>
+        /// <para>The state of the stress testing task after it ends. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>WAIT_TARGET</b>: Prepare the target instance for stress testing.</para>
-        /// </description></item>
-        /// <item><description><para><b>WAIT_DBGATEWAY</b>: Prepare the stress testing deployment.</para>
-        /// </description></item>
-        /// <item><description><para><b>WAIT_SQL</b>: Prepare the full SQL statements.</para>
-        /// </description></item>
-        /// <item><description><para><b>WAIT_LOGIC</b>: Prepare to start replaying the traffic.</para>
-        /// </description></item>
+        /// <item><description><b>WAIT_TARGET</b>: Prepare the target instance for stress testing.</description></item>
+        /// <item><description><b>WAIT_DBGATEWAY</b>: Prepare the stress testing deployment.</description></item>
+        /// <item><description><b>WAIT_SQL</b>: Prepare full SQL statements.</description></item>
+        /// <item><description><b>WAIT_LOGIC</b>: Prepare to start traffic replay.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>When the stress testing task completes the status set by EndState, the task directly reaches the completed status.</para>
+        /// <para>After the stress testing task reaches the state specified by EndState, the task directly enters the completed state.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -195,7 +187,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string EndState { get; set; }
 
         /// <summary>
-        /// <para>The virtual private cloud (VPC) ID of the Database Gateway.</para>
+        /// <para>The VPC ID of the database gateway.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>ClientType</b> is set to <b>ECS</b>.</para>
         /// </remarks>
@@ -208,7 +200,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string GatewayVpcId { get; set; }
 
         /// <summary>
-        /// <para>The IP address or domain name of the Database Gateway.</para>
+        /// <para>The IP address or domain name of the database gateway.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>ClientType</b> is set to <b>ECS</b>.</para>
         /// </remarks>
@@ -221,7 +213,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string GatewayVpcIp { get; set; }
 
         /// <summary>
-        /// <para>The replay speed of the source instance traffic on the target instance. The replay speed must be a positive integer. Valid values: <b>1</b> to <b>30</b>. Default value: <b>1</b>.</para>
+        /// <para>The replay speed of the traffic from the source instance on the target instance. The replay speed must be a positive integer. Valid values: <b>1</b> to <b>30</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -231,7 +223,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Rate { get; set; }
 
         /// <summary>
-        /// <para>The duration of the stress testing task. Unit: milliseconds.</para>
+        /// <para>The duration of the stress testing task, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86400000</para>
@@ -241,7 +233,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestDuration { get; set; }
 
         /// <summary>
-        /// <para>The end time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The end time of the stress testing task. The time is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1608888296001</para>
@@ -251,7 +243,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestEndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The start time of the stress testing task. The time is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1608888296000</para>
@@ -261,7 +253,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestStartTime { get; set; }
 
         /// <summary>
-        /// <para>The duration of the generated stress testing. Unit: milliseconds.</para>
+        /// <para>The duration of the generated stress testing, in milliseconds.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>TaskType</b> is set to <b>smart pressure test</b>.</para>
         /// </remarks>
@@ -274,7 +266,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SmartPressureTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation to obtain the ID.</para>
+        /// <para>Instance ID of the source instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can obtain instance ID by calling the <a href="https://help.aliyun.com/document_detail/202857.html">GetInstanceInspections</a> operation.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>DstType</b> is set to <b>Instance</b>.</para>
         /// </remarks>
@@ -288,7 +280,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SrcInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Reserved parameter.</para>
+        /// <para>A reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -298,7 +290,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SrcPublicIp { get; set; }
 
         /// <summary>
-        /// <para>The privileged account of the source instance. Value: <b>admin</b>.</para>
+        /// <para>The privileged account of the source instance. Valid value: <b>admin</b>.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>DstType</b> is set to <b>Instance</b>.</para>
         /// </remarks>
@@ -324,12 +316,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SrcSuperPassword { get; set; }
 
         /// <summary>
-        /// <para>The type of stress testing task. Valid values:</para>
+        /// <para>The type of the stress testing task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>pressure test</b> (default): Intelligent stress testing, which replays the traffic captured from the source instance on the target instance at the maximum speed supported by the target instance type.</para>
-        /// </description></item>
-        /// <item><description><para><b>smart pressure test</b>: Generated stress testing, which analyzes and learns from the traffic captured from the source instance in a short period of time, generates traffic that is consistent with the business model and traffic distribution of the original traffic for continuous stress testing, reduces the time for collecting data from the source instance, and reduces storage costs and performance overhead.</para>
-        /// </description></item>
+        /// <item><description><b>pressure test</b> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</description></item>
+        /// <item><description><b>smart pressure test</b>: Generated stress testing. Traffic captured from the target instance over a short period is analyzed and learned to generate traffic that maintains the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -341,7 +331,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The temporary directory generated by the stress testing.</para>
+        /// <para>The temporary directory generated for stress testing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/tmp/bench/</para>
