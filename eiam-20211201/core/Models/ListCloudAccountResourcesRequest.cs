@@ -31,7 +31,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountResourceEntityType { get; set; }
 
         /// <summary>
-        /// <para>Fuzzy matches the resource name. This is equivalent to LIKE &quot;%value%&quot;.</para>
+        /// <para>The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;car_mkv7rgt4d7i4u7zqtzev2mxxxx&quot;]</para>
+        /// </summary>
+        [NameInMap("CloudAccountResourceIds")]
+        [Validation(Required=false)]
+        public List<string> CloudAccountResourceIds { get; set; }
+
+        /// <summary>
+        /// <para>The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE &quot;%value%&quot; condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sso</para>
@@ -41,7 +51,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountResourceNameContains { get; set; }
 
         /// <summary>
-        /// <para>Matches resources by the prefix of the resource name.</para>
+        /// <para>The prefix of the resource name used for matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eiam-</para>
@@ -62,7 +72,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

@@ -4843,6 +4843,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["InstanceId"] = request.InstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PermissionEntityType))
+            {
+                query["PermissionEntityType"] = request.PermissionEntityType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
             {
                 query["RoleMaxSessionDurationSeconds"] = request.RoleMaxSessionDurationSeconds;
@@ -4928,6 +4932,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PermissionEntityType))
+            {
+                query["PermissionEntityType"] = request.PermissionEntityType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleMaxSessionDurationSeconds))
             {
@@ -32678,7 +32686,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</para>
+        /// <para>Queries the cloud account resource list with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32702,6 +32710,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceEntityType))
             {
                 query["CloudAccountResourceEntityType"] = request.CloudAccountResourceEntityType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceIds))
+            {
+                query["CloudAccountResourceIds"] = request.CloudAccountResourceIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceNameContains))
             {
@@ -32744,7 +32756,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</para>
+        /// <para>Queries the cloud account resource list with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32768,6 +32780,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceEntityType))
             {
                 query["CloudAccountResourceEntityType"] = request.CloudAccountResourceEntityType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceIds))
+            {
+                query["CloudAccountResourceIds"] = request.CloudAccountResourceIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountResourceNameContains))
             {
@@ -32810,7 +32826,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</para>
+        /// <para>Queries the cloud account resource list with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32828,7 +32844,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.</para>
+        /// <para>Queries the cloud account resource list with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33006,7 +33022,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more cloud roles by using paging.</para>
+        /// <para>Queries the information of one or more cloud account roles by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33076,7 +33092,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more cloud roles by using paging.</para>
+        /// <para>Queries the information of one or more cloud account roles by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33146,7 +33162,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more cloud roles by using paging.</para>
+        /// <para>Queries the information of one or more cloud account roles by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33164,7 +33180,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more cloud roles by using paging.</para>
+        /// <para>Queries the information of one or more cloud account roles by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33182,7 +33198,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more cloud accounts by using paging.</para>
+        /// <para>Queries the information of one or more cloud accounts by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33248,7 +33264,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more cloud accounts by using paging.</para>
+        /// <para>Queries the information of one or more cloud accounts by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33314,7 +33330,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more cloud accounts by using paging.</para>
+        /// <para>Queries the information of one or more cloud accounts by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33332,7 +33348,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about one or more cloud accounts by using paging.</para>
+        /// <para>Queries the information of one or more cloud accounts by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33350,7 +33366,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33428,7 +33444,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33506,7 +33522,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33524,7 +33540,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">

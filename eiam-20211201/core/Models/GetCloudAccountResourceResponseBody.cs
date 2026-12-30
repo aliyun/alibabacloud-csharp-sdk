@@ -17,6 +17,21 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public GetCloudAccountResourceResponseBodyCloudAccountResource CloudAccountResource { get; set; }
         public class GetCloudAccountResourceResponseBodyCloudAccountResource : TeaModel {
             /// <summary>
+            /// <para>Returned only for RAM users. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>active: At least one access key is enabled.</description></item>
+            /// <item><description>inactive: No access keys are enabled, including the case where no access keys exist.</description></item>
+            /// <item><description>unknown: The status cannot be confirmed.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>active</para>
+            /// </summary>
+            [NameInMap("AccessKeyStatus")]
+            [Validation(Required=false)]
+            public string AccessKeyStatus { get; set; }
+
+            /// <summary>
             /// <para>The cloud account ID.</para>
             /// 
             /// <b>Example:</b>
@@ -27,7 +42,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountId { get; set; }
 
             /// <summary>
-            /// <para>The unique remote identifier of the resource entity.</para>
+            /// <para>The resource entity identifier, which is a unique identifier on the remote end.</para>
             /// 
             /// <b>Example:</b>
             /// <para>System:AliyunIntelligentcockpitReadOnlyAccess</para>
@@ -64,7 +79,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta CloudAccountResourceMeta { get; set; }
             public class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta : TeaModel {
                 /// <summary>
-                /// <para>The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.</para>
+                /// <para>The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</para>
@@ -74,7 +89,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.</para>
+                /// <para>The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qcs</para>
@@ -84,7 +99,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CamPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.</para>
+                /// <para>The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[]}</para>
@@ -94,7 +109,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string IamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.</para>
+                /// <para>The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aws</para>
@@ -104,7 +119,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string IamPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The RAM policy document in JSON format. This parameter is returned only by the Get operation.</para>
+                /// <para>The JSON string of the RAM policy document. Returned only by the Get operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</para>
@@ -114,7 +129,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string RamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The RAM policy type. Valid values: system and custom.</para>
+                /// <para>The RAM policy type. Valid values: system, custom.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>custom</para>

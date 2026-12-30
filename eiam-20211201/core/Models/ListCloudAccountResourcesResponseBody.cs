@@ -17,6 +17,21 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<ListCloudAccountResourcesResponseBodyCloudAccountResources> CloudAccountResources { get; set; }
         public class ListCloudAccountResourcesResponseBodyCloudAccountResources : TeaModel {
             /// <summary>
+            /// <para>Returned only for RAM users. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>active: At least one AccessKey is enabled.</description></item>
+            /// <item><description>inactive: No AccessKey is enabled, or no AccessKey exists.</description></item>
+            /// <item><description>unknown: The status cannot be confirmed.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>active</para>
+            /// </summary>
+            [NameInMap("AccessKeyStatus")]
+            [Validation(Required=false)]
+            public string AccessKeyStatus { get; set; }
+
+            /// <summary>
             /// <para>The ID of the cloud account to which the resource belongs.</para>
             /// 
             /// <b>Example:</b>
@@ -27,7 +42,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountId { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the resource entity, which is a unique remote identifier.</para>
+            /// <para>The unique identifier of the resource entity on the remote end.</para>
             /// 
             /// <b>Example:</b>
             /// <para>System:AliyunIntelligentcockpitReadOnlyAccessexample</para>
@@ -64,7 +79,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAccountResourceMeta CloudAccountResourceMeta { get; set; }
             public class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAccountResourceMeta : TeaModel {
                 /// <summary>
-                /// <para>The JSON document of the Tencent Cloud CAM policy. This is returned only for Tencent Cloud accounts.</para>
+                /// <para>The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</para>
@@ -74,7 +89,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The type of the Tencent Cloud CAM policy. Valid values: qcs and local. This is returned only for Tencent Cloud accounts.</para>
+                /// <para>The type of the Tencent Cloud CAM policy. Valid values: qcs, local. Returned only for Tencent Cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qcs</para>
@@ -84,7 +99,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CamPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The JSON document of the AWS IAM policy. This is returned only for AWS cloud accounts.</para>
+                /// <para>The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[]}</para>
@@ -94,7 +109,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string IamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The type of the AWS IAM policy. Valid values: aws and local. This is returned only for AWS cloud accounts.</para>
+                /// <para>The type of the AWS IAM policy. Valid values: aws, local. Returned only for AWS cloud accounts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aws</para>
@@ -104,7 +119,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string IamPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The JSON document of the RAM policy. This is returned only by the Get API operation.</para>
+                /// <para>The JSON string of the RAM policy document. This is returned only by the Get operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</para>
@@ -114,7 +129,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string RamPolicyDocument { get; set; }
 
                 /// <summary>
-                /// <para>The type of the RAM policy. Valid values: system and custom.</para>
+                /// <para>The type of the RAM policy. Valid values: system, custom.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>custom</para>
@@ -168,7 +183,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for paging in a paged query.</para>
+        /// <para>The maximum number of entries returned per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -178,7 +193,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned in the current call. You can use this token for the next paginated query.</para>
+        /// <para>The pagination token returned in the current call. You can use this token to query the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxexample</para>
@@ -198,7 +213,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

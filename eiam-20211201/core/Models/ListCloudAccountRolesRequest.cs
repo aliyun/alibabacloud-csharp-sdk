@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
-        /// <para>The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The health status of the cloud account role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>healthy</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountRoleHealth { get; set; }
 
         /// <summary>
-        /// <para>The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The prefix of the cloud account role name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod</para>
@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The name of the filter field. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CloudAccountRoleId: the cloud role ID.</description></item>
-            /// <item><description>CloudAccountRoleName: the cloud role name.</description></item>
-            /// <item><description>CloudAccountRoleExternalId: the business identifier of the cloud role.</description></item>
-            /// <item><description>CloudAccountRoleUsageType: the usage type of the cloud role.</description></item>
+            /// <item><description>CloudAccountRoleId: the cloud account role ID.</description></item>
+            /// <item><description>CloudAccountRoleName: the cloud account role name.</description></item>
+            /// <item><description>CloudAccountRoleExternalId: the business identifier of the cloud account role.</description></item>
+            /// <item><description>CloudAccountRoleUsageType: the usage type of the cloud account role.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -84,11 +84,11 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page.</para>
+        /// <para>The maximum number of entries per page.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, the default value is 20.</para>
+        /// <item><description><para>Default value: 20.</para>
         /// </description></item>
-        /// <item><description><para>The maximum value is 100.</para>
+        /// <item><description><para>Maximum value: 100.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the starting position of the next page.</para>
+        /// <para>The token used to mark the starting position of the next page.</para>
         /// <list type="bullet">
         /// <item><description>If you do not specify this parameter, the query starts from the first page by default.</description></item>
         /// </list>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The status of the cloud account role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>

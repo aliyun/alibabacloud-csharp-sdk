@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate CloudPermissionTemplate { get; set; }
         public class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate : TeaModel {
             /// <summary>
-            /// <para>Specifies whether users are allowed to apply for the permission template.</para>
+            /// <para>Specifies whether users are allowed to apply.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.</para>
+            /// <para>The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApprovalExemptStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cloud account.</para>
+            /// <para>The ID of the cloud account to which the template belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca_01kq1us6frlbo3rr8m216vj3bkak2</para>
@@ -114,11 +114,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CreatorName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the creator. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>idaas_admin: Created by an administrator.</description></item>
-                /// <item><description>idaas_user: Created by a user.</description></item>
-                /// </list>
+                /// <para>The type of the creator. Valid values: idaas_admin and idaas_user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>idaas_user</para>
@@ -147,7 +143,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult CloudPermissionTemplateInitResult { get; set; }
             public class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when the initialization fails.</para>
+                /// <para>The error code returned when initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CloudPermissionTemplate.AsyncInitError</para>
@@ -157,7 +153,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the initialization fails.</para>
+                /// <para>The error message returned when initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>server error</para>
@@ -302,7 +298,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityType { get; set; }
 
             /// <summary>
-            /// <para>The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.</para>
+            /// <para>The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>43200</para>
@@ -322,7 +318,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</para>
+            /// <para>The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>

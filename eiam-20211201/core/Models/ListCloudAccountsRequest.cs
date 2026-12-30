@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class ListCloudAccountsRequest : TeaModel {
         /// <summary>
-        /// <para>The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The health status of the cloud account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>healthy</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountHealth { get; set; }
 
         /// <summary>
-        /// <para>The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The prefix of the cloud account name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of values for the filter field.</para>
+            /// <para>The values of the filter field.</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -74,8 +74,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         /// <summary>
         /// <para>The maximum number of entries per page.</para>
         /// <list type="bullet">
-        /// <item><description>If this parameter is not specified, the default value is 20.</description></item>
-        /// <item><description>The maximum value is 100.</description></item>
+        /// <item><description><para>If this parameter is not specified, the default value is 20.</para>
+        /// </description></item>
+        /// <item><description><para>The maximum value is 100.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,7 +90,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         /// <summary>
         /// <para>The token that specifies the starting position of the next page.</para>
         /// <list type="bullet">
-        /// <item><description>If this parameter is not specified, the query starts from the first page by default.</description></item>
+        /// <item><description>If this parameter is not specified, the query starts from the first page.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,7 +101,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</para>
+        /// <para>The privilege status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>

@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The health status of the cloud account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>healthy: healthy</description></item>
-            /// <item><description>unhealthy: unhealthy</description></item>
-            /// <item><description>unknown: unknown</description></item>
+            /// <item><description>healthy: Healthy</description></item>
+            /// <item><description>unhealthy: Unhealthy</description></item>
+            /// <item><description>unknown: Unknown</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult CloudAccountHealthCheckResult { get; set; }
             public class ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult : TeaModel {
                 /// <summary>
-                /// <para>The error cause. This field is returned only when the health check status is unhealthy.</para>
+                /// <para>The error reason. This field returns a value when the health check status is unhealthy.</para>
                 /// </summary>
                 [NameInMap("ErrorReason")]
                 [Validation(Required=false)]
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 }
 
                 /// <summary>
-                /// <para>The time of the last health check. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The last check time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1649830226000</para>
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <summary>
                 /// <para>The health check result of the cloud account. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>success: success</description></item>
-                /// <item><description>failed: failed</description></item>
+                /// <item><description>success: Success</description></item>
+                /// <item><description>failed: Failure</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The ID of the cloud account.</para>
+            /// <para>The cloud account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca_01kmegjc11qa1txxxxx</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountId { get; set; }
 
             /// <summary>
-            /// <para>The name of the cloud account.</para>
+            /// <para>The cloud account name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_accout_xxxx</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountName { get; set; }
 
             /// <summary>
-            /// <para>The name of the identity provider.</para>
+            /// <para>The identity provider name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>idaas-eiam-oidc-provider</para>
@@ -134,10 +134,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountProviderName { get; set; }
 
             /// <summary>
-            /// <para>The site of the cloud account. Valid values:</para>
+            /// <para>The cloud account site. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>china_mainland: the Chinese mainland</description></item>
-            /// <item><description>global: global</description></item>
+            /// <item><description>china_mainland: The Chinese mainland</description></item>
+            /// <item><description>global: Global</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -148,9 +148,9 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountSite { get; set; }
 
             /// <summary>
-            /// <para>The type of the cloud account. Valid values:</para>
+            /// <para>The cloud account type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>alibaba_cloud: Alibaba Cloud.</description></item>
+            /// <item><description>alibaba_cloud: Alibaba Cloud</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the cloud account.</para>
+            /// <para>The cloud account description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_accout_description</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The list of IDs of the associated privilege applications.</para>
+            /// <para>The list of associated privilege application IDs.</para>
             /// </summary>
             [NameInMap("PrivilegeApplicationIds")]
             [Validation(Required=false)]
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message of the failure.</para>
+                /// <para>The failure message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test message</para>
@@ -227,14 +227,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The hosting status of the cloud account. Default value: hosting_unmanaged. Valid values:</para>
+            /// <para>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</description></item>
-            /// <item><description>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before it enters the final state.</description></item>
-            /// <item><description>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the relevant permission templates and hosting bindings have taken effect.</description></item>
+            /// <item><description>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.</description></item>
+            /// <item><description>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</description></item>
             /// <item><description>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</description></item>
-            /// <item><description>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before it enters the final state.</description></item>
-            /// <item><description>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.</description></item>
+            /// <item><description>hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.</description></item>
+            /// <item><description>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -245,10 +245,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PrivilegeHostingState { get; set; }
 
             /// <summary>
-            /// <para>The status of the privilege switch. Valid values:</para>
+            /// <para>The privilege switch status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: Enabled. The resource is in effect and can be used normally.</description></item>
-            /// <item><description>disabled: Disabled. The resource is deactivated and no longer takes effect. You can re-enable it to restore the resource.</description></item>
+            /// <item><description>enabled: Enabled. The resource is in the active state and can be used normally.</description></item>
+            /// <item><description>disabled: Disabled. The resource is in the stopped state and no longer takes effect. You can re-enable it to restore the resource.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -268,10 +268,49 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             [Validation(Required=false)]
             public long? UpdateTime { get; set; }
 
+            /// <summary>
+            /// <para>The user SSO operation error.</para>
+            /// </summary>
+            [NameInMap("UserSsoError")]
+            [Validation(Required=false)]
+            public ListCloudAccountsResponseBodyCloudAccountsUserSsoError UserSsoError { get; set; }
+            public class ListCloudAccountsResponseBodyCloudAccountsUserSsoError : TeaModel {
+                /// <summary>
+                /// <para>The error code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>UserSso.PrepareFailed</para>
+                /// </summary>
+                [NameInMap("Code")]
+                [Validation(Required=false)]
+                public string Code { get; set; }
+
+                /// <summary>
+                /// <para>The error reason.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Failed to prepare the user SSO application. Retry preparation.</para>
+                /// </summary>
+                [NameInMap("Message")]
+                [Validation(Required=false)]
+                public string Message { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The user SSO accessed state.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>prepare_failed</para>
+            /// </summary>
+            [NameInMap("UserSsoStatus")]
+            [Validation(Required=false)]
+            public string UserSsoStatus { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The number of entries per page in paging.</para>
+        /// <para>The number of entries to return per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -281,7 +320,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token returned for the next query.</para>
+        /// <para>The pagination token returned by the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxexample</para>
@@ -301,7 +340,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total number of items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

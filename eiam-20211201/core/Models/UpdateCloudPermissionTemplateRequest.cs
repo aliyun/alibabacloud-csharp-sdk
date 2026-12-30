@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class UpdateCloudPermissionTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether users are allowed to apply for the permission template.</para>
+        /// <para>Specifies whether users can apply for the permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ScopeType { get; set; }
 
             /// <summary>
-            /// <para>The list of user IDs.</para>
+            /// <para>The list of account IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</para>
+        /// <para>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this switch enabled. Disabling this switch does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>disabled</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string ApprovalExemptStatus { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure idempotence.</para>
+        /// <para>The idempotency token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-example</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<UpdateCloudPermissionTemplateRequestCloudAccountResources> CloudAccountResources { get; set; }
         public class UpdateCloudPermissionTemplateRequestCloudAccountResources : TeaModel {
             /// <summary>
-            /// <para>The ID of the cloud account resource.</para>
+            /// <para>The cloud account resource ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>car_01lap4os3aaerckla05vftnsl8edo</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The ID of the permission template.</para>
+        /// <para>The permission template ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</para>
+        /// <para>For human users: the maximum session duration of the role. For machine users: the maximum validity period of the Security Token Service (STS) token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>43200</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public int? RoleMaxSessionDurationSeconds { get; set; }
 
         /// <summary>
-        /// <para>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</para>
+        /// <para>The default validity period of the STS token for machine users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7200</para>

@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The health status of the cloud account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>healthy: Healthy.</description></item>
-            /// <item><description>unhealthy: Unhealthy.</description></item>
-            /// <item><description>unknown: Unknown.</description></item>
+            /// <item><description>healthy: Healthy</description></item>
+            /// <item><description>unhealthy: Unhealthy</description></item>
+            /// <item><description>unknown: Unknown</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult CloudAccountHealthCheckResult { get; set; }
             public class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult : TeaModel {
                 /// <summary>
-                /// <para>The error cause. This field returns a value when the health check status is unhealthy.</para>
+                /// <para>The error reason. This field returns a value when the health check status is unhealthy.</para>
                 /// </summary>
                 [NameInMap("ErrorReason")]
                 [Validation(Required=false)]
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <summary>
                 /// <para>The health check result of the cloud account. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>success: Succeeded.</description></item>
-                /// <item><description>failed: Failed.</description></item>
+                /// <item><description>success: Success</description></item>
+                /// <item><description>failed: Failed</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -201,8 +201,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The cloud account site. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>china_mainland: The Chinese mainland.</description></item>
-            /// <item><description>global: Global.</description></item>
+            /// <item><description>china_mainland: The Chinese mainland</description></item>
+            /// <item><description>global: Global</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The cloud account type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>alibaba_cloud: Alibaba Cloud.</description></item>
+            /// <item><description>alibaba_cloud: Alibaba Cloud</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the cloud account.</para>
+            /// <para>The cloud account description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_accout_description</para>
@@ -295,11 +295,11 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <para>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</description></item>
-            /// <item><description>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.</description></item>
+            /// <item><description>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.</description></item>
             /// <item><description>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</description></item>
             /// <item><description>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</description></item>
-            /// <item><description>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.</description></item>
-            /// <item><description>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</description></item>
+            /// <item><description>hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.</description></item>
+            /// <item><description>hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -312,8 +312,8 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The privilege switch status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: Enabled. The resource is in the effective state and can be used normally.</description></item>
-            /// <item><description>disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.</description></item>
+            /// <item><description>enabled: Enabled. The resource is in an active state and can be used normally.</description></item>
+            /// <item><description>disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -332,6 +332,45 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             [NameInMap("UpdateTime")]
             [Validation(Required=false)]
             public long? UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>The user SSO operation error.</para>
+            /// </summary>
+            [NameInMap("UserSsoError")]
+            [Validation(Required=false)]
+            public GetCloudAccountResponseBodyCloudAccountUserSsoError UserSsoError { get; set; }
+            public class GetCloudAccountResponseBodyCloudAccountUserSsoError : TeaModel {
+                /// <summary>
+                /// <para>The error code.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>UserSso.PrepareFailed</para>
+                /// </summary>
+                [NameInMap("Code")]
+                [Validation(Required=false)]
+                public string Code { get; set; }
+
+                /// <summary>
+                /// <para>The error cause.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Failed to prepare the user SSO application. Retry preparation.</para>
+                /// </summary>
+                [NameInMap("Message")]
+                [Validation(Required=false)]
+                public string Message { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>prepare_failed</para>
+            /// </summary>
+            [NameInMap("UserSsoStatus")]
+            [Validation(Required=false)]
+            public string UserSsoStatus { get; set; }
 
         }
 

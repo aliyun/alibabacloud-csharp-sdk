@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class CreateCloudPermissionTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether users are allowed to apply for the permission template. Default value: true.</para>
+        /// <para>Specifies whether to allow users to apply for the permission template. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public List<string> OrganizationalUnitIds { get; set; }
 
             /// <summary>
-            /// <para>The type of the applicable scope. Valid values: global and custom.</para>
+            /// <para>The type of the application scope. Valid values: global and custom.</para>
             /// 
             /// <b>Example:</b>
             /// <para>global</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ScopeType { get; set; }
 
             /// <summary>
-            /// <para>The list of user IDs.</para>
+            /// <para>The list of account IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</para>
+        /// <para>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this parameter is set to enabled, confirmed high-risk policies are rejected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>disabled</para>
@@ -161,7 +161,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.</para>
+        /// <para>The permission entity type. A value of cloud_account_role indicates a cloud role, and a value of cloud_account_user_group indicates a RAM user group. Default value: cloud_account_role.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cloud_account_user_group</para>
+        /// </summary>
+        [NameInMap("PermissionEntityType")]
+        [Validation(Required=false)]
+        public string PermissionEntityType { get; set; }
+
+        /// <summary>
+        /// <para>This parameter is ignored for user group templates. Unit: seconds. For human roles, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine roles, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200 for human roles and 43200 for machine roles.</para>
         /// 
         /// <b>Example:</b>
         /// <para>43200</para>
@@ -171,7 +181,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public int? RoleMaxSessionDurationSeconds { get; set; }
 
         /// <summary>
-        /// <para>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</para>
+        /// <para>This parameter is ignored for user group templates. Unit: seconds. This parameter applies only to machine templates and cannot be greater than the maximum session duration of the role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7200</para>

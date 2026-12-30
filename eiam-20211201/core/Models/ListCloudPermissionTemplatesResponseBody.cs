@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates> CloudPermissionTemplates { get; set; }
         public class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates : TeaModel {
             /// <summary>
-            /// <para>Specifies whether users are allowed to apply for the template.</para>
+            /// <para>Specifies whether users are allowed to apply for the permission template.</para>
             /// </summary>
             [NameInMap("AllowRequest")]
             [Validation(Required=false)]
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope ApplicableScope { get; set; }
             public class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope : TeaModel {
                 /// <summary>
-                /// <para>The list of specified group IDs. This parameter has a value when ScopeType is set to custom.</para>
+                /// <para>The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("GroupIds")]
                 [Validation(Required=false)]
                 public List<string> GroupIds { get; set; }
 
                 /// <summary>
-                /// <para>The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.</para>
+                /// <para>The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("OrganizationalUnitIds")]
                 [Validation(Required=false)]
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ScopeType { get; set; }
 
                 /// <summary>
-                /// <para>The list of specified user IDs. This parameter has a value when ScopeType is set to custom.</para>
+                /// <para>The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</para>
+            /// <para>Specifies whether the template is exempt from approval.</para>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string ApprovalExemptStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the associated cloud account.</para>
+            /// <para>The ID of the cloud account to which the template belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca_01kmegjc11qa1txxxxx</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <para>The name of the creator.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>John Doe</para>
+                /// <para>Zhang San</para>
                 /// </summary>
                 [NameInMap("CreatorName")]
                 [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult CloudPermissionTemplateInitResult { get; set; }
             public class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult : TeaModel {
                 /// <summary>
-                /// <para>The error code returned when initialization fails.</para>
+                /// <para>The error code returned when the initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CloudPermissionTemplate.AsyncInitError</para>
@@ -150,10 +150,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when initialization fails.</para>
+                /// <para>The error message returned when the initialization fails.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Failed to initialize the permission template. Try again later</para>
+                /// <para>The permission template initialization failed. Try again later</para>
                 /// </summary>
                 [NameInMap("ErrorMessage")]
                 [Validation(Required=false)]
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.</para>
+            /// <para>The ID of the application that owns the exclusive template. This parameter is empty for shared templates.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_01kexamplexxxx</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityId { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission entity. Fixed value: cloud_account_role.</para>
+            /// <para>The type of the permission entity. Valid value: cloud_account_role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_account_role</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityType { get; set; }
 
             /// <summary>
-            /// <para>The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.</para>
+            /// <para>The maximum session duration of the role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>43200</para>
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</para>
+            /// <para>The default validity duration of the Security Token Service (STS) token for applications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned by the current call for the next paged query.</para>
+        /// <para>The pagination token returned by the current call. Use this token to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NTxxxexample</para>
