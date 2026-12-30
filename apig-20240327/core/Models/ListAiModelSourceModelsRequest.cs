@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ModelSourceId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.</para>
+        /// <para>The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>

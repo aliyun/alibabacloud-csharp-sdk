@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The model card information returned after the model card is created.</para>
+        /// <para>The model card information returned upon successful creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;modelCardId&quot;:&quot;mc-8c13d2b4f8a1&quot;,&quot;gatewayId&quot;:&quot;gw-8c13d2b4f8a1&quot;,&quot;modelProvider&quot;:&quot;qwen&quot;,&quot;modelName&quot;:&quot;qwen-plus&quot;,&quot;source&quot;:&quot;user&quot;,&quot;credit&quot;:{&quot;type&quot;:&quot;fixed&quot;,&quot;inputCost&quot;:1.5,&quot;outputCost&quot;:3,&quot;cacheCost&quot;:0.5},&quot;features&quot;:{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true},&quot;meta&quot;:{&quot;maxInputTokens&quot;:131072,&quot;maxOutputTokens&quot;:8192,&quot;maxTokens&quot;:131072,&quot;supportedInputModalities&quot;:[&quot;text&quot;,&quot;image&quot;],&quot;supportedOutputModalities&quot;:[&quot;text&quot;]},&quot;availablePaths&quot;:[{&quot;path&quot;:&quot;/v1/chat/completions&quot;,&quot;type&quot;:&quot;OpenAICompatible&quot;}],&quot;updateTime&quot;:&quot;2026-07-14 18:30:00&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public CreateAiModelCardResponseBodyData Data { get; set; }
         public class CreateAiModelCardResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of call paths supported by the model.</para>
+            /// <para>The list of invocation paths supported by the model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;path&quot;:&quot;/v1/chat/completions&quot;,&quot;type&quot;:&quot;OpenAICompatible&quot;}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateAiModelCardResponseBodyDataAvailablePaths> AvailablePaths { get; set; }
             public class CreateAiModelCardResponseBodyDataAvailablePaths : TeaModel {
                 /// <summary>
-                /// <para>The model call path.</para>
+                /// <para>The model invocation path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>/v1/chat/completions</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public CreateAiModelCardResponseBodyDataCredit Credit { get; set; }
             public class CreateAiModelCardResponseBodyDataCredit : TeaModel {
                 /// <summary>
-                /// <para>The cost of cache hit tokens, in Credits per million tokens.</para>
+                /// <para>The cache hit token cost, in Credits per million tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? CacheCost { get; set; }
 
                 /// <summary>
-                /// <para>The cost of input tokens, in Credits per million tokens.</para>
+                /// <para>The input token cost, in Credits per million tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.5</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? InputCost { get; set; }
 
                 /// <summary>
-                /// <para>The cost of output tokens, in Credits per million tokens.</para>
+                /// <para>The output token cost, in Credits per million tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? OutputCost { get; set; }
 
                 /// <summary>
-                /// <para>The billing type. Currently, fixed is returned.</para>
+                /// <para>The billing type. The current value is fixed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>fixed</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The model capability switches.</para>
+            /// <para>The model feature switches.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true}</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Dictionary<string, object> Features { get; set; }
 
             /// <summary>
-            /// <para>The AI gateway instance ID to which the model card belongs.</para>
+            /// <para>The instance ID of the AI gateway to which the model card belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gw-8c13d2b4f8a1</para>
@@ -174,6 +174,62 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? MaxTokens { get; set; }
 
                 /// <summary>
+                /// <para>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</para>
+                /// </summary>
+                [NameInMap("mediaMetering")]
+                [Validation(Required=false)]
+                public CreateAiModelCardResponseBodyDataMetaMediaMetering MediaMetering { get; set; }
+                public class CreateAiModelCardResponseBodyDataMetaMediaMetering : TeaModel {
+                    /// <summary>
+                    /// <para>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;pages&quot;:&quot;页数&quot;}</para>
+                    /// </summary>
+                    [NameInMap("labels")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, string> Labels { get; set; }
+
+                    /// <summary>
+                    /// <para>The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</para>
+                    /// </summary>
+                    [NameInMap("program")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, object> Program { get; set; }
+
+                    /// <summary>
+                    /// <para>The custom pricing tiers. Omit this parameter if no tiers are defined.</para>
+                    /// </summary>
+                    [NameInMap("tiers")]
+                    [Validation(Required=false)]
+                    public List<string> Tiers { get; set; }
+
+                    /// <summary>
+                    /// <para>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;pages&quot;:&quot;页&quot;}</para>
+                    /// </summary>
+                    [NameInMap("units")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, string> Units { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>wan2.7-image-pro</para>
+                /// </summary>
+                [NameInMap("mediaTemplate")]
+                [Validation(Required=false)]
+                public string MediaTemplate { get; set; }
+
+                /// <summary>
                 /// <para>The list of input modalities supported by the model.</para>
                 /// 
                 /// <b>Example:</b>
@@ -193,10 +249,20 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 [Validation(Required=false)]
                 public List<string> SupportedOutputModalities { get; set; }
 
+                /// <summary>
+                /// <para>The itemized unit prices. The key is the metric name or &quot;metric name:tier&quot;, and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;output_images&quot;:500000}</para>
+                /// </summary>
+                [NameInMap("usageWeights")]
+                [Validation(Required=false)]
+                public Dictionary<string, long?> UsageWeights { get; set; }
+
             }
 
             /// <summary>
-            /// <para>The ID of the model card.</para>
+            /// <para>The model card ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mc-8c13d2b4f8a1</para>
@@ -206,7 +272,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelCardId { get; set; }
 
             /// <summary>
-            /// <para>The name of the model.</para>
+            /// <para>The model name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-plus</para>
@@ -226,7 +292,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelProvider { get; set; }
 
             /// <summary>
-            /// <para>The source of the model card. Currently, user is returned.</para>
+            /// <para>The source of the model card. The current value is user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>

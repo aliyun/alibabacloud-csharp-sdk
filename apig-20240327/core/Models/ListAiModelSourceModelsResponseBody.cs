@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListAiModelSourceModelsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.</para>
+        /// <para>The response status code. A value of Ok indicates success, and a specific business error code indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result returned by the operation on models in the source.</para>
+        /// <para>The business result returned for operations on models in a source.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths> AvailablePaths { get; set; }
                 public class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths : TeaModel {
                     /// <summary>
-                    /// <para>The conversion path. Set this value to /v1/chat/completions only when converting new Messages.</para>
+                    /// <para>Specify /v1/chat/completions only when converting to the new Messages format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/v1/chat/completions</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The full name used to call the model, in the format of Valid call name prefix of the model source/Model name. If the model source uses the default prefix, the prefix is the provider identifier.</para>
+                /// <para>The full name used when calling this model, in the format of Valid call name prefix of the model source/Model name. When the model source uses the default prefix, the prefix is the provider identifier.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen-prod/qwen-plus</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.</para>
+                /// <para>The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed call method.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -199,6 +199,62 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public long? MaxTokens { get; set; }
 
                     /// <summary>
+                    /// <para>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</para>
+                    /// </summary>
+                    [NameInMap("mediaMetering")]
+                    [Validation(Required=false)]
+                    public ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering MediaMetering { get; set; }
+                    public class ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering : TeaModel {
+                        /// <summary>
+                        /// <para>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>{&quot;pages&quot;:&quot;页数&quot;}</para>
+                        /// </summary>
+                        [NameInMap("labels")]
+                        [Validation(Required=false)]
+                        public Dictionary<string, string> Labels { get; set; }
+
+                        /// <summary>
+                        /// <para>Submit a JSON object and retain the original field names and nested structure of the rule. strategy specifies the pre-occupation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed pre-occupation uses fixed_micros, in microcredits.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</para>
+                        /// </summary>
+                        [NameInMap("program")]
+                        [Validation(Required=false)]
+                        public Dictionary<string, object> Program { get; set; }
+
+                        /// <summary>
+                        /// <para>The custom pricing tiers. Omit this parameter if no tiers are defined.</para>
+                        /// </summary>
+                        [NameInMap("tiers")]
+                        [Validation(Required=false)]
+                        public List<string> Tiers { get; set; }
+
+                        /// <summary>
+                        /// <para>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>{&quot;pages&quot;:&quot;页&quot;}</para>
+                        /// </summary>
+                        [NameInMap("units")]
+                        [Validation(Required=false)]
+                        public Dictionary<string, string> Units { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The standard model name of the same provider reused by out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>wan2.7-image-pro</para>
+                    /// </summary>
+                    [NameInMap("mediaTemplate")]
+                    [Validation(Required=false)]
+                    public string MediaTemplate { get; set; }
+
+                    /// <summary>
                     /// <para>The input modalities supported by the model.</para>
                     /// </summary>
                     [NameInMap("supportedInputModalities")]
@@ -212,10 +268,20 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     [Validation(Required=false)]
                     public List<string> SupportedOutputModalities { get; set; }
 
+                    /// <summary>
+                    /// <para>The itemized unit prices. The key is the metric name or Metric name:Tier, and the value is an integer from 0 to 1000000000000, in microcredits.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;output_images&quot;:500000}</para>
+                    /// </summary>
+                    [NameInMap("usageWeights")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, long?> UsageWeights { get; set; }
+
                 }
 
                 /// <summary>
-                /// <para>The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.</para>
+                /// <para>The model identifier. For standard models, the source model card ID is used. For logical model entries, the vm- prefix is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>msc-d00000000000000000000</para>
@@ -265,7 +331,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ModelSourceName { get; set; }
 
                 /// <summary>
-                /// <para>The current version of the model source to which the model belongs.</para>
+                /// <para>The current version of the associated model source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -275,7 +341,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? ModelSourceVersion { get; set; }
 
                 /// <summary>
-                /// <para>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.</para>
+                /// <para>The synchronization status of the model pricing configuration. Pending indicates that the current version is not yet synchronized, and Ready indicates that it is synchronized.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Ready</para>
@@ -295,7 +361,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ServiceId { get; set; }
 
                 /// <summary>
-                /// <para>The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.</para>
+                /// <para>The source of the model asset. user indicates a user model, and builtin indicates a system built-in model.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -337,7 +403,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token returned from the previous page. Do not specify this parameter when you query the first page.</para>
+            /// <para>The pagination token returned from the previous page. Do not specify this parameter when querying the first page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ==</para>

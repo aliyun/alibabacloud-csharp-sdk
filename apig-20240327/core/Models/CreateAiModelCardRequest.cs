@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateAiModelCardRequest : TeaModel {
         /// <summary>
-        /// <para>The list of API call paths supported by the model. Each item must include both path and type.</para>
+        /// <para>The list of API paths supported by the model. Each item must include both path and type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;path&quot;:&quot;/v1/chat/completions&quot;,&quot;type&quot;:&quot;OpenAICompatible&quot;}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<CreateAiModelCardRequestAvailablePaths> AvailablePaths { get; set; }
         public class CreateAiModelCardRequestAvailablePaths : TeaModel {
             /// <summary>
-            /// <para>The path. The model call path, which is up to 2,048 characters in length.</para>
+            /// <para>The path. The model invocation path, which is up to 2,048 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/v1/chat/completions</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value must be a Boolean value.</para>
+        /// <para>The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value is a Boolean value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true,&quot;promptCaching&quot;:false}</para>
@@ -155,6 +155,62 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? MaxTokens { get; set; }
 
             /// <summary>
+            /// <para>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</para>
+            /// </summary>
+            [NameInMap("mediaMetering")]
+            [Validation(Required=false)]
+            public CreateAiModelCardRequestMetaMediaMetering MediaMetering { get; set; }
+            public class CreateAiModelCardRequestMetaMediaMetering : TeaModel {
+                /// <summary>
+                /// <para>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;pages&quot;:&quot;页数&quot;}</para>
+                /// </summary>
+                [NameInMap("labels")]
+                [Validation(Required=false)]
+                public Dictionary<string, string> Labels { get; set; }
+
+                /// <summary>
+                /// <para>The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</para>
+                /// </summary>
+                [NameInMap("program")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> Program { get; set; }
+
+                /// <summary>
+                /// <para>The custom pricing tiers. Omit this parameter if no tiers are defined.</para>
+                /// </summary>
+                [NameInMap("tiers")]
+                [Validation(Required=false)]
+                public List<string> Tiers { get; set; }
+
+                /// <summary>
+                /// <para>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;pages&quot;:&quot;页&quot;}</para>
+                /// </summary>
+                [NameInMap("units")]
+                [Validation(Required=false)]
+                public Dictionary<string, string> Units { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>wan2.7-image-pro</para>
+            /// </summary>
+            [NameInMap("mediaTemplate")]
+            [Validation(Required=false)]
+            public string MediaTemplate { get; set; }
+
+            /// <summary>
             /// <para>The list of input modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.</para>
             /// 
             /// <b>Example:</b>
@@ -174,10 +230,20 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             [Validation(Required=false)]
             public List<string> SupportedOutputModalities { get; set; }
 
+            /// <summary>
+            /// <para>The itemized unit prices. The key is the metric name or &quot;metric name:tier&quot;, and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;output_images&quot;:500000}</para>
+            /// </summary>
+            [NameInMap("usageWeights")]
+            [Validation(Required=false)]
+            public Dictionary<string, long?> UsageWeights { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The name of the model. The model name must be unique within the same AI gateway instance and the same model provider, and be up to 256 characters in length.</para>
+        /// <para>The model name. The model name must be unique within the same AI gateway instance and model provider, and be up to 256 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

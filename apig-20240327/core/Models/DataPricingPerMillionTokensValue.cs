@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class DataPricingPerMillionTokensValue : TeaModel {
         /// <summary>
-        /// <para>The input tokens with a cache miss.</para>
+        /// <para>The input (cache miss).</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public double? Output { get; set; }
 
         /// <summary>
-        /// <para>The input tokens with a cache hit.</para>
+        /// <para>The input (cache hit).</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.5</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetGatewayQuotaRuleSubjectUsageResponseBodyData Data { get; set; }
         public class GetGatewayQuotaRuleSubjectUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total cached token consumption.</para>
+            /// <para>The total consumption of cached tokens.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? CachedAmount { get; set; }
 
             /// <summary>
-            /// <para>The exact total cached consumption. Decimals are supported in credit scenarios.</para>
+            /// <para>The exact total consumption of cached tokens. Decimals are supported in credit scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20.5</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? CachedAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>The pagination of consumption details.</para>
+            /// <para>The pagination of usage details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;totalSize&quot;:100}</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public List<GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems> Items { get; set; }
                 public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems : TeaModel {
                     /// <summary>
-                    /// <para>The cached token consumption.</para>
+                    /// <para>The consumption of cached tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public long? CachedAmount { get; set; }
 
                     /// <summary>
-                    /// <para>The exact cached consumption. Decimals are supported in credit scenarios.</para>
+                    /// <para>The exact consumption of cached tokens. Decimals are supported in credit scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10.5</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Consumer { get; set; }
 
                     /// <summary>
-                    /// <para>The input token consumption.</para>
+                    /// <para>The consumption of input tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>120</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public long? InputAmount { get; set; }
 
                     /// <summary>
-                    /// <para>The exact input consumption. Decimals are supported in credit scenarios.</para>
+                    /// <para>The exact consumption of input tokens. Decimals are supported in credit scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>120.5</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Model { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the model card that is actually executed.</para>
+                    /// <para>The ID of the executed model card.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>msc-d00000000000000000000</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelSourceName { get; set; }
 
                     /// <summary>
-                    /// <para>The output token consumption.</para>
+                    /// <para>The consumption of output tokens.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public long? OutputAmount { get; set; }
 
                     /// <summary>
-                    /// <para>The exact output consumption. Decimals are supported in credit scenarios.</para>
+                    /// <para>The exact consumption of output tokens. Decimals are supported in credit scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80.5</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string RequestId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the service that is actually executed.</para>
+                    /// <para>The ID of the executed service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>svc-d00000000000000000000</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ServiceId { get; set; }
 
                     /// <summary>
-                    /// <para>The consumption or request time in the YYYY-MM-DD format.</para>
+                    /// <para>The consumption or request time in YYYY-MM-DD format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-06-05</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public int? PageNumber { get; set; }
 
                 /// <summary>
-                /// <para>The number of entries per page.</para>
+                /// <para>The current page size.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The total input token consumption.</para>
+            /// <para>The total consumption of input tokens.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? InputAmount { get; set; }
 
             /// <summary>
-            /// <para>The exact total input consumption. Decimals are supported in credit scenarios.</para>
+            /// <para>The exact total consumption of input tokens. Decimals are supported in credit scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300.5</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? InputAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>The total output token consumption.</para>
+            /// <para>The total consumption of output tokens.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? OutputAmount { get; set; }
 
             /// <summary>
-            /// <para>The exact total output consumption. Decimals are supported in credit scenarios.</para>
+            /// <para>The exact total consumption of output tokens. Decimals are supported in credit scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>180.5</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public double? OutputAmountDecimal { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the limit is exceeded.</para>
+            /// <para>Indicates whether the limit is exceeded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit PeriodCredit { get; set; }
             public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit : TeaModel {
                 /// <summary>
-                /// <para>The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.</para>
+                /// <para>The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when it cannot be confirmed. A missing value does not indicate 0.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11.6</para>
@@ -390,14 +390,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? CanRecharge { get; set; }
 
                 /// <summary>
-                /// <para>The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.</para>
+                /// <para>The configuration and usage of the top-up package for the current period. This field is not returned when there is no active package.</para>
                 /// </summary>
-                [NameInMap("package")]
+                [NameInMap("packageBalance")]
                 [Validation(Required=false)]
-                public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage Package { get; set; }
-                public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage : TeaModel {
+                public GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance PackageBalance { get; set; }
+                public class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance : TeaModel {
                     /// <summary>
-                    /// <para>The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.</para>
+                    /// <para>The cumulative configured quota of the top-up package that has been accepted, which may include top-ups that have not yet been confirmed and delivered.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>70</para>
@@ -417,7 +417,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Overage { get; set; }
 
                     /// <summary>
-                    /// <para>The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.</para>
+                    /// <para>The confirmed and delivered quota of the top-up package, in credits. When a renewal top-up is pending confirmation, the previously confirmed quota is still displayed. This field may not be returned if the initial top-up or reset has not been confirmed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -437,7 +437,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Remaining { get; set; }
 
                     /// <summary>
-                    /// <para>The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.</para>
+                    /// <para>The start time of the top-up package. It is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged during renewal top-ups, and is updated to the reset time when the period is reset and switched.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1797314400</para>
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public long? StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).</para>
+                    /// <para>The delivery status of the top-up package configuration. Pending indicates to be delivered, Unknown indicates the result is to be verified, and Effective indicates confirmed and delivered.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Pending</para>
@@ -469,7 +469,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.</para>
+                /// <para>Indicates whether the current top-up package has an accepted but unconfirmed top-up operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -489,7 +489,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string PeriodType { get; set; }
 
                 /// <summary>
-                /// <para>The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.</para>
+                /// <para>The verification value that identifies the current binding and metering period. Pass this value as is in the top-up request to lock the top-up target.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>opaque-window-context</para>
@@ -509,7 +509,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Timezone { get; set; }
 
                 /// <summary>
-                /// <para>The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.</para>
+                /// <para>The total amount of credits actually consumed in the current period, including the usage covered by the base quota and the top-up package, as well as the overage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>88.4</para>
@@ -529,7 +529,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string UsageStatus { get; set; }
 
                 /// <summary>
-                /// <para>The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.</para>
+                /// <para>The window alignment method. Valid values: calendar (natural period), epoch (custom period).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>calendar</para>
@@ -539,7 +539,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string WindowAlignment { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.</para>
+                /// <para>The end time of the metering period. It is a UNIX timestamp in seconds. The top-up package expires at this time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1797350400</para>
@@ -549,7 +549,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? WindowEnd { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the metering period. The value is a UNIX timestamp in seconds.</para>
+                /// <para>The start time of the metering period. It is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1797264000</para>
@@ -561,7 +561,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The quota dimension. Valid values: token and credit.</para>
+            /// <para>The quota dimension. Valid values: token, credit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>token</para>
@@ -571,7 +571,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string QuotaDimension { get; set; }
 
             /// <summary>
-            /// <para>The subject type. Valid values: consumer and consumer_group.</para>
+            /// <para>The subject type. Valid values: consumer, consumer_group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>consumer_group</para>
