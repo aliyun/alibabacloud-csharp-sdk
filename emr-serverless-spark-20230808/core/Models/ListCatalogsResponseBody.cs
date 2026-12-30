@@ -65,9 +65,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 
             /// <summary>
             /// <para>The extra information.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{&quot;networkName&quot;:&quot;hms&quot;,&quot;metastoreUrl&quot;:&quot;thrift://metastore.example.com:9083&quot;}</para>
             /// </summary>
             [NameInMap("extras")]
             [Validation(Required=false)]

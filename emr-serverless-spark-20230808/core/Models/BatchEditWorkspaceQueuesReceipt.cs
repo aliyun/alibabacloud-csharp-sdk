@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class BatchEditWorkspaceQueuesReceipt : TeaModel {
         /// <summary>
-        /// <para>The target states of these queues are progressively written during the workflow.</para>
+        /// <para>这些队列的目标形态会在工作流里被逐步写下去。</para>
         /// </summary>
         [NameInMap("acceptedQueues")]
         [Validation(Required=false)]
         public List<string> AcceptedQueues { get; set; }
 
         /// <summary>
-        /// <para>The current values are already equal to the target values, so no write operations are required.</para>
+        /// <para>现值已经等于目标值，无需任何写入。</para>
         /// </summary>
         [NameInMap("skippedQueues")]
         [Validation(Required=false)]
         public List<string> SkippedQueues { get; set; }
 
         /// <summary>
-        /// <para>A null value indicates that all queues in this request are already in the target state and no workflow is started (idempotent no-op).</para>
+        /// <para>为 null 表示本次请求的全部队列都已经是目标形态，没有起工作流（幂等 no-op）。</para>
         /// 
         /// <b>Example:</b>
         /// <para>9527</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public long? WorkflowInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>工作空间id。</para>
         /// 
         /// <b>Example:</b>
         /// <para>w-1234abcd</para>

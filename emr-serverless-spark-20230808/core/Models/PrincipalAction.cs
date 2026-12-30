@@ -10,8 +10,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class PrincipalAction : TeaModel {
         /// <summary>
-        /// <para>The action ARN.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>acs:emr::workspaceId:action/create_queue</para>
         /// </summary>
@@ -20,10 +18,8 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string ActionArn { get; set; }
 
         /// <summary>
-        /// <para>The principal ARN.</para>
-        /// 
         /// <b>Example:</b>
-        /// <para>acs:emr::workspaceId:user/23759369154162****</para>
+        /// <para>acs:emr::workspaceId:user/237593691541622267</para>
         /// </summary>
         [NameInMap("principalArn")]
         [Validation(Required=false)]

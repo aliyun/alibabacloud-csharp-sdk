@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class UpdateWorkspaceRequest : TeaModel {
         /// <summary>
-        /// <para>The resource limit for the workspace.</para>
+        /// <para>The resource limit of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5000</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? Gpu { get; set; }
 
         /// <summary>
-        /// <para>The GPU instance type.</para>
+        /// <para>The GPU model.</para>
         /// </summary>
         [NameInMap("gpuSpec")]
         [Validation(Required=false)]
         public List<string> GpuSpec { get; set; }
 
         /// <summary>
-        /// <para>The GPU subscription information.</para>
+        /// <para>The subscription information for GPUs.</para>
         /// </summary>
         [NameInMap("gpuSubscription")]
         [Validation(Required=false)]
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The GPU instance type.</para>
+            /// <para>The GPU model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.gn7i-c8g1.2xlarge</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string PaymentDurationUnit { get; set; }
 
             /// <summary>
-            /// <para>Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</para>
+            /// <para>Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string AutoRenew { get; set; }
 
             /// <summary>
-            /// <para>The auto-renewal period. This parameter is required for the subscription billing method.</para>
+            /// <para>The auto-renewal duration. This parameter is required for the subscription billing method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string AutoRenewPeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The client token for idempotence verification.</para>
+            /// <para>The client token for idempotency verification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-token-asxkxxxxxxx</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string PaymentDurationUnit { get; set; }
 
             /// <summary>
-            /// <para>Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</para>
+            /// <para>Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string PromotionOptionNo { get; set; }
 
             /// <summary>
-            /// <para>The list of running queues to be converted.</para>
+            /// <para>The list of running queues to be switched.</para>
             /// </summary>
             [NameInMap("queue")]
             [Validation(Required=false)]

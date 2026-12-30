@@ -129,9 +129,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 
         /// <summary>
         /// <para>The tags.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</para>
         /// </summary>
         [NameInMap("tags")]
         [Validation(Required=false)]

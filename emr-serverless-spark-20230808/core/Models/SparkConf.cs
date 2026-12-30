@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class SparkConf : TeaModel {
         /// <summary>
-        /// <para>The key of the SparkConf object.</para>
+        /// <para>The Spark Conf configuration key.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The value of the SparkConf object.</para>
+        /// <para>The Spark Conf configuration value.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

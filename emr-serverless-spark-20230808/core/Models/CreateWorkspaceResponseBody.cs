@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class CreateWorkspaceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the operation flow.</para>
+        /// <para>The ID of the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>op-******</para>

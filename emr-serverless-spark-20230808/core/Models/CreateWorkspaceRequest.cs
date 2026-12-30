@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.</para>
+        /// <para>The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// <para>The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.</para>
+        /// <para>The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.</para>
         /// 
         /// <b>Example:</b>
         /// <para>month</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public bool? AutoStartSessionCluster { get; set; }
 
         /// <summary>
-        /// <para>The client token used to ensure the idempotence of the request.</para>
+        /// <para>The client token that is used to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8e6aae2810c8f67229ca70bb31cd****</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string OssBucket { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription period.</para>
+        /// <para>The subscription period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -119,8 +119,8 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PayAsYouGo: pay-as-you-go</description></item>
-        /// <item><description>Pre: subscription</description></item>
+        /// <item><description>PayAsYouGo: pay-as-you-go.</description></item>
+        /// <item><description>Pre: subscription.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string PaymentType { get; set; }
 
         /// <summary>
-        /// <para>Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.</para>
+        /// <para>This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public CreateWorkspaceRequestResourceSpec ResourceSpec { get; set; }
         public class CreateWorkspaceRequestResourceSpec : TeaModel {
             /// <summary>
-            /// <para>The maximum resource limit for the workspace.</para>
+            /// <para>The resource limit of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>

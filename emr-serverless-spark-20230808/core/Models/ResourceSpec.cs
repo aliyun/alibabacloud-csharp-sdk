@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class ResourceSpec : TeaModel {
         /// <summary>
-        /// <para>The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.</para>
+        /// <para>cu 数，目前 1cu = 1c4g。</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -20,8 +20,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? Cu { get; set; }
 
         /// <summary>
-        /// <para>The number of GPUs.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -30,8 +28,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? Gpu { get; set; }
 
         /// <summary>
-        /// <para>The number of GPU machines.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -40,8 +36,6 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public int? GpuMachineNum { get; set; }
 
         /// <summary>
-        /// <para>The instance type ID.</para>
-        /// 
         /// <b>Example:</b>
         /// <para>ecs.gn7i-c32g1.8xlarge</para>
         /// </summary>
@@ -50,7 +44,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string InstanceTypeId { get; set; }
 
         /// <summary>
-        /// <para>The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.</para>
+        /// <para>队列配额的绝对值上限；不传时后端回落到 cu。</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>

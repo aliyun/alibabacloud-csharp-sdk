@@ -1,3 +1,11 @@
+2026-12-30 Version: 2.7.0
+- Support API DeleteWorkspace.
+- Support API GetWorkspaceOperation.
+- Support API ListTagResources.
+- Support API TagResources.
+- Support API UntagResources.
+
+
 2026-12-15 Version: 2.6.4
 - Update API ListRayCluster: add response parameters Body.totalCount.
 

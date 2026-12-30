@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class Configuration : TeaModel {
         /// <summary>
-        /// <para>The name of the configuration file.</para>
+        /// <para>The configuration file name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>common.conf</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string ConfigFileName { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration item.</para>
+        /// <para>The configuration item name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hive.metastore.type</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string ConfigItemKey { get; set; }
 
         /// <summary>
-        /// <para>The value of the configuration item.</para>
+        /// <para>The configuration item value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER_RDS</para>

@@ -134,6 +134,12 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         [Validation(Required=false)]
         public string Creator { get; set; }
 
+        /// <summary>
+        /// <para>The additional metadata, represented as a JSON string.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;extraInfoKey&quot;:&quot;extraInfoValue&quot;}</para>
+        /// </summary>
         [NameInMap("extra")]
         [Validation(Required=false)]
         public string Extra { get; set; }

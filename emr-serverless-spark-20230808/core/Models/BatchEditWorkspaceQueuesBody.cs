@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class BatchEditWorkspaceQueuesBody : TeaModel {
         /// <summary>
-        /// <para>The list of queues to update. Each entry independently specifies the absolute target state of a queue. Queue names must be unique within the same request.</para>
+        /// <para>待编辑的队列列表。每个条目独立表达一个队列的绝对目标形态；同一次请求内队列名不允许重复。</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("queues")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public List<BatchEditQueueSpec> Queues { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>工作空间id。</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
