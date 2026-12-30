@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class UpdateFactTableRequest : TeaModel {
         /// <summary>
-        /// <para>必填，以 JSON 对象传入。至少填写一项要修改的内容，未传的字段保留原值。以下示例会替换全部上游依赖。示例 {&quot;Schedule&quot;:{&quot;UpstreamNodes&quot;:[{&quot;NodeId&quot;:&quot;node_123&quot;}]}}。示例中的 ID、名称和表达式请替换为实际值。</para>
+        /// <para>Required. The command passed as a JSON object. Specify at least one item to be modified. Unspecified fields retain their original values. The following example replaces all upstream dependencies. Example: {&quot;Schedule&quot;:{&quot;UpstreamNodes&quot;:[{&quot;NodeId&quot;:&quot;node_123&quot;}]}}. Replace the IDs, names, and expressions in the example with actual values.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Command")]
@@ -18,14 +18,23 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public UpdateFactTableRequestCommand Command { get; set; }
         public class UpdateFactTableRequestCommand : TeaModel {
             /// <summary>
-            /// <para>选填。省略保留字段，传入时必须是完整非空列表，遗漏的普通字段会被删除。保留系统分区的 ID、名称和类型。非分区和分区字段分别按数组相对顺序从 1 编号。事实表最多一个主键。</para>
+            /// <para>Optional. If omitted, the fields are retained. If specified, it must be a complete and non-empty list. Omitted common fields will be deleted. Retain the ID, name, and type of system partitions. Non-partition and partition fields are numbered starting from 1 based on their relative order in the array. A fact table can have at most one primary key.</para>
             /// </summary>
             [NameInMap("Attributes")]
             [Validation(Required=false)]
             public List<UpdateFactTableRequestCommandAttributes> Attributes { get; set; }
             public class UpdateFactTableRequestCommandAttributes : TeaModel {
                 /// <summary>
-                /// <para>普通字段可选 REF（普通属性，新增默认值）、MEASURE（度量）。事件表和流程表另支持 EVENT_TIME（事件时间）。仅流程表支持 BIZ_PROCESS_BEGIN_TIME（开始时间）和 BIZ_PROCESS_END_TIME（结束时间）。仅快照表支持 SNAP_TIME（快照时间）。保留系统分区时省略此项。主键用 PrimaryKey 标识。</para>
+                /// <para>The attribute type for common fields. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>REF: Common attribute. This is the default value for new fields.</description></item>
+                /// <item><description>MEASURE: Measure.</description></item>
+                /// <item><description>EVENT_TIME: Event time. Supported by event and process tables.</description></item>
+                /// <item><description>BIZ_PROCESS_BEGIN_TIME: Start time. Supported only by process tables.</description></item>
+                /// <item><description>BIZ_PROCESS_END_TIME: End time. Supported only by process tables.</description></item>
+                /// <item><description>SNAP_TIME: Snapshot time. Supported only by snapshot tables.
+                /// Omit this parameter when retaining system partitions. Primary keys are identified by the PrimaryKey parameter.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>REF</para>
@@ -35,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AttributeType { get; set; }
 
                 /// <summary>
-                /// <para>仅流程事实表的 EVENT_TIME 字段使用。新增该类字段时必填，已有字段可沿用原值，传已上线的事件业务活动 ID。其他字段不要传。</para>
+                /// <para>Used only for the EVENT_TIME field of process fact tables. Required when adding such a field. For existing fields, you can retain the original value. Pass the ID of an online event business process. Do not pass this parameter for other fields.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>223386</para>
@@ -45,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? BizProcessId { get; set; }
 
                 /// <summary>
-                /// <para>新增字段必填，传计算引擎支持的数据类型，例如 BIGINT 或 STRING。修改已有字段时可省略，不可更改系统分区字段类型。</para>
+                /// <para>Required for new fields. The data type supported by the computing engine, such as BIGINT or STRING. Can be omitted when modifying existing fields. You cannot change the data type of system partition fields.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>BIGINT</para>
@@ -55,14 +64,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DataType { get; set; }
 
                 /// <summary>
-                /// <para>本字段读取的来源字段清单。每项对应一个来源别名。传入时全量替换，[] 清空，省略保留。修改来源别名时同步更新这里的引用。</para>
+                /// <para>The list of source fields read by this field. Each item corresponds to a source alias. If specified, the list is fully replaced. Pass [] to clear it. If omitted, the original list is retained. When modifying a source alias, update the references here accordingly.</para>
                 /// </summary>
                 [NameInMap("Dependencies")]
                 [Validation(Required=false)]
                 public List<UpdateFactTableRequestCommandAttributesDependencies> Dependencies { get; set; }
                 public class UpdateFactTableRequestCommandAttributesDependencies : TeaModel {
                     /// <summary>
-                    /// <para>每个 Dependencies 元素必填，填写 Sources 中已定义的 AliasName，如 src。匹配时忽略大小写。</para>
+                    /// <para>Required for each Dependencies element. The AliasName defined in Sources, such as src. Matching is case-insensitive.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>src</para>
@@ -72,7 +81,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string AliasName { get; set; }
 
                     /// <summary>
-                    /// <para>每个 Dependencies 元素必填，非空的来源字段名数组，如 [&quot;order_id&quot;,&quot;amount&quot;]。填写源字段名，不含别名前缀，不接受空白项。</para>
+                    /// <para>Required for each Dependencies element. A non-empty array of source field names, such as [&quot;order_id&quot;,&quot;amount&quot;]. Specify the source field names without alias prefixes. Empty items are not accepted.</para>
                     /// </summary>
                     [NameInMap("FieldNames")]
                     [Validation(Required=false)]
@@ -81,17 +90,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>选填，字段含义或使用说明，仅作用于当前字段。省略保留原值。</para>
+                /// <para>Optional. The meaning or usage instructions of the field, applicable only to the current field. If omitted, the original value is retained.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>关联普通维度的主键</para>
+                /// <para>Primary key of the associated common dimension</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>选填，字段中文名。更新已有字段时省略保留原值。</para>
+                /// <para>Optional. The Chinese name of the field. If omitted when updating an existing field, the original value is retained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>关联普通维度</para>
@@ -101,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>目标字段的计算或取值表达式，如 src.order_id。引用来源字段时，别名须与 Sources 对应，并在 Dependencies 中列出用到的字段。省略保留原表达式。</para>
+                /// <para>The calculation or value retrieval expression for the target field, such as src.order_id. When referencing source fields, the alias must correspond to Sources, and the referenced fields must be listed in Dependencies. If omitted, the original expression is retained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>src.rpc_dim_id</para>
@@ -111,7 +120,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string FieldLogicFragment { get; set; }
 
                 /// <summary>
-                /// <para>修改已有字段时必填，传草稿详情中的字段 ID，每个 ID 只能出现一次。新增字段省略 Id。不能用数组下标或字段名称代替 ID。</para>
+                /// <para>Required when modifying an existing field. The field ID from the draft details. Each ID can appear only once. Omit Id for new fields. You cannot use array subscripts or field names instead of IDs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>223521</para>
@@ -121,7 +130,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>新增字段必填，已有字段省略沿用原名。表内字段名不区分大小写且必须唯一，不可重命名系统分区字段。</para>
+                /// <para>Required for new fields. Omit for existing fields to retain the original name. Field names in the table are case-insensitive and must be unique. You cannot rename system partition fields.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rpc_dim_id</para>
@@ -131,7 +140,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>是否分区字段。系统分区必须保留原 ID，不可改为普通字段。分区字段不能设为主键或关联维度。</para>
+                /// <para>Specifies whether the field is a partition field. System partitions must retain their original IDs and cannot be changed to common fields. Partition fields cannot be set as primary keys or associated with dimensions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -141,7 +150,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public bool? Partition { get; set; }
 
                 /// <summary>
-                /// <para>是否主键。分区字段不可设为主键。新增时省略为 false，已有字段省略时保留原值。事实表最多一个主键。</para>
+                /// <para>Specifies whether the field is a primary key. Partition fields cannot be set as primary keys. If omitted for new fields, the default value is false. If omitted for existing fields, the original value is retained. A fact table can have at most one primary key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -151,14 +160,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public bool? PrimaryKey { get; set; }
 
                 /// <summary>
-                /// <para>非分区字段可关联维度。传入时完整替换，省略保留，[] 移除所有关联。分区字段不可传非空关联。</para>
+                /// <para>Non-partition fields can be associated with dimensions. If specified, the list is fully replaced. If omitted, the original list is retained. Pass [] to remove all associations. Partition fields cannot have non-empty associations.</para>
                 /// </summary>
                 [NameInMap("Relations")]
                 [Validation(Required=false)]
                 public List<UpdateFactTableRequestCommandAttributesRelations> Relations { get; set; }
                 public class UpdateFactTableRequestCommandAttributesRelations : TeaModel {
                     /// <summary>
-                    /// <para>RelationType=USE_DEFAULT 时必填且不可为空白，用于未匹配的维度值。KEEP_ORIGINAL 时可省略。</para>
+                    /// <para>Required and cannot be empty when RelationType is set to USE_DEFAULT. Used for unmatched dimension values. Can be omitted when RelationType is set to KEEP_ORIGINAL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>-1</para>
@@ -168,7 +177,12 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string DefaultValue { get; set; }
 
                     /// <summary>
-                    /// <para>选填。TIME_ALIGN 按时间对齐，默认使用此项。MAXPT_ALIGN 使用最新分区。引用小时维度时只允许小时或分钟表按时间对齐，引用分钟维度时只允许分钟表按时间对齐。</para>
+                    /// <para>Optional. The partition mapping type. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>TIME_ALIGN: Aligns by time. This is the default value.</description></item>
+                    /// <item><description>MAXPT_ALIGN: Uses the latest partition.
+                    /// When referencing an hourly dimension, only hourly or minute tables can be aligned by time. When referencing a minute dimension, only minute tables can be aligned by time.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TIME_ALIGN</para>
@@ -178,7 +192,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string PartitionMappingType { get; set; }
 
                     /// <summary>
-                    /// <para>每条关联必填，传有查看权限的被引用维度表 ModelId。可从 ListLogicalTables 的 DIM 结果中选取。</para>
+                    /// <para>Required for each relation. The model ID of the referenced dimension table that you have view permissions for. You can select it from the DIM results of the ListLogicalTables operation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>223396</para>
@@ -188,7 +202,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public long? RefDimId { get; set; }
 
                     /// <summary>
-                    /// <para>选填，未匹配到维度值时的处理方式。KEEP_ORIGINAL 保留原值，默认使用此项。USE_DEFAULT 使用指定默认值，须同时传 DefaultValue。</para>
+                    /// <para>Optional. The processing method when a dimension value is not matched. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>KEEP_ORIGINAL: Retains the original value. This is the default value.</description></item>
+                    /// <item><description>USE_DEFAULT: Uses the specified default value. You must also specify DefaultValue.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>USE_DEFAULT</para>
@@ -198,7 +216,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string RelationType { get; set; }
 
                     /// <summary>
-                    /// <para>每条关联必填，传非空维度角色标识，如 buyer。引用同一维度的不同业务角色应分别命名。</para>
+                    /// <para>Required for each relation. A non-empty dimension role identifier, such as buyer. Different business roles referencing the same dimension should be named separately.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dim_c21c3ac0an</para>
@@ -208,7 +226,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Role { get; set; }
 
                     /// <summary>
-                    /// <para>选填，角色中文名，如买家。用于展示，不能代替 Role。</para>
+                    /// <para>Optional. The Chinese name of the role, such as 买家. Used for display purposes only and cannot replace Role.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>关联普通维度</para>
@@ -222,17 +240,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>选填，填写业务含义。省略时保留当前描述。可传空字符串清空，最多 1000 个字符。</para>
+            /// <para>Optional. The business meaning. If omitted, the current description is retained. You can pass an empty string to clear it. Maximum length: 1,000 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>c21c3ac0a编辑f</para>
+            /// <para>c21c3ac0a edit f</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>选填，新的中文名。只修改中文名时也须保留其他必填参数。最多 128 个字符。</para>
+            /// <para>Optional. The new Chinese name. If you only modify the Chinese name, you must still retain other required parameters. Maximum length: 128 characters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>联调c21c3ac0af</para>
@@ -242,14 +260,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>选填，按需更新已有调度配置，省略的子字段保留原值。</para>
+            /// <para>Optional. Updates the existing scheduling configuration as needed. Omitted sub-fields retain their original values.</para>
             /// </summary>
             [NameInMap("Schedule")]
             [Validation(Required=false)]
             public UpdateFactTableRequestCommandSchedule Schedule { get; set; }
             public class UpdateFactTableRequestCommandSchedule : TeaModel {
                 /// <summary>
-                /// <para>选填。调整运行时间时填写 Cron 表达式，须与逻辑表已有的数据时效和项目调度规则一致。例如日表每天凌晨 2 点运行可传 0 0 2 * * ?。仅调整资源组或上游依赖时省略。</para>
+                /// <para>Optional. The cron expression used to adjust the run time. It must be consistent with the existing data timeliness and project scheduling rules of the logical table. For example, to run a daily table at 02:00 every day, pass 0 0 2 * * ?. This parameter can be omitted when only adjusting the resource group or upstream dependencies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0 0 0 * * ?</para>
@@ -259,7 +277,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string CronExpression { get; set; }
 
                 /// <summary>
-                /// <para>选填，调度资源组 ID 字符串。使用当前项目有权使用的资源组 ID，省略保留现有配置。</para>
+                /// <para>Optional. The character string ID of the scheduling resource group. Use the ID of a resource group that the current project has permissions to use. If omitted, the existing configuration is retained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10001</para>
@@ -269,14 +287,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ResourceGroupId { get; set; }
 
                 /// <summary>
-                /// <para>选填。保存草稿时，省略或传 null 保留现有依赖，传 [] 清空全部依赖，传非空数组全量替换。可使用 ParseLogicalTableDependency 返回的 Data.UpstreamNodes，也可按 NodeId 手动配置或与解析结果合并。提交时至少需要一个有效的本周期上游节点（DependencyPeriod.DependencyPeriodType=CURRENT_PERIOD）。仅配置跨周期依赖可能导致提交失败，错误码为 NONE_DEPENDENCY。若没有本周期业务上游且 Data.RootNode 可用，可将其作为本周期依赖加入数组，并保留所需的跨周期节点。项目根节点只能使用 CURRENT_PERIOD。</para>
+                /// <para>Optional. When saving a draft, omitting this parameter or passing null retains the existing dependencies. Passing an empty array clears all dependencies. Passing a non-empty array fully replaces the dependencies. You can use the Data.UpstreamNodes returned by ParseLogicalTableDependency, manually configure dependencies by NodeId, or merge manual configurations with parsed results. When submitting, at least one valid upstream node for the current period (DependencyPeriod.DependencyPeriodType=CURRENT_PERIOD) is required. Configuring only cross-period dependencies may cause submission to fail with the error code NONE_DEPENDENCY. If there is no business upstream node for the current period and Data.RootNode is available, you can add it to the array as a current-period dependency while retaining the required cross-period nodes. The project root node can only use CURRENT_PERIOD.</para>
                 /// </summary>
                 [NameInMap("UpstreamNodes")]
                 [Validation(Required=false)]
                 public List<UpdateFactTableRequestCommandScheduleUpstreamNodes> UpstreamNodes { get; set; }
                 public class UpdateFactTableRequestCommandScheduleUpstreamNodes : TeaModel {
                     /// <summary>
-                    /// <para>是否需要手动补充产出任务。为 true 且缺少 NodeId 时，保留来源表名并核实上游。按已知 NodeId 手动关联时可省略。</para>
+                    /// <para>Specifies whether to manually supplement the output task. When this parameter is set to true and NodeId is missing, the source table name is retained and the upstream node must be verified. This parameter can be omitted when manually associating a node by a known NodeId.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -286,7 +304,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public bool? AddManually { get; set; }
 
                     /// <summary>
-                    /// <para>是否为自动解析所得的依赖。复用结果时保留原值。手工指定 NodeId 时可直接省略，默认为 false。没有 NodeId 时默认 true。</para>
+                    /// <para>Specifies whether the dependency is obtained through automatic parsing. Retain the original value when reusing results. This parameter can be omitted when manually specifying NodeId, and the default value is false. If NodeId is not provided, the default value is true.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -296,7 +314,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public bool? AutoParse { get; set; }
 
                     /// <summary>
-                    /// <para>节点业务类型。SCRIPT 表示脚本节点，LOGICAL_TABLE 表示逻辑表节点。手动指定 NodeId 时可省略，若填写必须与节点实际类型相符。</para>
+                    /// <para>The business type of the node. SCRIPT indicates a script node, and LOGICAL_TABLE indicates a logical table node. This parameter can be omitted when manually specifying NodeId. If specified, it must match the actual type of the node.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SCRIPT</para>
@@ -306,21 +324,21 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string BizType { get; set; }
 
                     /// <summary>
-                    /// <para>依赖的上游字段名数组。只依赖表时可以是空数组。填写时各字段名不可为空白。</para>
+                    /// <para>The array of upstream field names that the node depends on. This can be an empty array if the dependency is only on the table. When specified, field names cannot be blank.</para>
                     /// </summary>
                     [NameInMap("DependFields")]
                     [Validation(Required=false)]
                     public List<string> DependFields { get; set; }
 
                     /// <summary>
-                    /// <para>依赖哪个调度周期的上游实例。省略时按调度配置补齐。指定时必须填写 DependencyPeriodType，手动自依赖不能指向本周期。</para>
+                    /// <para>The scheduling period of the upstream instance that the node depends on. If omitted, it is populated based on the scheduling configuration. If specified, DependencyPeriodType must be provided. A manual self-dependency cannot point to the current period.</para>
                     /// </summary>
                     [NameInMap("DependencyPeriod")]
                     [Validation(Required=false)]
                     public UpdateFactTableRequestCommandScheduleUpstreamNodesDependencyPeriod DependencyPeriod { get; set; }
                     public class UpdateFactTableRequestCommandScheduleUpstreamNodesDependencyPeriod : TeaModel {
                         /// <summary>
-                        /// <para>提供 DependencyPeriod 时必填。CURRENT_PERIOD 表示当日，LAST_PERIOD 表示前一日，LAST_N_PERIOD 表示前 N 日，LAST_24_HOUR 表示本次定时运行时间之前的 24 小时。自依赖不可选 CURRENT_PERIOD。项目根节点沿用 CURRENT_PERIOD。</para>
+                        /// <para>Required when DependencyPeriod is provided. CURRENT_PERIOD indicates the current day. LAST_PERIOD indicates the previous day. LAST_N_PERIOD indicates the previous N days. LAST_24_HOUR indicates the 24 hours before the current scheduled run time. CURRENT_PERIOD cannot be selected for self-dependencies. The project root node uses CURRENT_PERIOD.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>CURRENT_PERIOD</para>
@@ -330,7 +348,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         public string DependencyPeriodType { get; set; }
 
                         /// <summary>
-                        /// <para>DependencyPeriodType=LAST_N_PERIOD 时必填，按天传偏移量，例如 3 表示向前偏移 3 天。与产品界面一致，建议传 1 至 15 的整数。其他类型省略。</para>
+                        /// <para>Required when DependencyPeriodType is LAST_N_PERIOD. Pass the offset in days. For example, 3 indicates an offset of 3 days backward. To align with the product console, we recommend passing an integer from 1 to 15. This parameter can be omitted for other types.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -342,7 +360,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     }
 
                     /// <summary>
-                    /// <para>上游实例选择策略。ALL 选全部，FIRST 选第一个，LAST 选最后一个，NEAR 选不早于下游的最近一个，NEAR_LAST 选不晚于下游的最近一个。根节点用 LAST，其他上游可省略以使用默认配置。</para>
+                    /// <para>The selection policy for upstream instances. ALL selects all instances. FIRST selects the first instance. LAST selects the last instance. NEAR selects the nearest instance that is not earlier than the downstream instance. NEAR_LAST selects the nearest instance that is not later than the downstream instance. Use LAST for the root node. This parameter can be omitted for other upstream nodes to use the default configurations.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LAST</para>
@@ -352,7 +370,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string DependencyStrategy { get; set; }
 
                     /// <summary>
-                    /// <para>触发条件。逻辑表上游使用 ALL_SUCCESS（全部成功）。对允许修改触发条件的脚本上游，还可用 ALL_FAILED（全部最终失败）或 ALL_COMPLETED（全部到达终态）。省略时使用默认配置。</para>
+                    /// <para>The trigger condition. Use ALL_SUCCESS (all successful) for logical table upstream nodes. For script upstream nodes that allow modifying the trigger condition, ALL_FAILED (all ultimately failed) or ALL_COMPLETED (all reached the desired state) are also available. If omitted, the default configurations are used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ALL_SUCCESS</para>
@@ -362,14 +380,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string EdgeDependencyStrategy { get; set; }
 
                     /// <summary>
-                    /// <para>受该依赖影响的当前表字段名数组。手动添加依赖时省略表示影响当前表所有非分区字段，数组元素不能是空白字符串。</para>
+                    /// <para>The array of current table field names affected by this dependency. When manually adding a dependency, omitting this parameter indicates that all non-partition fields of the current table are affected. Array elements cannot be blank strings.</para>
                     /// </summary>
                     [NameInMap("EffectFields")]
                     [Validation(Required=false)]
                     public List<string> EffectFields { get; set; }
 
                     /// <summary>
-                    /// <para>调度节点的字符串 ID。手动指定上游时填写，可取解析结果或 RootNode.NodeId。解析不到产出任务时可为空，此时须保留 AddManually=true 和非空的 NodeOutputTableName。</para>
+                    /// <para>The string ID of the scheduling node. Specify this parameter when manually configuring an upstream node. You can use the parsed result or RootNode.NodeId. This parameter can be empty if the output task cannot be parsed. In this case, you must retain AddManually=true and a non-empty NodeOutputTableName.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>n_8189818084404887553</para>
@@ -379,7 +397,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string NodeId { get; set; }
 
                     /// <summary>
-                    /// <para>调度节点名称，用于展示和排查依赖。手工录入可省略，不能用节点名称代替 NodeId。</para>
+                    /// <para>The name of the scheduling node, used for display and dependency troubleshooting. This parameter can be omitted for manual entry. You cannot use the node name to replace NodeId.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>virtual_root_node_8189818084404887552</para>
@@ -389,7 +407,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string NodeName { get; set; }
 
                     /// <summary>
-                    /// <para>节点的调度输出名称。复用解析结果时保留，手动按 NodeId 关联时可省略。</para>
+                    /// <para>The scheduling output name of the node. Retain this parameter when reusing parsed results. It can be omitted when manually associating a node by NodeId.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>virtual_root_node_8189818084404887552</para>
@@ -399,7 +417,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string NodeOutputName { get; set; }
 
                     /// <summary>
-                    /// <para>节点产出的表名。逻辑表节点须能确定单张表，格式为 库名.表名，不要用逗号拼接多张表。未解析出节点 ID 时必填。</para>
+                    /// <para>The name of the table generated by the node. For a logical table node, a single table must be identified in the format of database_name.table_name. Do not concatenate multiple tables with commas. This parameter is required when the node ID is not parsed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>odps_vvp_dev.ods_payment</para>
@@ -409,7 +427,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string NodeOutputTableName { get; set; }
 
                     /// <summary>
-                    /// <para>调度系统提供的节点类型标识，随具体任务类型变化。手动关联时只需传 NodeId，无需自行填写类型。</para>
+                    /// <para>The node type identifier provided by the scheduling system, which varies with the specific task type. When manually associating a node, you only need to pass NodeId. You do not need to specify the type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DATA_PROCESS</para>
@@ -419,7 +437,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string NodeType { get; set; }
 
                     /// <summary>
-                    /// <para>是否依赖当前表自身。手动传 true 时 NodeId 必须是本表输出节点，且不可使用 CURRENT_PERIOD。普通外部依赖可省略。</para>
+                    /// <para>Specifies whether the node depends on the current table itself. When manually passing true, NodeId must be the output node of the current table, and CURRENT_PERIOD cannot be used. This parameter can be omitted for regular external dependencies.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -429,7 +447,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public bool? SelfDepend { get; set; }
 
                     /// <summary>
-                    /// <para>是否为有效依赖。保存时省略默认为 true。解析结果为 false 时先检查节点，不能仅修改标记来修复缺失的上游。</para>
+                    /// <para>Specifies whether the dependency is valid. If omitted during saving, the default value is true. If the parsing result is false, check the node first. You cannot fix a missing upstream node by simply modifying this flag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -443,14 +461,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>选填，省略保留，传入时全量替换。[] 清空全部来源，须同时清理字段中的来源引用。非空时每项填写 Primary 且恰有一个 true。</para>
+            /// <para>Optional. If omitted, the existing value is retained. If provided, it fully replaces the existing value. An empty array clears all sources, and you must also clear source references in fields. If the array is not empty, each item must specify Primary, and exactly one item must be set to true.</para>
             /// </summary>
             [NameInMap("Sources")]
             [Validation(Required=false)]
             public List<UpdateFactTableRequestCommandSources> Sources { get; set; }
             public class UpdateFactTableRequestCommandSources : TeaModel {
                 /// <summary>
-                /// <para>每个来源必填，表内别名不区分大小写且必须唯一。例如 src。用于 FieldLogicFragment 和 Dependencies 中的来源引用。</para>
+                /// <para>Required for each source. The alias is case-insensitive and must be unique within the table, such as src. It is used for source references in FieldLogicFragment and Dependencies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>src</para>
@@ -460,7 +478,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AliasName { get; set; }
 
                 /// <summary>
-                /// <para>SourceTableType=CUSTOM_SQL 时必填，传可执行的来源查询 SQL，输出列需与字段映射一致。直接引用表时省略。</para>
+                /// <para>Required when SourceTableType is CUSTOM_SQL. Pass an executable source query SQL statement. The output columns must match the field mapping. This parameter can be omitted when a table is directly referenced.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SELECT CAST(1 AS BIGINT) AS rpc_id, CAST(1 AS BIGINT) AS rpc_dim_id, CAST(&quot;2026-12-19 00:00:00&quot; AS TIMESTAMP) AS rpc_time, CAST(10 AS BIGINT) AS rpc_amount</para>
@@ -470,7 +488,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string CustomSql { get; set; }
 
                 /// <summary>
-                /// <para>选填，来源过滤条件。来源为分区表时，按项目提交规则配置必要的分区过滤。仅作用于这一项来源。</para>
+                /// <para>Optional. The filter conditions for the source. If the source is a partitioned table, configure the necessary partition filters according to the project submission rules. This applies only to this specific source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ds = &quot;${bizdate}&quot;</para>
@@ -480,7 +498,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string FilterClauses { get; set; }
 
                 /// <summary>
-                /// <para>SourceTableType 为 PHYSICAL_TABLE 或 LOGICAL_TABLE 时必填，填写来源表全名，如库名.表名。CUSTOM_SQL 时可省略。</para>
+                /// <para>Required when SourceTableType is PHYSICAL_TABLE or LOGICAL_TABLE. Specify the full name of the source table, such as database_name.table_name. This parameter can be omitted when SourceTableType is CUSTOM_SQL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>odps_vvp_dev.ods_payment</para>
@@ -490,7 +508,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string FullTableName { get; set; }
 
                 /// <summary>
-                /// <para>每个来源必填，显式传 true 或 false。非空 Sources 中必须恰有一个主来源，其余为 false。</para>
+                /// <para>Required for each source. Explicitly pass true or false. In a non-empty Sources array, exactly one primary source must exist, and the rest must be set to false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -500,7 +518,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public bool? Primary { get; set; }
 
                 /// <summary>
-                /// <para>逻辑表有主键时，每个来源都要填写，包括唯一的主来源（Primary=true）。无主键时省略。填写当前来源中与逻辑表主键关联的字段名，不带别名，字段类型须与主键兼容。物理表和逻辑表填写来源列名，自定义 SQL 填写查询结果列名。例如主来源用 src.id、从来源用 ext.geo_id 关联时，分别填 id 和 geo_id。接口不会从 Attributes 中的 FieldLogicFragment 或 Dependencies 自动推导此值。</para>
+                /// <para>When a secondary source needs to reference a field from the primary source, specify the name of the referenced primary source field. This parameter can be omitted for the primary source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rpc_id</para>
@@ -510,14 +528,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string RefMainSourceFieldName { get; set; }
 
                 /// <summary>
-                /// <para>选填，当前来源的字段元数据。指定后按数组顺序保存，分区字段按出现顺序单独从 1 编号。每项都要填写 FieldName 和 DataType。</para>
+                /// <para>Optional. The field metadata of the current source. If specified, the fields are saved in the array order. Partition fields are numbered separately starting from 1 based on their order of appearance. Each item must include FieldName and DataType.</para>
                 /// </summary>
                 [NameInMap("SourceTableFields")]
                 [Validation(Required=false)]
                 public List<UpdateFactTableRequestCommandSourcesSourceTableFields> SourceTableFields { get; set; }
                 public class UpdateFactTableRequestCommandSourcesSourceTableFields : TeaModel {
                     /// <summary>
-                    /// <para>传入来源字段时必填，填写实际列类型，例如 BIGINT。它描述来源列，目标字段的类型请填 Attributes[].DataType。</para>
+                    /// <para>Required when passing source fields. Specify the actual column type, such as BIGINT. This describes the source column. For the target field type, specify Attributes[].DataType.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>BIGINT</para>
@@ -527,7 +545,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string DataType { get; set; }
 
                     /// <summary>
-                    /// <para>传入来源字段时必填，使用表或 SQL 返回的实际列名，不含来源别名。</para>
+                    /// <para>Required when passing source fields. Use the actual column name returned by the table or SQL statement, excluding the source alias.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rpc_dim_id</para>
@@ -537,7 +555,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string FieldName { get; set; }
 
                     /// <summary>
-                    /// <para>选填，true 表示来源分区字段。省略按普通字段处理。此标记只作用于来源列。</para>
+                    /// <para>Optional. Specifies whether the field is a source partition field. A value of true indicates a partition field. If omitted, the field is processed as a regular field. This flag applies only to source columns.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -549,7 +567,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>每个来源必填。PHYSICAL_TABLE 为物理表，LOGICAL_TABLE 为逻辑表，CUSTOM_SQL 为自定义 SQL。前两种填 FullTableName，最后一种填 CustomSql。</para>
+                /// <para>Required for each source. PHYSICAL_TABLE indicates a physical table, LOGICAL_TABLE indicates a logical table, and CUSTOM_SQL indicates custom SQL. For the first two types, specify FullTableName. For the last type, specify CustomSql.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CUSTOM_SQL</para>
@@ -563,7 +581,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         }
 
         /// <summary>
-        /// <para>必填，传事实表的 ModelId，可取自 CreateFactTable 或 ListLogicalTables 的 FACT 行。</para>
+        /// <para>Required. The model ID of the fact table. You can obtain this value from the CreateFactTable operation or the FACT row in the response of the ListLogicalTables operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -574,7 +592,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? ModelId { get; set; }
 
         /// <summary>
-        /// <para>必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。</para>
+        /// <para>The tenant ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -585,7 +603,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。</para>
+        /// <para>The ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -595,7 +613,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OpUserId { get; set; }
 
         /// <summary>
-        /// <para>必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。</para>
+        /// <para>Required. The positive integer ID of the target project. In Basic mode, operations are performed in the production environment. In Standard mode, operations are performed in the development environment. You do not need to specify the Env parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -43,18 +43,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The search keyword.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxTest</para>
+            /// <para>xx test</para>
             /// </summary>
             [NameInMap("SearchText")]
             [Validation(Required=false)]
             public string SearchText { get; set; }
 
             /// <summary>
-            /// <para>The tab type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>TABLE: table.</description></item>
-            /// <item><description>DATASOURCE: data source.</description></item>
-            /// </list>
+            /// <para>The tab name. Valid values: TABLE: table. DATASOURCE: data source.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

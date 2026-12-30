@@ -1805,7 +1805,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The description of the enumeration value.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>已支付</para>
+                    /// <para>Paid</para>
                     /// </summary>
                     [NameInMap("EnumDesc")]
                     [Validation(Required=false)]

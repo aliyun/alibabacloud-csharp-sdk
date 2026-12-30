@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class CreateAtomicIndexResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求结果码。请求失败时结合 Message 排查参数、权限或业务校验错误。</para>
+        /// <para>The result code of the request. If the request fails, check Message to troubleshoot parameter, permission, or business validation errors.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>本次保存的原子指标草稿标识。</para>
+        /// <para>The identifier of the saved atomic metric draft.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateAtomicIndexResponseBodyData Data { get; set; }
         public class CreateAtomicIndexResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>原子指标 ID。调用 SubmitAtomicIndex 时传给 AtomicIndexId。</para>
+            /// <para>The atomic metric ID. Pass it to AtomicIndexId when calling SubmitAtomicIndex.</para>
             /// 
             /// <b>Example:</b>
             /// <para>223528</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         }
 
         /// <summary>
-        /// <para>本次请求的 HTTP 状态码。业务是否成功以 Success 和具体操作结果为准。</para>
+        /// <para>The HTTP status code of the request. The success of the business operation depends on Success and the specific operation result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>请求结果说明。请求失败时请结合 Code 和 RequestId 定位问题。</para>
+        /// <para>The result message of the request. If the request fails, use Code and RequestId to locate the issue.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>本次请求的追踪 ID。排查接口错误时提供此值，不可用作模型 ID 或异步查询凭证。</para>
+        /// <para>The trace ID of the request. Provide this value when troubleshooting API errors. Do not use it as a model ID or an asynchronous query credential.</para>
         /// 
         /// <b>Example:</b>
         /// <para>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>本次请求是否成功。false 时检查 Code 和 Message。true 时读取 Data。</para>
+        /// <para>Indicates whether the request is successful. If the value is false, check Code and Message. If the value is true, read Data.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

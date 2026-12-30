@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class GetDataServiceApiErrorImpactResponseBody : TeaModel {
         /// <summary>
-        /// <para>The backend response code.</para>
+        /// <para>The backend status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The summary of API exception impacts.</para>
+        /// <para>The summary of invocation error impacts.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetDataServiceApiErrorImpactResponseBodyData Data { get; set; }
         public class GetDataServiceApiErrorImpactResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The APIs affected by the exceptions.</para>
+            /// <para>The APIs impacted by errors.</para>
             /// </summary>
             [NameInMap("ErrorApiList")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ApiName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the API.</para>
+                /// <para>The code of the API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2012</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? AppId { get; set; }
 
                 /// <summary>
-                /// <para>The number of exceptions for the API.</para>
+                /// <para>The number of errors for the API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The applications affected by the exceptions.</para>
+            /// <para>The applications impacted by errors.</para>
             /// </summary>
             [NameInMap("ErrorAppList")]
             [Validation(Required=false)]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The number of exceptions for the application.</para>
+                /// <para>The number of errors for the application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The backend exception details.</para>
+        /// <para>The backend error details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>

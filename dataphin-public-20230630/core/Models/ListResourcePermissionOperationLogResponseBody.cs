@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListResourcePermissionOperationLogResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. A value of OK indicates that the request was successful.</para>
+        /// <para>The error code. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The paged query result.</para>
+        /// <para>The paging query result.</para>
         /// </summary>
         [NameInMap("PageResult")]
         [Validation(Required=false)]
         public ListResourcePermissionOperationLogResponseBodyPageResult PageResult { get; set; }
         public class ListResourcePermissionOperationLogResponseBodyPageResult : TeaModel {
             /// <summary>
-            /// <para>The paged records.</para>
+            /// <para>The paginated records.</para>
             /// </summary>
             [NameInMap("Data")]
             [Validation(Required=false)]
@@ -61,7 +61,12 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public ListResourcePermissionOperationLogResponseBodyPageResultDataAccount Account { get; set; }
                 public class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount : TeaModel {
                     /// <summary>
-                    /// <para>The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.</para>
+                    /// <para>The account ID.</para>
+                    /// <list type="bullet">
+                    /// <item><description>Individual account: the userId in Dataphin.</description></item>
+                    /// <item><description>Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.</description></item>
+                    /// <item><description>User group: the user group ID, which can be obtained by calling the ListUserGroup operation.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1212131</para>
@@ -74,18 +79,18 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The account name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xx</para>
+                    /// <para>Wu Shiwu</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The authorized account type. Valid values:</para>
+                    /// <para>The authorization account type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PERSONAL: personal account.</description></item>
-                    /// <item><description>PRODUCE: production account.</description></item>
-                    /// <item><description>USER_GROUP: user group.</description></item>
+                    /// <item><description>PERSONAL: individual account</description></item>
+                    /// <item><description>PRODUCE: production account</description></item>
+                    /// <item><description>USER_GROUP: user group</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -98,11 +103,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The authorization scope of the table. Valid values:</para>
+                /// <para>The authorization scope for tables. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>selectTable: specified table</description></item>
-                /// <item><description>projectAllTable: all tables in the project</description></item>
-                /// <item><description>bizUnitAllLogicTable: all logical tables in the business unit</description></item>
+                /// <item><description>selectTable: Specified table.</description></item>
+                /// <item><description>projectAllTable: All tables in the project.</description></item>
+                /// <item><description>bizUnitAllLogicTable: All logical tables in the business unit.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? OperateId { get; set; }
 
                 /// <summary>
-                /// <para>The operation time.</para>
+                /// <para>The operation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710012121000</para>
@@ -135,8 +140,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <summary>
                 /// <para>The operation type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>APPLY: apply.</description></item>
-                /// <item><description>GRANT: grant.</description></item>
+                /// <item><description>APPLY: application</description></item>
+                /// <item><description>GRANT: authorization</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -154,7 +159,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod Period { get; set; }
                 public class ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod : TeaModel {
                     /// <summary>
-                    /// <para>The expiration time.</para>
+                    /// <para>The expiration time. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1712000000000</para>
@@ -166,11 +171,11 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The validity period type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>CUSTOM: custom</description></item>
-                    /// <item><description>LONG_TERM: long-term validity</description></item>
-                    /// <item><description>DAYS_30: valid for 30 days</description></item>
-                    /// <item><description>DAYS_90: valid for 90 days</description></item>
-                    /// <item><description>DAYS_180: valid for 180 days</description></item>
+                    /// <item><description>CUSTOM: Custom.</description></item>
+                    /// <item><description>LONG_TERM: Long-term.</description></item>
+                    /// <item><description>DAYS_30: 30 days.</description></item>
+                    /// <item><description>DAYS_90: 90 days.</description></item>
+                    /// <item><description>DAYS_180: 180 days.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -186,7 +191,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 /// <para>The reason.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>xxTest</para>
+                /// <para>xx test</para>
                 /// </summary>
                 [NameInMap("Reason")]
                 [Validation(Required=false)]
@@ -210,17 +215,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The display name.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx</para>
+                        /// <para>SampleDisplayName</para>
                         /// </summary>
                         [NameInMap("DisplayName")]
                         [Validation(Required=false)]
                         public string DisplayName { get; set; }
 
                         /// <summary>
-                        /// <para>The environment identifier. Valid values:</para>
+                        /// <para>The environment identifier. Valid values: </para>
                         /// <list type="bullet">
-                        /// <item><description>DEV: development.</description></item>
-                        /// <item><description>PROD: production.</description></item>
+                        /// <item><description>DEV</description></item>
+                        /// <item><description>PROD</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -244,7 +249,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The name.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx</para>
+                        /// <para>SampleName</para>
                         /// </summary>
                         [NameInMap("Name")]
                         [Validation(Required=false)]
@@ -265,8 +270,8 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The resource environment. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>DEV: development.</description></item>
-                    /// <item><description>PROD: production.</description></item>
+                    /// <item><description>DEV</description></item>
+                    /// <item><description>PROD</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -277,7 +282,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Env { get; set; }
 
                     /// <summary>
-                    /// <para>The permission resource ID.</para>
+                    /// <para>The ID of the permission resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>a.tb1</para>
@@ -287,7 +292,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The permission resource name.</para>
+                    /// <para>The name of the permission resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>tb1</para>
@@ -307,17 +312,17 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The display name.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx</para>
+                        /// <para>SampleDisplayName</para>
                         /// </summary>
                         [NameInMap("DisplayName")]
                         [Validation(Required=false)]
                         public string DisplayName { get; set; }
 
                         /// <summary>
-                        /// <para>The environment identifier. Valid values:</para>
+                        /// <para>The environment identifier. Valid values: </para>
                         /// <list type="bullet">
-                        /// <item><description>DEV: development.</description></item>
-                        /// <item><description>PROD: production.</description></item>
+                        /// <item><description>DEV</description></item>
+                        /// <item><description>PROD</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -341,7 +346,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         /// <para>The name.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>xx</para>
+                        /// <para>SampleName</para>
                         /// </summary>
                         [NameInMap("Name")]
                         [Validation(Required=false)]
@@ -352,13 +357,13 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The resource type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PHYSICAL_TABLE: physical table.</description></item>
-                    /// <item><description>PHYSICAL_VIEW: physical view.</description></item>
-                    /// <item><description>LOGICAL_TABLE: fact logical table.</description></item>
-                    /// <item><description>LOGICAL_VIEW: fact logical view.</description></item>
-                    /// <item><description>REALTIME_LOGICAL_TABLE: real-time meta table.</description></item>
-                    /// <item><description>REALTIME_MIRROR_TABLE: real-time meta table.</description></item>
-                    /// <item><description>DATASOURCE: data source.</description></item>
+                    /// <item><description>PHYSICAL_TABLE: physical table</description></item>
+                    /// <item><description>PHYSICAL_VIEW: physical view</description></item>
+                    /// <item><description>LOGICAL_TABLE: logical fact table</description></item>
+                    /// <item><description>LOGICAL_VIEW: logical fact view</description></item>
+                    /// <item><description>REALTIME_LOGICAL_TABLE: real-time metadata table</description></item>
+                    /// <item><description>REALTIME_MIRROR_TABLE: real-time mirror table</description></item>
+                    /// <item><description>DATASOURCE: data source</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -371,14 +376,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 }
 
                 /// <summary>
-                /// <para>The authorized object.</para>
+                /// <para>The authorization target.</para>
                 /// </summary>
                 [NameInMap("TargetAccount")]
                 [Validation(Required=false)]
                 public ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount TargetAccount { get; set; }
                 public class ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount : TeaModel {
                     /// <summary>
-                    /// <para>The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.</para>
+                    /// <para>The account ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1212131</para>
@@ -391,19 +396,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <para>The account name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>xx</para>
+                    /// <para>tftrcxzau_rvrjq</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The authorized account type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>PERSONAL: personal account.</description></item>
-                    /// <item><description>PRODUCE: production account.</description></item>
-                    /// <item><description>USER_GROUP: user group.</description></item>
-                    /// </list>
+                    /// <para>The authorized account type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PERSONAL</para>
@@ -439,7 +439,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

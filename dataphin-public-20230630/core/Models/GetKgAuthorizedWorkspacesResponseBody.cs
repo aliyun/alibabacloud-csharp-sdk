@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The time when the graph workspace was created.</para>
+                /// <para>The creation time of the graph workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-08-25 12:34:56</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.</para>
+                /// <para>The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-08-25 12:34:56</para>

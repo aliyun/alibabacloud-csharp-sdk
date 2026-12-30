@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class GetTableColumnsRequest : TeaModel {
         /// <summary>
-        /// <para>The catalog of the asset table, which is the name of the business unit or project space.</para>
+        /// <para>The catalog of the asset table, which is the name of the business unit or project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LD_test01_dev</para>
@@ -18,6 +18,16 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         [NameInMap("Catalog")]
         [Validation(Required=false)]
         public string Catalog { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to return the standards associated with the fields. Default value: false. Standards are queried only when this parameter is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("IncludeStandards")]
+        [Validation(Required=false)]
+        public bool? IncludeStandards { get; set; }
 
         /// <summary>
         /// <para>The tenant ID.</para>
@@ -31,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public long? OpTenantId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operating user.</para>
+        /// <para>The ID of the operator.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30001011</para>
@@ -41,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string OpUserId { get; set; }
 
         /// <summary>
-        /// <para>The GUID of the table. If this parameter is specified, it is used for priority query, and the Catalog and TableName parameters are not required and will be ignored even if specified.</para>
+        /// <para>The GUID of the table. If this parameter is specified, it takes precedence, and the Catalog and TableName parameters are ignored even if they are specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dp_ds_table_xxx</para>

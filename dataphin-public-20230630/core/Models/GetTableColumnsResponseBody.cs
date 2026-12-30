@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of columns in the asset table.</para>
+        /// <para>The list of asset table columns.</para>
         /// </summary>
         [NameInMap("ColumnList")]
         [Validation(Required=false)]
         public List<GetTableColumnsResponseBodyColumnList> ColumnList { get; set; }
         public class GetTableColumnsResponseBodyColumnList : TeaModel {
             /// <summary>
-            /// <para>The data classification ID.</para>
+            /// <para>The ID of the data classification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? ClassifyId { get; set; }
 
             /// <summary>
-            /// <para>The data classification name.</para>
+            /// <para>The name of the data classification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The creation time, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-30 00:00:00</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3301</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>The data source type.</para>
+            /// <para>The type of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MAX_COMPUTE</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The environment to which the table belongs. Valid values: dev and prod.</para>
+            /// <para>The environment to which the column belongs. Valid values: dev and prod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dev</para>
@@ -147,28 +147,28 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Guid { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column is a foreign key.</para>
+            /// <para>Indicates whether the field is a foreign key.</para>
             /// </summary>
             [NameInMap("IsForeignKey")]
             [Validation(Required=false)]
             public bool? IsForeignKey { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column is a partition key.</para>
+            /// <para>Indicates whether the field is a partition key.</para>
             /// </summary>
             [NameInMap("IsPartitionColumn")]
             [Validation(Required=false)]
             public bool? IsPartitionColumn { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column is a primary key.</para>
+            /// <para>Indicates whether the field is a primary key.</para>
             /// </summary>
             [NameInMap("IsPrimaryKey")]
             [Validation(Required=false)]
             public bool? IsPrimaryKey { get; set; }
 
             /// <summary>
-            /// <para>The last modifier.</para>
+            /// <para>The user who last modified the field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30012011</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string LastModifier { get; set; }
 
             /// <summary>
-            /// <para>The abbreviation of the data classification level.</para>
+            /// <para>The abbreviation of the data level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>L1</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string LevelAbbreviation { get; set; }
 
             /// <summary>
-            /// <para>The modification time, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The update time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-06-30 00:00:00</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The field name.</para>
+            /// <para>The name of the field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>age</para>
@@ -208,14 +208,14 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the column can be null.</para>
+            /// <para>Indicates whether the field is nullable.</para>
             /// </summary>
             [NameInMap("Nullable")]
             [Validation(Required=false)]
             public bool? Nullable { get; set; }
 
             /// <summary>
-            /// <para>The ordinal number.</para>
+            /// <para>The sequence number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -223,6 +223,65 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             [NameInMap("SeqNumber")]
             [Validation(Required=false)]
             public int? SeqNumber { get; set; }
+
+            /// <summary>
+            /// <para>The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.</para>
+            /// </summary>
+            [NameInMap("StandardRuleInfo")]
+            [Validation(Required=false)]
+            public List<GetTableColumnsResponseBodyColumnListStandardRuleInfo> StandardRuleInfo { get; set; }
+            public class GetTableColumnsResponseBodyColumnListStandardRuleInfo : TeaModel {
+                /// <summary>
+                /// <para>The code of the standard.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>PHONE</para>
+                /// </summary>
+                [NameInMap("Code")]
+                [Validation(Required=false)]
+                public string Code { get; set; }
+
+                /// <summary>
+                /// <para>The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>PROD</para>
+                /// </summary>
+                [NameInMap("Env")]
+                [Validation(Required=false)]
+                public string Env { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the standard. You can use this ID to query the standard details.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>123</para>
+                /// </summary>
+                [NameInMap("Id")]
+                [Validation(Required=false)]
+                public long? Id { get; set; }
+
+                /// <summary>
+                /// <para>The name of the standard.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Mobile Phone Number</para>
+                /// </summary>
+                [NameInMap("Name")]
+                [Validation(Required=false)]
+                public string Name { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the standard set.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>456</para>
+                /// </summary>
+                [NameInMap("StandardSetId")]
+                [Validation(Required=false)]
+                public long? StandardSetId { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The GUID of the table.</para>
@@ -267,7 +326,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The details of the backend response exception.</para>
+        /// <para>The backend exception details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal error</para>
@@ -287,7 +346,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the request is successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
