@@ -24,6 +24,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateAgentIMChannelRequestBodyChannelConfig ChannelConfig { get; set; }
             public class UpdateAgentIMChannelRequestBodyChannelConfig : TeaModel {
                 /// <summary>
+                /// <para>Specifies whether members in the same group chat share the session context. Default value: false.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
+                /// <summary>
                 /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showThinking")]
@@ -40,14 +50,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to enable the IM channel. Default value: true.</para>
+            /// <para>Specifies whether the IM channel is enabled. Default value: true.</para>
             /// </summary>
             [NameInMap("enabled")]
             [Validation(Required=false)]
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</para>
+            /// <para>Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OPENAI_CHAT_COMPLETIONS</para>

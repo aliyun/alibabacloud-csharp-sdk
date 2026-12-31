@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateAgentIMChannelResponseBodyDataChannelConfig ChannelConfig { get; set; }
             public class UpdateAgentIMChannelResponseBodyDataChannelConfig : TeaModel {
                 /// <summary>
+                /// <para>Specifies whether members in the same group chat share the session context. Default value: false.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
+                /// <summary>
                 /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showThinking")]
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateAgentIMChannelResponseBodyDataCredentialSummary CredentialSummary { get; set; }
             public class UpdateAgentIMChannelResponseBodyDataCredentialSummary : TeaModel {
                 /// <summary>
-                /// <para>The list of configured secret field names, excluding secret values.</para>
+                /// <para>The list of configured secret field names. Secret values are not included.</para>
                 /// </summary>
                 [NameInMap("configuredSecretFields")]
                 [Validation(Required=false)]
@@ -116,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to enable the IM channel. Default value: true.</para>
+            /// <para>Specifies whether the IM channel is enabled. Default value: true.</para>
             /// </summary>
             [NameInMap("enabled")]
             [Validation(Required=false)]
@@ -153,7 +163,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).</para>
+            /// <para>The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -181,6 +191,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("updateTime")]
             [Validation(Required=false)]
             public string UpdateTime { get; set; }
+
+            /// <summary>
+            /// <para>Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></para>
+            /// </summary>
+            [NameInMap("webhookUrl")]
+            [Validation(Required=false)]
+            public string WebhookUrl { get; set; }
 
             /// <summary>
             /// <para>The workspace ID.</para>

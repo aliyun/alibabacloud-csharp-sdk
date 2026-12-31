@@ -67,6 +67,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public ListAgentIMChannelsResponseBodyItemsChannelConfig ChannelConfig { get; set; }
             public class ListAgentIMChannelsResponseBodyItemsChannelConfig : TeaModel {
                 /// <summary>
+                /// <para>If enabled, members in the same group chat share the session context. Disabled by default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
+                /// <summary>
                 /// <para>Indicates whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showThinking")]
@@ -103,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</para>
+            /// <para>The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</para>
             /// </summary>
             [NameInMap("credentialSummary")]
             [Validation(Required=false)]
@@ -133,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The public network access URL of the attached ServiceEndpoint.</para>
+            /// <para>The public network access address of the attached service endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://agent.example.com">https://agent.example.com</a></para>
@@ -153,7 +163,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImChannelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.</para>
+            /// <para>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -163,7 +173,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</para>
+            /// <para>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -205,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned on a single page for this request.</para>
+        /// <para>The maximum number of entries returned on a single page for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -252,7 +262,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records that match the query conditions.</para>
+        /// <para>The total number of records that meet the specified conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

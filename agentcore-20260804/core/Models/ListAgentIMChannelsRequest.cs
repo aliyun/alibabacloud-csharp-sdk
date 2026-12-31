@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.</para>
+        /// <para>The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next-token-1</para>
@@ -40,7 +40,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</para>
+        /// <para>Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>se-123456</para>
+        /// </summary>
+        [NameInMap("serviceEndpointId")]
+        [Validation(Required=false)]
+        public string ServiceEndpointId { get; set; }
+
+        /// <summary>
+        /// <para>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>

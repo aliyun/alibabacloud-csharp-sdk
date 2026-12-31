@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetAgentIMChannelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
+        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetAgentIMChannelResponseBodyDataChannelConfig ChannelConfig { get; set; }
             public class GetAgentIMChannelResponseBodyDataChannelConfig : TeaModel {
                 /// <summary>
+                /// <para>Specifies whether members in the same group chat share the session context. Disabled by default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
+                /// <summary>
                 /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
                 [NameInMap("showThinking")]
@@ -100,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetAgentIMChannelResponseBodyDataCredentialSummary CredentialSummary { get; set; }
             public class GetAgentIMChannelResponseBodyDataCredentialSummary : TeaModel {
                 /// <summary>
-                /// <para>The list of configured secret field names. Secret values are not included.</para>
+                /// <para>The list of configured secret field names, excluding secret values.</para>
                 /// </summary>
                 [NameInMap("configuredSecretFields")]
                 [Validation(Required=false)]
@@ -123,7 +133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The public network access URL of the attached service endpoint.</para>
+            /// <para>The public network access URL of the attached ServiceEndpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://agent.example.com">https://agent.example.com</a></para>
@@ -143,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImChannelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</para>
+            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -183,6 +193,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
+            /// <para>Returned only when GetAgentIMChannel successfully queries a ready TEAMS channel. Configure this URL as the message endpoint for the Teams bot.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></para>
+            /// </summary>
+            [NameInMap("webhookUrl")]
+            [Validation(Required=false)]
+            public string WebhookUrl { get; set; }
+
+            /// <summary>
             /// <para>The workspace ID.</para>
             /// 
             /// <b>Example:</b>
@@ -195,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
+        /// <para>The HTTP status code. The value is 200 if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -205,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request processing result message.</para>
+        /// <para>The message about the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

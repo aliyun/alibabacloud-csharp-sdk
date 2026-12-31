@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateKnowledgeBaseRequest : TeaModel {
         /// <summary>
-        /// <para>Provide at least one field to be updated. Fields that are not provided remain unchanged. You can pass an empty string to the description field to clear the description, or omit it to keep the description unchanged.</para>
+        /// <para>Provide at least one field to update. Unprovided fields remain unchanged. You can pass an empty string for the description field to clear it, or omit the field to keep it unchanged.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <term><b>Obsolete</b></term>
             /// 
             /// <summary>
-            /// <para>The valid configuration with parsed default values. This configuration affects only subsequently newly uploaded or explicitly reprocessed assets.</para>
+            /// <para>The valid configuration with parsed default values. This configuration only affects subsequently uploaded or explicitly reprocessed assets.</para>
             /// </summary>
             [NameInMap("chunkConfiguration")]
             [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? HeadingLevel { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of characters per chunk, ranging from 1 to 6000. This value follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.</para>
+                /// <para>The maximum number of characters per chunk, ranging from 1 to 6000. This follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>512</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>Takes effect only when the strategy is BY_LENGTH. The unit is characters. Default value: 0. Valid values must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring that the chunk length does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.</para>
+                /// <para>Applies only to the BY_LENGTH strategy. The unit is characters, and the default value is 0. Valid values must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length does not exceed the maximum chunk size after overlapping. Ignored for other strategies and validated by the backend based on the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
+                /// <para>Required and non-empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>\n\n</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Separator { get; set; }
 
                 /// <summary>
-                /// <para>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.</para>
+                /// <para>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates separator-based chunking. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -123,21 +123,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Can be modified only in custom mode (CUSTOM). Use multimodal.text.chunkConfiguration to set text chunking rules, multimodal.image.chunkStrategy to set the image chunking strategy, and the chunkStrategy and segmentSeconds parameters under multimodal.audio or multimodal.video to set the audio or video chunking strategy and duration.</para>
+            /// <para>Can only be modified in custom mode (CUSTOM). Use multimodal.text.chunkConfiguration to set text chunking rules, multimodal.image.chunkStrategy to set image chunking methods, and the chunkStrategy and segmentSeconds under multimodal.audio or multimodal.video to set audio or video chunking methods and durations.</para>
             /// </summary>
             [NameInMap("multimodal")]
             [Validation(Required=false)]
             public UpdateKnowledgeBaseRequestBodyMultimodal Multimodal { get; set; }
             public class UpdateKnowledgeBaseRequestBodyMultimodal : TeaModel {
                 /// <summary>
-                /// <para>The audio chunking strategy or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.</para>
+                /// <para>The audio chunking method or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.</para>
                 /// </summary>
                 [NameInMap("audio")]
                 [Validation(Required=false)]
                 public UpdateKnowledgeBaseRequestBodyMultimodalAudio Audio { get; set; }
                 public class UpdateKnowledgeBaseRequestBodyMultimodalAudio : TeaModel {
                     /// <summary>
-                    /// <para>AUTO chunks audio automatically based on speech content. FIXED_DURATION chunks audio by a fixed duration. If omitted, the current chunking strategy is retained.</para>
+                    /// <para>AUTO chunks audio automatically based on speech content. FIXED_DURATION chunks audio by a fixed duration. If omitted, the current chunking method is retained.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FIXED_DURATION</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ChunkStrategy { get; set; }
 
                     /// <summary>
-                    /// <para>The duration of each audio chunk, in seconds. Valid values: integers from 1 to 600. This parameter must be specified when switching to FIXED_DURATION. If the current strategy is already FIXED_DURATION, this parameter can be modified independently. This parameter cannot be specified when AUTO is used.</para>
+                    /// <para>The duration of each audio chunk in seconds. Valid values: integers from 1 to 600. This parameter is required when switching to FIXED_DURATION. If the current method is already FIXED_DURATION, you can modify this parameter independently. This parameter cannot be specified when using AUTO.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Modifies the chunking strategy for inline and standalone images in documents.</para>
+                /// <para>Modifies the chunking method for embedded and standalone images in documents.</para>
                 /// </summary>
                 [NameInMap("image")]
                 [Validation(Required=false)]
@@ -185,14 +185,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public UpdateKnowledgeBaseRequestBodyMultimodalText Text { get; set; }
                 public class UpdateKnowledgeBaseRequestBodyMultimodalText : TeaModel {
                     /// <summary>
-                    /// <para>The default chunking configuration for documents. Can be modified only in custom mode.</para>
+                    /// <para>The default chunking configuration for documents. Can only be modified in custom mode.</para>
                     /// </summary>
                     [NameInMap("chunkConfiguration")]
                     [Validation(Required=false)]
                     public UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration ChunkConfiguration { get; set; }
                     public class UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration : TeaModel {
                         /// <summary>
-                        /// <para>Takes effect only when the strategy is BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.</para>
+                        /// <para>Applies only to the BY_HEADING strategy. The heading level ranges from 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? MaxChunkSize { get; set; }
 
                         /// <summary>
-                        /// <para>Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.</para>
+                        /// <para>Applies only to the BY_LENGTH strategy. The number of overlapping characters between adjacent chunks. Valid values: 0 to a value less than maxChunkSize. Default value: 0.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>40</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         }
 
                         /// <summary>
-                        /// <para>Required and cannot be empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
+                        /// <para>Required and non-empty when the strategy is BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>\n\n</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Separator { get; set; }
 
                         /// <summary>
-                        /// <para>Defaults to AUTO if omitted, which chunks content automatically. BY_SEPARATOR indicates chunking by separator.</para>
+                        /// <para>Defaults to AUTO if omitted, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>AUTO</para>
@@ -275,14 +275,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>The video chunking strategy or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.</para>
+                /// <para>The video chunking method or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.</para>
                 /// </summary>
                 [NameInMap("video")]
                 [Validation(Required=false)]
                 public UpdateKnowledgeBaseRequestBodyMultimodalVideo Video { get; set; }
                 public class UpdateKnowledgeBaseRequestBodyMultimodalVideo : TeaModel {
                     /// <summary>
-                    /// <para>AUTO chunks video automatically based on video content. FIXED_DURATION chunks video by a fixed duration. If omitted, the current chunking strategy is retained.</para>
+                    /// <para>AUTO chunks video automatically based on video content. FIXED_DURATION chunks video by a fixed duration. If omitted, the current chunking method is retained.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FIXED_DURATION</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string ChunkStrategy { get; set; }
 
                     /// <summary>
-                    /// <para>The duration of each audio chunk, in seconds. Valid values: integers from 1 to 600. This parameter must be specified when switching to FIXED_DURATION. If the current strategy is already FIXED_DURATION, this parameter can be modified independently. This parameter cannot be specified when AUTO is used.</para>
+                    /// <para>The duration of each audio chunk in seconds. Valid values: integers from 1 to 600. This parameter is required when switching to FIXED_DURATION. If the current method is already FIXED_DURATION, you can modify this parameter independently. This parameter cannot be specified when using AUTO.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>6</para>
@@ -323,7 +323,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateKnowledgeBaseRequestBodySearchConfiguration SearchConfiguration { get; set; }
             public class UpdateKnowledgeBaseRequestBodySearchConfiguration : TeaModel {
                 /// <summary>
-                /// <para>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</para>
+                /// <para>Specifies the retrieval mode. Valid values: KEYWORD for keyword retrieval, VECTOR for vector retrieval, and HYBRID for hybrid retrieval. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HYBRID</para>
@@ -333,7 +333,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.</para>
+                /// <para>Specifies the fusion algorithm. Valid values: RRF for reciprocal rank fusion, and WEIGHTED for weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. Default value: RRF.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RRF</para>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string RankAlgorithm { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether reranking is enabled by default. This applies to all three search modes. An explicit value in the request overrides this configuration. If neither is configured, the default value is false.</para>
+                /// <para>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? RerankEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</para>
+                /// <para>Specifies the reranking model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen3-rerank</para>
@@ -363,7 +363,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string RerankModel { get; set; }
 
                 /// <summary>
-                /// <para>The k parameter for RRF. The default value is 60. The value must be greater than 0.</para>
+                /// <para>Specifies the k parameter for RRF. The value must be greater than 0. Default value: 60.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60</para>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? RrfK { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of results to return is 100. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.</para>
+                /// <para>Specifies the maximum number of results to return. The maximum value is 100. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -383,7 +383,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? TopK { get; set; }
 
                 /// <summary>
-                /// <para>The vector path weight for WEIGHTED fusion. The default value is 0.7. The keyword path weight is 1 minus this value.</para>
+                /// <para>Specifies the vector branch weight for the WEIGHTED algorithm. The keyword branch weight is 1 minus this value. Default value: 0.7.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.7</para>
@@ -397,7 +397,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without performing the modification again. If the content is different, an IdempotencyConflict error is returned.</para>
+        /// <para>Optional. For the same knowledge base, a retry with the same client token and identical update content returns an accepted result without making further modifications. If the content differs, an IdempotencyConflict error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kb-update-001</para>

@@ -17,12 +17,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CreateAgentIMChannelRequestBody Body { get; set; }
         public class CreateAgentIMChannelRequestBody : TeaModel {
             /// <summary>
-            /// <para>The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.</para>
+            /// <para>The channel behavior configuration.</para>
             /// </summary>
             [NameInMap("channelConfig")]
             [Validation(Required=false)]
             public CreateAgentIMChannelRequestBodyChannelConfig ChannelConfig { get; set; }
             public class CreateAgentIMChannelRequestBodyChannelConfig : TeaModel {
+                /// <summary>
+                /// <para>Specifies whether members in the same group chat share the session context. This feature is disabled by default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
                 /// <summary>
                 /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
@@ -51,7 +61,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ChannelType { get; set; }
 
             /// <summary>
-            /// <para>The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</para>
+            /// <para>The channel credentials. You must specify all required fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("credential")]
@@ -66,7 +76,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.</para>
+            /// <para>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OPENAI_CHAT_COMPLETIONS</para>
@@ -76,7 +86,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</para>
+            /// <para>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

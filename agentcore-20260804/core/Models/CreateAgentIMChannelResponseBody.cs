@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The IM channel information after creation.</para>
+        /// <para>The information about the created IM channel.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
-            /// <para>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</para>
+            /// <para>The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OPENAI_CHAT_COMPLETIONS</para>
@@ -50,12 +50,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AppliedProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.</para>
+            /// <para>The channel behavior configuration.</para>
             /// </summary>
             [NameInMap("channelConfig")]
             [Validation(Required=false)]
             public CreateAgentIMChannelResponseBodyDataChannelConfig ChannelConfig { get; set; }
             public class CreateAgentIMChannelResponseBodyDataChannelConfig : TeaModel {
+                /// <summary>
+                /// <para>Specifies whether members in the same group chat share the session context. This feature is disabled by default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>false</para>
+                /// </summary>
+                [NameInMap("groupSession")]
+                [Validation(Required=false)]
+                public bool? GroupSession { get; set; }
+
                 /// <summary>
                 /// <para>Specifies whether to display the thinking process in IM messages. Default value: false.</para>
                 /// </summary>
@@ -93,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</para>
+            /// <para>The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</para>
             /// </summary>
             [NameInMap("credentialSummary")]
             [Validation(Required=false)]
@@ -123,7 +133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The public network access address of the attached ServiceEndpoint.</para>
+            /// <para>The public network access address of the attached service endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://agent.example.com">https://agent.example.com</a></para>
@@ -143,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ImChannelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</para>
+            /// <para>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-1</para>
@@ -153,7 +163,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).</para>
+            /// <para>The IM channel status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>CREATING: creating</description></item>
+            /// <item><description>READY: ready</description></item>
+            /// <item><description>UPDATING: updating</description></item>
+            /// <item><description>FAILED: failed</description></item>
+            /// <item><description>DELETING: deleting</description></item>
+            /// <item><description>DELETE_FAILED: deletion failed</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -183,6 +201,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
+            /// <para>This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></para>
+            /// </summary>
+            [NameInMap("webhookUrl")]
+            [Validation(Required=false)]
+            public string WebhookUrl { get; set; }
+
+            /// <summary>
             /// <para>The workspace ID.</para>
             /// 
             /// <b>Example:</b>
@@ -205,7 +233,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request processing result message.</para>
+        /// <para>The message about the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
