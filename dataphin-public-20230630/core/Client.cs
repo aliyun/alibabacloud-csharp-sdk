@@ -3591,6 +3591,418 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Clears the knowledge graph data.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// ClearKgDataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearKgDataResponse
+        /// </returns>
+        public ClearKgDataResponse ClearKgDataWithOptions(ClearKgDataRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ClearKgDataShrinkRequest request = new ClearKgDataShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ClearCommand))
+            {
+                request.ClearCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ClearCommand, "ClearCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearCommandShrink))
+            {
+                body["ClearCommand"] = request.ClearCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ClearKgData",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ClearKgDataResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears the knowledge graph data.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// ClearKgDataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearKgDataResponse
+        /// </returns>
+        public async Task<ClearKgDataResponse> ClearKgDataWithOptionsAsync(ClearKgDataRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ClearKgDataShrinkRequest request = new ClearKgDataShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ClearCommand))
+            {
+                request.ClearCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ClearCommand, "ClearCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClearCommandShrink))
+            {
+                body["ClearCommand"] = request.ClearCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ClearKgData",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ClearKgDataResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears the knowledge graph data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ClearKgDataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearKgDataResponse
+        /// </returns>
+        public ClearKgDataResponse ClearKgData(ClearKgDataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ClearKgDataWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Clears the knowledge graph data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ClearKgDataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ClearKgDataResponse
+        /// </returns>
+        public async Task<ClearKgDataResponse> ClearKgDataAsync(ClearKgDataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ClearKgDataWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+        /// To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+        /// The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+        /// Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;CompareCommand&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>The corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;BasicInfoEqual&quot;: true,
+        ///     &quot;ScheduleConfigEqual&quot;: false,
+        ///     &quot;PipelineConfigEqual&quot;: true
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ComparePipelineVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ComparePipelineVersionsResponse
+        /// </returns>
+        public ComparePipelineVersionsResponse ComparePipelineVersionsWithOptions(ComparePipelineVersionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ComparePipelineVersionsShrinkRequest request = new ComparePipelineVersionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CompareCommand))
+            {
+                request.CompareCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CompareCommand, "CompareCommand", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompareCommandShrink))
+            {
+                body["CompareCommand"] = request.CompareCommandShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ComparePipelineVersions",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ComparePipelineVersionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+        /// To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+        /// The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+        /// Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;CompareCommand&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>The corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;BasicInfoEqual&quot;: true,
+        ///     &quot;ScheduleConfigEqual&quot;: false,
+        ///     &quot;PipelineConfigEqual&quot;: true
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ComparePipelineVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ComparePipelineVersionsResponse
+        /// </returns>
+        public async Task<ComparePipelineVersionsResponse> ComparePipelineVersionsWithOptionsAsync(ComparePipelineVersionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ComparePipelineVersionsShrinkRequest request = new ComparePipelineVersionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CompareCommand))
+            {
+                request.CompareCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CompareCommand, "CompareCommand", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CompareCommandShrink))
+            {
+                body["CompareCommand"] = request.CompareCommandShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ComparePipelineVersions",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ComparePipelineVersionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+        /// To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+        /// The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+        /// Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;CompareCommand&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>The corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;BasicInfoEqual&quot;: true,
+        ///     &quot;ScheduleConfigEqual&quot;: false,
+        ///     &quot;PipelineConfigEqual&quot;: true
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ComparePipelineVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ComparePipelineVersionsResponse
+        /// </returns>
+        public ComparePipelineVersionsResponse ComparePipelineVersions(ComparePipelineVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ComparePipelineVersionsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+        /// To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+        /// The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+        /// Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;CompareCommand&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>The corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;BasicInfoEqual&quot;: true,
+        ///     &quot;ScheduleConfigEqual&quot;: false,
+        ///     &quot;PipelineConfigEqual&quot;: true
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ComparePipelineVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ComparePipelineVersionsResponse
+        /// </returns>
+        public async Task<ComparePipelineVersionsResponse> ComparePipelineVersionsAsync(ComparePipelineVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ComparePipelineVersionsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates an ad hoc query file.</para>
         /// </summary>
         /// 
@@ -7635,6 +8047,158 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateKgRelationWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a knowledge graph workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateKgWorkspaceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateKgWorkspaceResponse
+        /// </returns>
+        public CreateKgWorkspaceResponse CreateKgWorkspaceWithOptions(CreateKgWorkspaceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateKgWorkspaceShrinkRequest request = new CreateKgWorkspaceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CreateCommand))
+            {
+                request.CreateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CreateCommand, "CreateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateCommandShrink))
+            {
+                body["CreateCommand"] = request.CreateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateKgWorkspace",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateKgWorkspaceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a knowledge graph workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateKgWorkspaceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateKgWorkspaceResponse
+        /// </returns>
+        public async Task<CreateKgWorkspaceResponse> CreateKgWorkspaceWithOptionsAsync(CreateKgWorkspaceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateKgWorkspaceShrinkRequest request = new CreateKgWorkspaceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.CreateCommand))
+            {
+                request.CreateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.CreateCommand, "CreateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateCommandShrink))
+            {
+                body["CreateCommand"] = request.CreateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateKgWorkspace",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateKgWorkspaceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a knowledge graph workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateKgWorkspaceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateKgWorkspaceResponse
+        /// </returns>
+        public CreateKgWorkspaceResponse CreateKgWorkspace(CreateKgWorkspaceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateKgWorkspaceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a knowledge graph workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateKgWorkspaceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateKgWorkspaceResponse
+        /// </returns>
+        public async Task<CreateKgWorkspaceResponse> CreateKgWorkspaceAsync(CreateKgWorkspaceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateKgWorkspaceWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14243,6 +14807,166 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteKgRelationWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes table management synchronously.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteManageTableRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteManageTableResponse
+        /// </returns>
+        public DeleteManageTableResponse DeleteManageTableWithOptions(DeleteManageTableRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteManageTableShrinkRequest request = new DeleteManageTableShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DeleteCommand))
+            {
+                request.DeleteCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DeleteCommand, "DeleteCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                query["ProjectId"] = request.ProjectId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteCommandShrink))
+            {
+                body["DeleteCommand"] = request.DeleteCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteManageTable",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteManageTableResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes table management synchronously.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteManageTableRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteManageTableResponse
+        /// </returns>
+        public async Task<DeleteManageTableResponse> DeleteManageTableWithOptionsAsync(DeleteManageTableRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteManageTableShrinkRequest request = new DeleteManageTableShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DeleteCommand))
+            {
+                request.DeleteCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DeleteCommand, "DeleteCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                query["ProjectId"] = request.ProjectId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeleteCommandShrink))
+            {
+                body["DeleteCommand"] = request.DeleteCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteManageTable",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteManageTableResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes table management synchronously.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteManageTableRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteManageTableResponse
+        /// </returns>
+        public DeleteManageTableResponse DeleteManageTable(DeleteManageTableRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteManageTableWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes table management synchronously.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteManageTableRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteManageTableResponse
+        /// </returns>
+        public async Task<DeleteManageTableResponse> DeleteManageTableAsync(DeleteManageTableRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteManageTableWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -28551,6 +29275,142 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the knowledge graph data purge results.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetKgDataClearResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetKgDataClearResultResponse
+        /// </returns>
+        public GetKgDataClearResultResponse GetKgDataClearResultWithOptions(GetKgDataClearResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetKgDataClearResult",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetKgDataClearResultResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the knowledge graph data purge results.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetKgDataClearResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetKgDataClearResultResponse
+        /// </returns>
+        public async Task<GetKgDataClearResultResponse> GetKgDataClearResultWithOptionsAsync(GetKgDataClearResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetKgDataClearResult",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetKgDataClearResultResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the knowledge graph data purge results.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetKgDataClearResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetKgDataClearResultResponse
+        /// </returns>
+        public GetKgDataClearResultResponse GetKgDataClearResult(GetKgDataClearResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetKgDataClearResultWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the knowledge graph data purge results.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetKgDataClearResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetKgDataClearResultResponse
+        /// </returns>
+        public async Task<GetKgDataClearResultResponse> GetKgDataClearResultAsync(GetKgDataClearResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetKgDataClearResultWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the details of a knowledge graph entity record. Available since version 6.1.1.</para>
         /// </summary>
         /// 
@@ -40435,6 +41295,158 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// HandleApprovalTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// HandleApprovalTaskResponse
+        /// </returns>
+        public HandleApprovalTaskResponse HandleApprovalTaskWithOptions(HandleApprovalTaskRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            HandleApprovalTaskShrinkRequest request = new HandleApprovalTaskShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HandleCommand))
+            {
+                request.HandleCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HandleCommand, "HandleCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleCommandShrink))
+            {
+                body["HandleCommand"] = request.HandleCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "HandleApprovalTask",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<HandleApprovalTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// HandleApprovalTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// HandleApprovalTaskResponse
+        /// </returns>
+        public async Task<HandleApprovalTaskResponse> HandleApprovalTaskWithOptionsAsync(HandleApprovalTaskRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            HandleApprovalTaskShrinkRequest request = new HandleApprovalTaskShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.HandleCommand))
+            {
+                request.HandleCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.HandleCommand, "HandleCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleCommandShrink))
+            {
+                body["HandleCommand"] = request.HandleCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "HandleApprovalTask",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<HandleApprovalTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// HandleApprovalTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// HandleApprovalTaskResponse
+        /// </returns>
+        public HandleApprovalTaskResponse HandleApprovalTask(HandleApprovalTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return HandleApprovalTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// HandleApprovalTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// HandleApprovalTaskResponse
+        /// </returns>
+        public async Task<HandleApprovalTaskResponse> HandleApprovalTaskAsync(HandleApprovalTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await HandleApprovalTaskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Imports the knowledge graph model definition. Release version: v6.1.1.</para>
         /// </summary>
         /// 
@@ -47119,6 +48131,286 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListOperationRecordWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+        /// Use a pipeline ID to query version records.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;QueryId&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>Corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;Versions&quot;: [
+        ///       {
+        ///         &quot;Version&quot;: 8,
+        ///         &quot;Published&quot;: true
+        ///       },
+        ///       {
+        ///         &quot;Version&quot;: 7,
+        ///         &quot;Published&quot;: true
+        ///       }
+        ///     ]
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListPipelineVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPipelineVersionsResponse
+        /// </returns>
+        public ListPipelineVersionsResponse ListPipelineVersionsWithOptions(ListPipelineVersionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListPipelineVersionsShrinkRequest request = new ListPipelineVersionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryId))
+            {
+                request.QueryIdShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryId, "QueryId", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryIdShrink))
+            {
+                body["QueryId"] = request.QueryIdShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListPipelineVersions",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListPipelineVersionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+        /// Use a pipeline ID to query version records.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;QueryId&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>Corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;Versions&quot;: [
+        ///       {
+        ///         &quot;Version&quot;: 8,
+        ///         &quot;Published&quot;: true
+        ///       },
+        ///       {
+        ///         &quot;Version&quot;: 7,
+        ///         &quot;Published&quot;: true
+        ///       }
+        ///     ]
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListPipelineVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPipelineVersionsResponse
+        /// </returns>
+        public async Task<ListPipelineVersionsResponse> ListPipelineVersionsWithOptionsAsync(ListPipelineVersionsRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListPipelineVersionsShrinkRequest request = new ListPipelineVersionsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryId))
+            {
+                request.QueryIdShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryId, "QueryId", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryIdShrink))
+            {
+                body["QueryId"] = request.QueryIdShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListPipelineVersions",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListPipelineVersionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+        /// Use a pipeline ID to query version records.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;QueryId&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>Corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;Versions&quot;: [
+        ///       {
+        ///         &quot;Version&quot;: 8,
+        ///         &quot;Published&quot;: true
+        ///       },
+        ///       {
+        ///         &quot;Version&quot;: 7,
+        ///         &quot;Published&quot;: true
+        ///       }
+        ///     ]
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListPipelineVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPipelineVersionsResponse
+        /// </returns>
+        public ListPipelineVersionsResponse ListPipelineVersions(ListPipelineVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListPipelineVersionsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+        /// Use a pipeline ID to query version records.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;QueryId&quot;: {
+        ///     &quot;PipelineId&quot;: 12345
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>Corresponding response snippet.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;Data&quot;: {
+        ///     &quot;Versions&quot;: [
+        ///       {
+        ///         &quot;Version&quot;: 8,
+        ///         &quot;Published&quot;: true
+        ///       },
+        ///       {
+        ///         &quot;Version&quot;: 7,
+        ///         &quot;Published&quot;: true
+        ///       }
+        ///     ]
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListPipelineVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListPipelineVersionsResponse
+        /// </returns>
+        public async Task<ListPipelineVersionsResponse> ListPipelineVersionsAsync(ListPipelineVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListPipelineVersionsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -56463,6 +57755,158 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// RefreshTableMetadataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshTableMetadataResponse
+        /// </returns>
+        public RefreshTableMetadataResponse RefreshTableMetadataWithOptions(RefreshTableMetadataRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            RefreshTableMetadataShrinkRequest request = new RefreshTableMetadataShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RefreshCommand))
+            {
+                request.RefreshCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RefreshCommand, "RefreshCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshCommandShrink))
+            {
+                body["RefreshCommand"] = request.RefreshCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RefreshTableMetadata",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RefreshTableMetadataResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// RefreshTableMetadataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshTableMetadataResponse
+        /// </returns>
+        public async Task<RefreshTableMetadataResponse> RefreshTableMetadataWithOptionsAsync(RefreshTableMetadataRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            RefreshTableMetadataShrinkRequest request = new RefreshTableMetadataShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RefreshCommand))
+            {
+                request.RefreshCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RefreshCommand, "RefreshCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshCommandShrink))
+            {
+                body["RefreshCommand"] = request.RefreshCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RefreshTableMetadata",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RefreshTableMetadataResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RefreshTableMetadataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshTableMetadataResponse
+        /// </returns>
+        public RefreshTableMetadataResponse RefreshTableMetadata(RefreshTableMetadataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RefreshTableMetadataWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the metadata of a table by using manual synchronization based on the asset inventory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RefreshTableMetadataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshTableMetadataResponse
+        /// </returns>
+        public async Task<RefreshTableMetadataResponse> RefreshTableMetadataAsync(RefreshTableMetadataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RefreshTableMetadataWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes a regular member from a data service application. Only the application owner can perform this operation. Available since v6.0.0.</para>
         /// </summary>
         /// 
@@ -61367,6 +62811,158 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await SubmitRectifyFlowForReviewWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SwitchBatchTaskTypeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SwitchBatchTaskTypeResponse
+        /// </returns>
+        public SwitchBatchTaskTypeResponse SwitchBatchTaskTypeWithOptions(SwitchBatchTaskTypeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SwitchBatchTaskTypeShrinkRequest request = new SwitchBatchTaskTypeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SwitchCommand))
+            {
+                request.SwitchCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SwitchCommand, "SwitchCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SwitchCommandShrink))
+            {
+                body["SwitchCommand"] = request.SwitchCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SwitchBatchTaskType",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SwitchBatchTaskTypeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// SwitchBatchTaskTypeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SwitchBatchTaskTypeResponse
+        /// </returns>
+        public async Task<SwitchBatchTaskTypeResponse> SwitchBatchTaskTypeWithOptionsAsync(SwitchBatchTaskTypeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SwitchBatchTaskTypeShrinkRequest request = new SwitchBatchTaskTypeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SwitchCommand))
+            {
+                request.SwitchCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SwitchCommand, "SwitchCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SwitchCommandShrink))
+            {
+                body["SwitchCommand"] = request.SwitchCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SwitchBatchTaskType",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SwitchBatchTaskTypeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SwitchBatchTaskTypeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SwitchBatchTaskTypeResponse
+        /// </returns>
+        public SwitchBatchTaskTypeResponse SwitchBatchTaskType(SwitchBatchTaskTypeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SwitchBatchTaskTypeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SwitchBatchTaskTypeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SwitchBatchTaskTypeResponse
+        /// </returns>
+        public async Task<SwitchBatchTaskTypeResponse> SwitchBatchTaskTypeAsync(SwitchBatchTaskTypeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SwitchBatchTaskTypeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -67691,6 +69287,490 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdatePipelineByAsyncWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</para>
+        /// <list type="bullet">
+        /// <item><description>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</description></item>
+        /// <item><description>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and modify the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass <c>{&quot;paused&quot;:true}</c>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+        /// The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePipelineIncrementallyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyResponse
+        /// </returns>
+        public UpdatePipelineIncrementallyResponse UpdatePipelineIncrementallyWithOptions(UpdatePipelineIncrementallyRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePipelineIncrementallyShrinkRequest request = new UpdatePipelineIncrementallyShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UpdateCommand))
+            {
+                request.UpdateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, "UpdateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateCommandShrink))
+            {
+                body["UpdateCommand"] = request.UpdateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePipelineIncrementally",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePipelineIncrementallyResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</para>
+        /// <list type="bullet">
+        /// <item><description>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</description></item>
+        /// <item><description>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and modify the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass <c>{&quot;paused&quot;:true}</c>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+        /// The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePipelineIncrementallyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyResponse
+        /// </returns>
+        public async Task<UpdatePipelineIncrementallyResponse> UpdatePipelineIncrementallyWithOptionsAsync(UpdatePipelineIncrementallyRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePipelineIncrementallyShrinkRequest request = new UpdatePipelineIncrementallyShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Context))
+            {
+                request.ContextShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Context, "Context", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.UpdateCommand))
+            {
+                request.UpdateCommandShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.UpdateCommand, "UpdateCommand", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpTenantId))
+            {
+                query["OpTenantId"] = request.OpTenantId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpUserId))
+            {
+                query["OpUserId"] = request.OpUserId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContextShrink))
+            {
+                body["Context"] = request.ContextShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateCommandShrink))
+            {
+                body["UpdateCommand"] = request.UpdateCommandShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePipelineIncrementally",
+                Version = "2023-06-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePipelineIncrementallyResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</para>
+        /// <list type="bullet">
+        /// <item><description>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</description></item>
+        /// <item><description>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and modify the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass <c>{&quot;paused&quot;:true}</c>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+        /// The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdatePipelineIncrementallyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyResponse
+        /// </returns>
+        public UpdatePipelineIncrementallyResponse UpdatePipelineIncrementally(UpdatePipelineIncrementallyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdatePipelineIncrementallyWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</para>
+        /// <list type="bullet">
+        /// <item><description>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</description></item>
+        /// <item><description>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</description></item>
+        /// <item><description>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</description></item>
+        /// <item><description>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</description></item>
+        /// <item><description>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+        /// For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+        /// </c></pre>
+        /// <para>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para><b>Move a task and modify the scheduling time at the same time</b>
+        /// The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345,
+        ///       &quot;Directory&quot;: &quot;/orders&quot;
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+        ///     &quot;Submit&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+        /// <b>Construct a scheduling increment</b>
+        /// Java callers can use the following method to generate a string that contains only one scheduling field.</para>
+        /// <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+        ///     .cronExpression(&quot;0 0 4 * * ?&quot;)
+        ///     .build()
+        ///     .toJsonString();
+        /// </c></pre>
+        /// <para><b>Construct steps in graph mode</b>
+        /// The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;StepName&quot;: &quot;read_orders&quot;,
+        ///   &quot;StepType&quot;: &quot;input&quot;,
+        ///   &quot;Key&quot;: &quot;mysqlinput&quot;,
+        ///   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+        /// }
+        /// </c></pre>
+        /// <para>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+        /// <b>Combination rules for scheduling fields</b>
+        /// The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</para>
+        /// <list type="bullet">
+        /// <item><description>To pause scheduling, pass <c>{&quot;paused&quot;:true}</c>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</description></item>
+        /// <item><description>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</description></item>
+        /// <item><description>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</description></item>
+        /// <item><description>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</description></item>
+        /// <item><description>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</description></item>
+        /// <item><description>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</description></item>
+        /// <item><description>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+        /// The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+        /// The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</description></item>
+        /// </list>
+        /// <pre><code class="language-json">{
+        ///   &quot;UpdateCommand&quot;: {
+        ///     &quot;NodeInfo&quot;: {
+        ///       &quot;PipelineId&quot;: 12345
+        ///     },
+        ///     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+        ///     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdatePipelineIncrementallyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePipelineIncrementallyResponse
+        /// </returns>
+        public async Task<UpdatePipelineIncrementallyResponse> UpdatePipelineIncrementallyAsync(UpdatePipelineIncrementallyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdatePipelineIncrementallyWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
