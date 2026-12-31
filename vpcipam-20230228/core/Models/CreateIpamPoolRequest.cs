@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
 {
     public class CreateIpamPoolRequest : TeaModel {
         /// <summary>
-        /// <para>The default network mask to allocate from the IPAM pool.</para>
+        /// <para>The default network mask for allocations from the IPAM pool.</para>
         /// <remarks>
         /// <para>Valid values for an IPv4 network mask: <b>0</b> to <b>32</b>. Valid values for an IPv6 network mask: <b>0</b> to <b>128</b>.</para>
         /// </remarks>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public int? AllocationDefaultCidrMask { get; set; }
 
         /// <summary>
-        /// <para>The maximum network mask to allocate from the IPAM pool.</para>
+        /// <para>The maximum network mask for allocations from the IPAM pool.</para>
         /// <remarks>
         /// <para>Valid values for an IPv4 network mask: <b>0</b> to <b>32</b>. Valid values for an IPv6 network mask: <b>0</b> to <b>128</b>.</para>
         /// </remarks>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public int? AllocationMaxCidrMask { get; set; }
 
         /// <summary>
-        /// <para>The minimum network mask to allocate from the IPAM pool.</para>
+        /// <para>The minimum network mask for allocations from the IPAM pool.</para>
         /// <remarks>
         /// <para>Valid values for an IPv4 network mask: <b>0</b> to <b>32</b>. Valid values for an IPv6 network mask: <b>0</b> to <b>128</b>.</para>
         /// </remarks>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -74,8 +74,8 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.</description></item>
+        /// <item><description><b>true</b>: The system prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
 
         /// <summary>
         /// <para>The description of the IPAM pool.</para>
-        /// <para>The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. If you do not specify this parameter, the description is empty. The default value is empty.</para>
+        /// <para>The description must be 1 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. If you do not specify this parameter, the description is empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test description</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         /// <item><description><b>ChinaTelecom</b>: China Telecom (single line).</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
+        /// <para>If you are granted permissions to use single-line bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -152,6 +152,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         [NameInMap("Ipv6Isp")]
         [Validation(Required=false)]
         public string Ipv6Isp { get; set; }
+
+        /// <summary>
+        /// <para>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou</para>
+        /// </summary>
+        [NameInMap("Ipv6NetworkBorderGroup")]
+        [Validation(Required=false)]
+        public string Ipv6NetworkBorderGroup { get; set; }
 
         [NameInMap("OwnerAccount")]
         [Validation(Required=false)]
@@ -222,7 +232,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public class CreateIpamPoolRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
-            /// <para>The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key can be up to 64 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// <remarks>
             /// <para>You must specify at least one of the <b>ResourceId.N</b> and <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters.</para>
             /// </remarks>

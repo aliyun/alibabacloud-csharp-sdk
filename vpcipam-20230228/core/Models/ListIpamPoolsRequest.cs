@@ -57,12 +57,12 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         /// <para>The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>BGP</b> (default): Alibaba Cloud BGP IPv6.</description></item>
-        /// <item><description><b>ChinaMobile</b>: China Mobile (single ISP).</description></item>
-        /// <item><description><b>ChinaUnicom</b>: China Unicom (single ISP).</description></item>
-        /// <item><description><b>ChinaTelecom</b>: China Telecom (single ISP).</description></item>
+        /// <item><description><b>ChinaMobile</b>: China Mobile (single line).</description></item>
+        /// <item><description><b>ChinaUnicom</b>: China Unicom (single line).</description></item>
+        /// <item><description><b>ChinaTelecom</b>: China Telecom (single line).</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
+        /// <para>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -71,6 +71,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         [NameInMap("Ipv6Isp")]
         [Validation(Required=false)]
         public string Ipv6Isp { get; set; }
+
+        /// <summary>
+        /// <para>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou</para>
+        /// </summary>
+        [NameInMap("Ipv6NetworkBorderGroup")]
+        [Validation(Required=false)]
+        public string Ipv6NetworkBorderGroup { get; set; }
 
         /// <summary>
         /// <para>Specifies whether the IPAM pool is shared.</para>
@@ -93,10 +103,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If this is the first query or no next query is required, leave this parameter empty.</description></item>
-        /// <item><description>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</description></item>
+        /// <item><description>If this is the first query or no next query is required, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a next query is required, set the value to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,7 +174,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public string SourceIpamPoolId { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The tag list.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public class ListIpamPoolsRequestTags : TeaModel {
             /// <summary>
             /// <para>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
-            /// <para>A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>

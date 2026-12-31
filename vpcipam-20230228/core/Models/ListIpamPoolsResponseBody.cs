@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public List<ListIpamPoolsResponseBodyIpamPools> IpamPools { get; set; }
         public class ListIpamPoolsResponseBodyIpamPools : TeaModel {
             /// <summary>
-            /// <para>The default network mask to allocate from the IPAM pool.</para>
+            /// <para>The default network mask allocated from the IPAM pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>28</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public int? AllocationDefaultCidrMask { get; set; }
 
             /// <summary>
-            /// <para>The maximum network mask to allocate from the IPAM pool.</para>
+            /// <para>The maximum network mask allocated from the IPAM pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public int? AllocationMaxCidrMask { get; set; }
 
             /// <summary>
-            /// <para>The minimum network mask to allocate from the IPAM pool.</para>
+            /// <para>The minimum network mask allocated from the IPAM pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public int? AllocationMinCidrMask { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the automatic import feature is enabled for the IPAM pool.</para>
+            /// <para>Indicates whether the automatic import feature is enabled for the pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public bool? AutoImport { get; set; }
 
             /// <summary>
-            /// <para>The preset CIDR blocks of the IPAM pool.</para>
+            /// <para>The preset CIDR blocks of the pool.</para>
             /// </summary>
             [NameInMap("Cidrs")]
             [Validation(Required=false)]
             public List<string> Cidrs { get; set; }
 
             /// <summary>
-            /// <para>The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.</para>
+            /// <para>The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-04-19T16:49:01Z</para>
@@ -192,6 +192,16 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public string Ipv6Isp { get; set; }
 
             /// <summary>
+            /// <para>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cn-hangzhou</para>
+            /// </summary>
+            [NameInMap("Ipv6NetworkBorderGroup")]
+            [Validation(Required=false)]
+            public string Ipv6NetworkBorderGroup { get; set; }
+
+            /// <summary>
             /// <para>Specifies whether the IPAM pool is shared.</para>
             /// 
             /// <b>Example:</b>
@@ -232,7 +242,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public string PoolRegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the current region for the query request.</para>
+            /// <para>The region ID of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -264,11 +274,11 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             /// <summary>
             /// <para>The status of the IPAM pool. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: The IPAM pool is being created.</description></item>
-            /// <item><description><b>Created</b>: The IPAM pool is created.</description></item>
-            /// <item><description><b>Modifying</b>: The IPAM pool is being modified.</description></item>
-            /// <item><description><b>Deleting</b>: The IPAM pool is being deleted.</description></item>
-            /// <item><description><b>Deleted</b>: The IPAM pool is deleted.</description></item>
+            /// <item><description><b>Creating</b>: The pool is being created.</description></item>
+            /// <item><description><b>Created</b>: The pool is created.</description></item>
+            /// <item><description><b>Modifying</b>: The pool is being modified.</description></item>
+            /// <item><description><b>Deleting</b>: The pool is being deleted.</description></item>
+            /// <item><description><b>Deleted</b>: The pool is deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -279,7 +289,7 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tags.</para>
+            /// <para>The tag list.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -320,10 +330,10 @@ namespace AlibabaCloud.SDK.VpcIpam20230228.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>If <b>NextToken</b> is empty, no next query is required.</description></item>
-        /// <item><description>If <b>NextToken</b> returns a value, the value is the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
