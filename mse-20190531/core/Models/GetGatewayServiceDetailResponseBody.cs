@@ -45,9 +45,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
             /// <summary>
             /// <para>The service traffic policy.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{}</para>
             /// </summary>
             [NameInMap("GatewayTrafficPolicy")]
             [Validation(Required=false)]

@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
     public class GetTagsBySwimmingLaneGroupIdResponseBody : TeaModel {
         /// <summary>
         /// <para>The tag data.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;gray&quot;]</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

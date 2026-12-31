@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 {
     public class GatewayService : TeaModel {
         /// <summary>
-        /// <para>The traffic policy of the service.</para>
+        /// <para>The service policy.</para>
         /// </summary>
         [NameInMap("GatewayTrafficPolicy")]
         [Validation(Required=false)]
         public TrafficPolicy GatewayTrafficPolicy { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the gateway.</para>
+        /// <para>The gateway instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-913a49bab6c5461187a3305fb8da****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GatewayUniqueId { get; set; }
 
         /// <summary>
-        /// <para>The name of the group to which the service belongs.</para>
+        /// <para>The group to which the service belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DEFAULT_GROUP</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the service.</para>
+        /// <para>The service ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The metadata of the service.</para>
+        /// <para>The service address information when the service source is DNS or a static address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;192.168.0.xxx:80&quot;]</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string MetaInfo { get; set; }
 
         /// <summary>
-        /// <para>The name of the service.</para>
+        /// <para>The service name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The source type of the service.</para>
+        /// <para>The service source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MSE</para>

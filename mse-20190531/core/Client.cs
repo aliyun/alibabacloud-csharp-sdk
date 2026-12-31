@@ -18,12 +18,37 @@ namespace AlibabaCloud.SDK.Mse20190531
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            string uaInitialEndpoint_ = this._endpoint;
             this._productId = "mse";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("mse", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
+            try {
+                var uaField_ = typeof(global::AlibabaCloud.OpenApiClient.Client).GetField("_attributeMap",
+                    global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Public);
+                var uaAttributes_ = uaField_ == null ? null : uaField_.GetValue(this);
+                var uaKey_ = uaAttributes_ == null ? null : uaAttributes_.GetType().GetProperty("Key");
+                var uaMetadata_ = uaKey_ == null ? null : uaKey_.GetValue(uaAttributes_, null) as global::System.Collections.Generic.IDictionary<string, string>;
+                if (uaMetadata_ != null && !uaMetadata_.IsReadOnly)
+                {
+                    var uaVersion_ = global::System.Attribute.GetCustomAttribute(typeof(Client).Assembly,
+                        typeof(global::System.Reflection.AssemblyInformationalVersionAttribute)) as global::System.Reflection.AssemblyInformationalVersionAttribute;
+                    uaMetadata_["productVersion"] = uaVersion_ == null || string.IsNullOrEmpty(uaVersion_.InformationalVersion) ? "u" : uaVersion_.InformationalVersion;
+                    if (string.IsNullOrEmpty(this._endpoint))
+                    {
+                        uaMetadata_["endpointSource"] = "u";
+                    }
+                    else
+                    {
+                        uaMetadata_["endpointSource"] = this._endpoint != uaInitialEndpoint_ ? "l" : "p";
+                    }
+                }
+            }
+            catch (global::System.MemberAccessException) { }
+            catch (global::System.Security.SecurityException) { }
+            catch (global::System.Reflection.TargetInvocationException) { }
         }
 
 
@@ -39346,6 +39371,234 @@ namespace AlibabaCloud.SDK.Mse20190531
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateGatewayDomainWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the elastic policy of a cloud-native gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+        /// You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+        /// Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+        /// When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateGatewayElasticPolicyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateGatewayElasticPolicyResponse
+        /// </returns>
+        public UpdateGatewayElasticPolicyResponse UpdateGatewayElasticPolicyWithOptions(UpdateGatewayElasticPolicyRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateGatewayElasticPolicyShrinkRequest request = new UpdateGatewayElasticPolicyShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.EnableScaleTimePolicyList))
+            {
+                request.EnableScaleTimePolicyListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.EnableScaleTimePolicyList, "EnableScaleTimePolicyList", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TimePolicyList))
+            {
+                request.TimePolicyListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TimePolicyList, "TimePolicyList", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AcceptLanguage))
+            {
+                query["AcceptLanguage"] = request.AcceptLanguage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Elastic))
+            {
+                query["Elastic"] = request.Elastic;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ElasticType))
+            {
+                query["ElasticType"] = request.ElasticType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableScaleTimePolicyListShrink))
+            {
+                query["EnableScaleTimePolicyList"] = request.EnableScaleTimePolicyListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayUniqueId))
+            {
+                query["GatewayUniqueId"] = request.GatewayUniqueId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadWarningThreshold))
+            {
+                query["LoadWarningThreshold"] = request.LoadWarningThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxReplica))
+            {
+                query["MaxReplica"] = request.MaxReplica;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimePolicyListShrink))
+            {
+                query["TimePolicyList"] = request.TimePolicyListShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateGatewayElasticPolicy",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateGatewayElasticPolicyResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the elastic policy of a cloud-native gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+        /// You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+        /// Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+        /// When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateGatewayElasticPolicyRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateGatewayElasticPolicyResponse
+        /// </returns>
+        public async Task<UpdateGatewayElasticPolicyResponse> UpdateGatewayElasticPolicyWithOptionsAsync(UpdateGatewayElasticPolicyRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateGatewayElasticPolicyShrinkRequest request = new UpdateGatewayElasticPolicyShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.EnableScaleTimePolicyList))
+            {
+                request.EnableScaleTimePolicyListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.EnableScaleTimePolicyList, "EnableScaleTimePolicyList", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.TimePolicyList))
+            {
+                request.TimePolicyListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.TimePolicyList, "TimePolicyList", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AcceptLanguage))
+            {
+                query["AcceptLanguage"] = request.AcceptLanguage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Elastic))
+            {
+                query["Elastic"] = request.Elastic;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ElasticType))
+            {
+                query["ElasticType"] = request.ElasticType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableScaleTimePolicyListShrink))
+            {
+                query["EnableScaleTimePolicyList"] = request.EnableScaleTimePolicyListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayUniqueId))
+            {
+                query["GatewayUniqueId"] = request.GatewayUniqueId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadWarningThreshold))
+            {
+                query["LoadWarningThreshold"] = request.LoadWarningThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxReplica))
+            {
+                query["MaxReplica"] = request.MaxReplica;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TimePolicyListShrink))
+            {
+                query["TimePolicyList"] = request.TimePolicyListShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateGatewayElasticPolicy",
+                Version = "2019-05-31",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateGatewayElasticPolicyResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the elastic policy of a cloud-native gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+        /// You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+        /// Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+        /// When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateGatewayElasticPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateGatewayElasticPolicyResponse
+        /// </returns>
+        public UpdateGatewayElasticPolicyResponse UpdateGatewayElasticPolicy(UpdateGatewayElasticPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateGatewayElasticPolicyWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the elastic policy of a cloud-native gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/">pricing</a> of cloud-native gateways.</em>*
+        /// You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+        /// Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke <a href="https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway">GetGateway</a> to query the current elastic policy and the number of nodes.
+        /// When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see <a href="https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity">Configure auto scaling for a cloud-native gateway</a>.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateGatewayElasticPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateGatewayElasticPolicyResponse
+        /// </returns>
+        public async Task<UpdateGatewayElasticPolicyResponse> UpdateGatewayElasticPolicyAsync(UpdateGatewayElasticPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateGatewayElasticPolicyWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

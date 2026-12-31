@@ -33,9 +33,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
         /// <item><description><para><b>EnableWaf</b>: Indicates whether Web Application Firewall (WAF) is enabled.</para>
         /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;LogConfigDetails&quot;: {&quot;LogEnabled&quot;: False}, &quot;TraceDetails&quot;: {&quot;TraceEnabled&quot;: False}}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

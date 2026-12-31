@@ -36,9 +36,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
 
         /// <summary>
         /// <para>The IDs of the rules to be deleted.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[1,2]</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]

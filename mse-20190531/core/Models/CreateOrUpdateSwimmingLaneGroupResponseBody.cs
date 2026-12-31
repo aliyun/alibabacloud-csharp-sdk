@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Mse20190531.Models
     public class CreateOrUpdateSwimmingLaneGroupResponseBody : TeaModel {
         /// <summary>
         /// <para>The data overview.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
